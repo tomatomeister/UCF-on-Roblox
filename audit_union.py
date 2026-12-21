@@ -25,7 +25,8 @@ LANDMARKS = (
     {'Main entrance': (-5.62, -17.11), 'Atrium': (-11.54, -3.06),
      'Elevators': (-21.79, -10.53), 'Pegasus Ballroom': (-76.68, -1.21),
      'Food court': (-12.14, 15.98), 'Knights Mall': (-32, -31),
-     'Information desk': (5.5, -3.6)},
+     'Information desk': (5.5, -3.6), 'LaunchPad entry': (-18.5, -20.756),
+     'Knight Stop entry': (-18.5, -28.108)},
     {'Elevators': (-21.79, -10.53), 'Key West': (15.51, 24.3),
      'Starbucks': (-24.63, 3.46), 'Food hall': (-16.9, 29.04),
      'Ginsburg Lounge': (-34.58, -33.71), 'Sanibel': (-3.77, 21.24),
@@ -125,6 +126,7 @@ def analyze(out):
             assert sum(g[0]=='Seminar chair' and carpet[3].covers(g[3]) for g in raw)==seats,label
     chamber={'Committee seat':5,'Conference seat':18,'Classroom seat':58,'Theater seat':26}
     assert Counter(g[0] for g in raw if g[0] in chamber)==chamber
+    assert sum(item['Name']=='Conference microphone' for item in model)==81
     platform=S.union_all([g[3] for _,g in all_geometry if g[0]=='Charge On floor'])
     frame=-26.054+17.671j
     axis=polar(.798)
@@ -163,6 +165,10 @@ def analyze(out):
         regions = sorted(S.get_parts(free), key=lambda p: -p.area)
         connected = regions[0]
         unreachable = {name: round(connected.distance(S.Point(*p)),2) for name,p in LANDMARKS[f].items() if connected.distance(S.Point(*p))>2.0}
+        if f==0:
+            for label,p in {"LaunchPad interior":(-16.6,-20.756),"Knight Stop interior":(-16.6,-28.108)}.items():
+                gap=connected.distance(S.Point(*p))
+                if gap>.08:unreachable[label]=round(gap,2)
         if f==1:
             for label,x,y,axis,w,d,h,seats in meeting:
                 entry=complex(x,y)+axis*1j*(-d*ft/2+.52)

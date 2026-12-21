@@ -151,6 +151,9 @@ def seal(s,fill,footprint):
    t.rod('Braided cord',at(j/6),at((j+1)/6),.037,'332324','Fabric')
   t.box('Cord guard',*xy((a+b)*.5),.041,abs(b-a),.064,.78,'241d1c',axis=(b-a)/abs(b-a),solid=True,Transparency=1,CastShadow=False)
 
+skylight_color='d8ad59'
+skylight_transparency=.39
+
 def skylight(root):
  t=root.child(*xy(atrium))
  # The lantern above the two galleries sits on a clipped rectangular drum.
@@ -168,8 +171,8 @@ def skylight(root):
   return np.array([p.real,h,-p.imag])
  for j in range(16):
   a,b=[polar(pi*k/8)*d for k in (j,j+1)]
-  def pane(*args,**kw):t.put(*args,**kw,Transparency=.52,CastShadow=False,Reflectance=.075)
-  triangle(pane,pos(a,z),pos(b,z),pos(0,z+rise),'Skylight panel','b3d7e6','Glass',.038)
+  def pane(*args,**kw):t.put(*args,**kw,Transparency=skylight_transparency,CastShadow=False,Reflectance=.075)
+  triangle(pane,pos(a,z),pos(b,z),pos(0,z+rise),'Skylight panel',skylight_color,'Glass',.038)
   t.rod('Radial roof mullion',(*xy(a),z),(0,0,z+rise),.127,'ebe9e4','Metal',False,.113)
   for f in (.203,.447,.694,.943):
    k=z+rise*(1-f)
@@ -178,6 +181,21 @@ def skylight(root):
    lamp(t.cylinder('Roof cove',*xy(a*.975),z-.12,.208,.117,'ffffeb','Neon'),.415,24,'fff9ee')
  t.cylinder('Hub cover',0,0,z+rise-.23,1.485,.269,'efede5')
  lamp(t.cylinder('Oculus',0,0,z+rise-.267,1.032,.041,'fffbec','Neon'),.722,43,'eef6ff')
+def skylight_interior(root):
+ # Fine secondary glazing bars visible in UCF's upward-looking photograph.
+ # All existing primary mullions and pane geometry are preserved.
+ t=root.child(*xy(atrium))
+ z=top+1.183
+ rise=1.932
+ d=7.66
+ for j in range(16):
+  a,b=[polar(pi*k/8)*d for k in (j,j+1)]
+  mid=(a+b)/2
+  t.rod('Skylight secondary radial bar',(*xy(mid),z-.055),(0,0,z+rise-.055),.045,'80745b','Metal',False)
+  for f in (.125,.325,.57,.82):
+   h=z+rise*(1-f)-.052
+   t.rod('Skylight secondary glazing bar',(*xy(a*f),h),(*xy(b*f),h),.038,'80745b','Metal',False)
+
 def colonnade(s):
  for i in range(8):
   # The stair and its swing wall replace the southwest support.

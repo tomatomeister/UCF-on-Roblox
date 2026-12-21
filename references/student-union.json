@@ -108,6 +108,18 @@
     [
       "https://www.ucf.edu/admissions/undergraduate/wp-content/uploads/sites/4/2019/10/UCF-Campus-Tour-1600x800.jpg",
       "Approach from the library. Recessed entrance, roundels, facade openings, sign, lamps, garden, patio and palms."
+    ],
+    [
+      "https://studentunion.ucf.edu/charge-on-chamber/",
+      "Official photographs show a long straight central conference table, opposing rows of rolling chairs, dark wood desktop, gold window wall, white ceiling coves and installed voting/AV. Official inventory specifies microphone-equipped head, conference and classroom places."
+    ],
+    [
+      "https://www.fp.ucf.edu/wp-content/uploads/Student-Union-Renovation-Remodel-Supplemental.pdf",
+      "Existing-condition photos on PDF pp. 5–7 show amber radial skylight, crossed lights and gold Chamber entrance wall, LaunchPad and Knight Stop glazed frontages, pale public corridor tiles and white grid ceiling."
+    ],
+    [
+      "https://fp.ucf.edu/projects/student-union-renovation-2026/",
+      "Scheduled 2026–27 renovation includes event spaces and skylight. Existing-condition photos document the earlier completed building, and are not as-built documentation of the renovation."
     ]
   ],
   "limitations": [
@@ -148,6 +160,30 @@
         "Chamber continuous curved desktops and narrow front panels, gray plank joints and glazing aligned to existing facade openings; corridor dado, tiled stairs and rounded rails."
       ],
       "uncertainty": "Room and facade registration, acoustic finish specifications, coffer sizes and exact decorative patterns are photo estimates. Chamber inner glazing has an inferred setback from existing facade. The published room dimensions and seat counts are retained."
+    },
+    "publicFrontsAndSkylight": {
+      "evidence": [
+        "UCF existing-condition supplemental PDF, pages 5–7; cached excerpts under cache/student-union-overhaul.",
+        "UCF Charge On Chamber official photo gallery COC-9872.jpg, COC-9874.jpg, COC-9877.jpg and published room inventory."
+      ],
+      "modeled": [
+        "Replaced generic closed LaunchPad and food counter with glazed Blackstone LaunchPad/Knight Stop entries, visible shallow public-facing retail fixtures and merchandise, open parked glass door leaves, pale tiled corridor and ceiling grid.",
+        "Amber existing skylight panel finish, secondary interior radial glazing bars, Chamber gold entrance wall with crossed luminous strips and lettering.",
+        "Corrected Chamber center to a long straight 18-place opposing conference table, dark desktops, lighter chair frames and 81 installed microphones. Retained 5 head, 58 classroom and 26 theater seats."
+      ],
+      "uncertainty": "Model uses inferred shop positions and depth from existing visitor-map registration. Actual adjoining tenant walls, room depths, fixture contents, exact branding, tile joints, skylight framework and AV/voting hardware are approximate. New renovation conditions and exact Chamber podium, window plane and desk arrangement require verified as-built evidence.",
+      "cachedReferenceSHA256": {
+        "student-union-overhaul/COC-9872.jpg": "62d0384c05fe2656995bdd553a63d2aa71043d2e97d4b552819d1bc128fe5690",
+        "student-union-overhaul/SU-supplemental-p5-1-Im0.jpg": "c98f14c7cbf3f12f7bcd0d411b00a564b5d4910823fc9fda24b54555539bb3ba",
+        "student-union-overhaul/COC-9874.jpg": "7abd3b810c12a7ef273f239824de91c10f33709cfeb37e870db352ada9868ebc",
+        "student-union-overhaul/COC-9877.jpg": "25e988ead9678cf4ad407ff1461235ad5dbfd4b3cc37dd57b57a2f07fe862986",
+        "student-union-overhaul/SU-supplemental-p6-1-Im0.jpg": "35881c434a2bd3f86cc07fddda8509206d9b7c97ffa15e33bbd15a9b9edda1a9",
+        "student-union-overhaul/COC-HMS02367.jpg": "6016f4c22171113cb7af82a56a2a3ce5ad0fbec9b8a0409623d0a2c09e1359aa",
+        "student-union-overhaul/COC-9878.jpg": "a7de51382f3a73fe4bceb3b65666e12e101af36abe9c1970587247139e432f3f",
+        "student-union-overhaul/SU-supplemental-p5-2-Im1.jpg": "dc07a4ea2189dddcd2ff71d9cccfebaa9d34d236b7e5e7fc5d4d68d4a44c7697",
+        "student-union-overhaul/SU-supplemental-p7-2-Im1.jpg": "b90f62256e0f0cf1534e724acbff045137920b900b9ab8c8507ced12e5def60d",
+        "student-union-overhaul/SU-supplemental-p7-1-Im0.jpg": "5d709e57484217782e4f1f7c53fc9e380115f8dab46a23e6b6c20ec9a9c45e55"
+      }
     }
   }
 }

@@ -25,6 +25,80 @@ def frontage(s,x,y,u,L,title,line='',accent='6b523e',glass=True):
  for j in range(max(1,int(L/1.8))):
   k=max(1,int(L/1.8))
   disk(t,L*((j+.5)/k-.5),-.201,2.558,.064)
+def retail_front(s,x,y,L,title,shop=False):
+ # UCF's 2024 existing-condition photograph shows full-height shop
+ # glazing, dark LaunchPad framing, a pale Knight Stop header and shelves.
+ # Use the visitor-map frontage registration; the deeper tenant plan is unknown.
+ t=s.child(x,y,-1j)
+ frame='a1a3a0' if shop else '282b2c'
+ gold='c6a342'
+ opening=1.8 if shop else 1.62
+ door_x=L*.24 if shop else 0
+ left,right=door_x-opening/2,door_x+opening/2
+ t.box('Retail gold fascia',0,.055,2.58,L,.219,.72,'e0c593' if shop else gold)
+ t.label('Retail name',title,0,-.065,2.78,L*.87,.32,'302c28',face='Back')
+ for a,b in [(-L/2,left),(right,L/2)]:
+  if b-a<.09:continue
+  N=max(1,round((b-a)/1.04))
+  for j in range(N):
+   p,q=a+(b-a)*j/N,a+(b-a)*(j+1)/N
+   t.box('Retail storefront glass',(p+q)/2,0,.08,q-p-.044,.043,2.43,'ccd8d9','Glass',Transparency=.82,solid=True)
+   t.box('Retail shop mullion',p,0,.025,.051,.089,2.54,frame,'Metal',solid=True)
+  t.box('Retail shop mullion',b,0,.025,.051,.089,2.54,frame,'Metal',solid=True)
+  for z in (.057,1.03,2.51):
+   t.box('Retail frame rail',(a+b)/2,0,z,b-a,.085,.047,frame,'Metal')
+ for side in (-1,1):
+  v=t.child(door_x+side*(opening/2-.065),.42,1j)
+  v.box('Parked glazed shop leaf',0,0,.081,.78,.045,2.36,'cbd4d5','Glass',Transparency=.8,solid=True)
+  for k in (-1,1):v.box('Shop leaf stile',k*.408,0,.03,.05,.078,2.45,frame,'Metal')
+  for h in (.04,1.02,2.43):v.box('Shop leaf rail',0,0,h,.85,.086,.05,frame,'Metal')
+  v.rod('Door pull',(side*.21,-.061,.94),(side*.21,-.061,1.25),.026,frame)
+ t.box('Retail head rail',0,0,2.55,L,.10,.056,frame,'Metal')
+ for side in (-1,1):t.box('Shop return',side*(L/2-.07),1.44,.014,.14,2.88,3.28,'e3d5ba',solid=True)
+ t.box('Shop rear partition',0,2.85,.014,L,.129,3.28,'e2d5bd',solid=True)
+ t.box('Retail ceiling',0,1.41,3.21,L,2.9,.12,'eeeae2','SmoothPlastic')
+ if shop:
+  # Only the shallow public-facing portion seen in the photo is modeled.
+  for j in range(3):
+   v=t.child(-L/2+.65+j*1.12,2.46)
+   v.box('Store shelving back',0,.14,.025,1.01,.083,1.97,'696563','Metal',solid=True)
+   for h in (.13,.58,1.03,1.48,1.93):
+    v.box('Store shelf',0,-.055,h,1.02,.48,.048,'9b9890','Metal',solid=True)
+    if h<1.9:
+     for k in range(5):
+      v.box('Packaged merchandise',-.39+k*.19,-.065,h+.048,.145,.20,.26,('c8b56b','904b45','e4d7bc','6e807b','a8936d')[(j+k)%5],'SmoothPlastic')
+  t.box('Retail sales counter',2.56,2.09,.022,1.16,.65,.99,'725343','Wood',solid=True)
+  t.box('Retail checkout top',2.56,2.09,1.012,1.22,.72,.077,'b8a28a','SmoothPlastic',solid=True)
+  register(t,2.56,2.09,1.09)
+ else:
+  t.box('LaunchPad entry panel',-L*.31,-.047,.08,.36,.038,2.42,'252729','SmoothPlastic')
+  t.label('LaunchPad glass lettering','START\nSOMETHING',L*.31,-.031,.45,L*.29,.44,'ffffff',face='Back')
+  t.box('LaunchPad reception counter',0,2.42,.022,1.43,.52,.99,'453e36','Wood',solid=True)
+ for p in (-L*.28,L*.28):disk(t,p,1.46,3.21,.115,True)
+
+def retail_arcade_finish(t):
+ # Existing-condition photograph: glossy pale tiles, suspended white ceiling
+ # grid and rectangular flush light panels at the two storefronts.
+ x0,x1=-23.82,-17.62
+ y0,y1=-29.88,-18.96
+ t.box('Retail arcade floor finish',(x0+x1)/2,(y0+y1)/2,.002,x1-x0,y1-y0,.018,'e2ded4','Marble')
+ for j in range(1,11):
+  x=x0+(x1-x0)*j/11
+  t.box('Retail floor joint',x,(y0+y1)/2,.019,.015,y1-y0,.015,'bcb9b1','SmoothPlastic')
+ for j in range(1,19):
+  y=y0+(y1-y0)*j/19
+  t.box('Retail floor joint',(x0+x1)/2,y,.019,x1-x0,.015,.015,'bcb9b1','SmoothPlastic')
+ t.box('Retail arcade ceiling',(x0+x1)/2,(y0+y1)/2,3.34,x1-x0,y1-y0,.12,'f0eee8','SmoothPlastic')
+ for j in range(1,11):
+  x=x0+(x1-x0)*j/11
+  t.box('Retail ceiling grid',x,(y0+y1)/2,3.323,.025,y1-y0,.019,'bebdb7','Metal')
+ for j in range(1,19):
+  y=y0+(y1-y0)*j/19
+  t.box('Retail ceiling grid',(x0+x1)/2,y,3.323,x1-x0,.025,.019,'bebdb7','Metal')
+ for x in (-22.17,-19.35):
+  for y in (-28.17,-24.72,-21.28):
+   lamp(t.box('Retail ceiling light',x,y,3.306,.544,.574,.026,'fff9ed','Neon'),.62,16,'fff6e3')
+
 def desk(s):
  # The map puts the information desk on the east edge of the open floor.
  t=s.child(7.93,-3.479,-1j)
@@ -72,7 +146,9 @@ def ground(root):
  frontage(t,-35.731,-28.584,1,7.55,'FAMILY ROOM','',trim,False)
  frontage(t,-44.633,-34.653,-1,5.082,'COMMUNITY OUTREACH','153','555256',False)
  frontage(t,-39.551,-34.653,-1,5.082,'VOLUNTEER UCF','154','555256',False)
- frontage(t,-17.546,-20.756,-1j,3.478,'LAUNCH PAD','','815936',False)
+ retail_front(t,-17.546,-20.756,3.478,'BLACKSTONE LAUNCHPAD')
+ retail_front(t,-17.546,-26.438,6.958,'KNIGHT STOP',True)
+ retail_arcade_finish(t)
  frontage(t,-34.933,-34.653,-1,4.089,'BIKE N’ GOLD','102 H','7a592f')
  frontage(t,-23.277,-34.653,-1,7.49,'COLLEGE OPTICAL','102 G','4c6768')
  frontage(t,-16.573,-32.846,-1,4.911,'TICKET CENTER','',trim,False)
@@ -80,7 +156,6 @@ def ground(root):
  frontage(t,13.787,4.032,1,8.276,'RESTROOMS','',trim,False)
  for x,y,d,L,title,color,labels in [
   (-25.44,-23.104,1j,7.46,'PURPLE OCEAN','4c3659',('BOWLS','FRUIT','DRINKS')),
-  (-17.546,-26.438,-1j,6.958,'KNIGHTSTOP','625538',('SNACKS','COFFEE','TOPPER’S')),
   (8.777,-15.566,-1j,6.274,'LOCAL BITES','a15231',('LOCAL','SPECIALS','SIDES')),
   (13.243,-26.646,1,6.171,'SMOOTHIE KING','9a3430',('FRUIT','BLENDS','EXTRAS'))
  ]:counter(t,x,y,d,L,title,color,labels)
@@ -143,7 +218,7 @@ def conference_chair(s,x,y,axis,name):
  # The completion photo shows dark upholstered rolling mesh-back chairs.
  t=s.child(x,y,axis)
  t.box(name,0,0,.439,.474,.445,.083,'36383b','Fabric',cls='Seat',solid=True,CanTouch=False)
- t.box('Chair back frame',0,-.222,.52,.462,.071,.445,'292a2b','Metal')
+ t.box('Chair back frame',0,-.222,.52,.462,.071,.445,'b8b9b7','Metal')
  for j in range(9):
   t.box('Chair mesh',0,-.266,.552+j*.042,.381,.023,.026,'55585a','Fabric')
  for side in (-1,1):
@@ -157,7 +232,7 @@ def conference_chair(s,x,y,axis,name):
 
 def chamber_desk(t,span,name,chair_name,microphone,desktop=True,support=True):
  if desktop:
-  t.box(name,0,0,.746,span,.601,.065,'c9b79f','Wood',solid=True)
+  t.box(name,0,0,.746,span,.601,.065,'68513e','Wood',solid=True)
   t.box('Desk front panel',0,.219,.056,span,.067,.704,'494740',solid=True)
  if support:
   t.box('Desk end support',-span*.43,.016,.029,.061,.527,.72,'494740','Wood',solid=True)
@@ -184,7 +259,16 @@ def chamber(root,fill):
  for side in (-1,1):
   color='e8e7e3'
   t.box('Chamber partition',side*(L/2-.31),-.389,.02,.166,10.384,H,color,'SmoothPlastic',solid=True)
-  t.box('Chamber front',side*4.89,-7.466,0,4.89,.113,H,'d4b080',solid=True)
+  t.box('Chamber front',side*4.89,-7.466,0,4.89,.113,H,'d8b44c',solid=True)
+  t.box('Chamber entry dark skirting',side*4.89,-7.536,0,4.89,.045,.149,'4b4743')
+ # The official existing-condition photograph shows crossed luminous lines
+ # against the gold entrance wall and dark dimensional lettering.
+ for j in range(4):
+  for direction in (-1,1):
+   a=(-7.04+j*.64,-7.548,.38 if direction>0 else 2.52)
+   b=(-5.66+j*.64,-7.548,2.52 if direction>0 else .38)
+   t.rod('Chamber lobby luminous diagonal',a,b,.042,'fff1ac','Neon',False)
+ t.label('Chamber lobby letters','CHARGE ON\nCHAMBER',4.92,-7.549,1.48,3.39,.63,'38332c',face='Back')
  sign(t,'340    CHARGE ON CHAMBER',0,-7.561,2.893,4.12,.375)
  # CPPI's chamber photo shows large glazed bays beside gold-painted
  # piers. The prior solid presentation wall hid the actual exterior.
@@ -213,13 +297,22 @@ def chamber(root,fill):
  for k in range(5):
   v=t.child(1.225*(k-2),5.28,-1)
   chamber_desk(v,1.225,'Head table','Committee seat',True)
- # Two symmetric banks leave the center and the door-side cross aisle open.
- # Desk lengths follow their circular chords; installed microphones appear
- # at the head table and the central conference desks only.
+ # The official Chamber gallery shows a straight central conference table
+ # with nine places facing nine, surrounded by separate outer desk banks.
+ t.box('Central conference tabletop',0,0,.746,1.39,6.52,.065,'514138','Wood',solid=True)
+ t.box('Central conference pedestal',0,0,.04,.29,6.26,.705,'403b35','Wood',solid=True)
+ for side in (-1,1):
+  for j in range(9):
+   y=(j-4)*.724
+   conference_chair(t,side*1.10,y,side*1j,'Conference seat')
+   t.rod('Conference microphone',(side*.35,y,.817),(side*.65,y,1.102),.023,ink)
+   t.box('Microphone base',side*.35,y,.811,.17,.13,.043,'333438')
+   t.box('Voting control',side*.46,y+.18,.811,.112,.089,.027,'343941')
+ # The published room inventory identifies installed microphones at all
+ # five head, eighteen conference and fifty-eight classroom places.
  for radius,count,angle,name,seat,mic in [
-  (2.79,9,1.06,'Conference desk','Conference seat',True),
-  (4.49,14,1.02,'Classroom desk','Classroom seat',False),
-  (6.18,15,.88,'Classroom desk','Classroom seat',False)
+  (4.49,14,1.02,'Classroom desk','Classroom seat',True),
+  (6.18,15,.88,'Classroom desk','Classroom seat',True)
  ]:
   pitch=2*angle/(count-1)
   span=2*radius*sin(pitch*.5)-.012
@@ -235,7 +328,7 @@ def chamber(root,fill):
     steps=48
     angles=[phase-angle-pitch*.48+(2*angle+pitch*.96)*j/steps for j in range(steps+1)]
     return S.Polygon([xy(polar(a)*r1) for a in angles]+[xy(polar(a)*r0) for a in reversed(angles)])
-   floor(t,fill,sector(radius-.30,radius+.30),.811,.065,'c9b79f','Wood',name+' continuous top',True,.006)
+   floor(t,fill,sector(radius-.30,radius+.30),.811,.065,'68513e','Wood',name+' continuous top',True,.006)
    floor(t,fill,sector(radius-.30,radius-.24),.749,.125,'484543','SmoothPlastic','Curved desk edge',False,.006)
    band=sector(radius+1.095,radius+1.119).intersection(outline)
    floor(t,fill,band,.031,.015,'c0bab0','Metal','Curved floor transition trim',False,.005)

@@ -23,6 +23,13 @@ def edge_lines(s,geom,z,h,name,c,solid=False):
   if not isinstance(line,S.LineString):continue
   for a,b in zip(line.coords,list(line.coords)[1:]):
    wall(s,name,complex(*a),complex(*b),z,h,c,'Brick',.228,solid)
+def skylight_finish(records):
+ # Existing-condition skylight photographs confirm amber translucent glass.
+ # Maintain all serialized shell geometry and edit only pane finish.
+ for item in records:
+  if item['Name']=='Skylight panel':
+   item['Properties'].update(Color=rgb(core.skylight_color),Transparency=core.skylight_transparency)
+
 def roof(part,parts,g,fill):
  s=here(part,parts)
  region=local(g)
@@ -236,6 +243,7 @@ def indoor(part,parts,fill,g):
  for x,y,z in [(-42.95,-30.313,3.183),(-40.332,1.213,3.414),(-51.948,-1.61,4.68),(-52.411,11.87,4.21),(-53.199,-14.48,4.66)]:
   lamp(s.box('Arcade light',x,y,z,.037,.034,.024,white,Transparency=1),.821,29)
  core.hall(s,fill,local(g))
+ core.skylight_interior(s)
  core.elevator(s)
  events.events(s,fill)
  food.dining(s,fill,main)

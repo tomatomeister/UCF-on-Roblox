@@ -27,7 +27,7 @@ For a local interior or exterior edit, look up the building area ID in `generate
 .venv-linux/bin/python dev.py package --building a308490528 --union-interior
 ```
 
-Use `--union-interior` with the Student Union alone to preserve its serialized exterior and previously tested entrances. Repeat `--building` for multiple existing non-garage buildings when regenerating the entire selected models. Review the candidate's changed model and corresponding row in `generated.csv` before copying them back into the working source tree. A targeted build skips the terrain, roads, parking, landscaping and route regeneration. For footprint changes, parking garages, shared site geometry, terrain, exterior approaches or navigation changes, use the full candidate workflow and review geometry and route differences before adopting its outputs.
+Use `--union-interior` with the Student Union alone to preserve its serialized exterior geometry and previously tested entrances. The amber skylight finish is applied to the existing glazing records without changing their transforms. Repeat `--building` for multiple existing non-garage buildings when regenerating the entire selected models. Review the candidate's changed model and corresponding row in `generated.csv` before copying them back into the working source tree. A targeted build skips the terrain, roads, parking, landscaping and route regeneration. For footprint changes, parking garages, shared site geometry, terrain, exterior approaches or navigation changes, use the full candidate workflow and review geometry and route differences before adopting its outputs.
 
 ```sh
 .venv-linux/bin/python dev.py package --full

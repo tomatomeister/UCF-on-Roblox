@@ -191,6 +191,7 @@ for i,(tags,g) in B.items():
   model=json.loads(Path('world/Buildings/'+i+'.model.json').read_text())
   first=next(j for j,obj in enumerate(model['Children']) if obj['Name']=='Union carpet')
   parts.extend(model['Children'][:first])
+  student_union.skylight_finish(parts)
   student_union.indoor(part,parts,fill,g)
   row=existing[i]
   inventory.append([i,row['name'],row['UCF'],row['estimated_m'],len(parts),row['status']])
