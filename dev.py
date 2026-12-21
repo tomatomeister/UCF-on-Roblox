@@ -38,6 +38,9 @@ def snapshot():
         (cache / name).symlink_to(ROOT / 'cache' / name)
     for name in ('ground.npy', 'rows06.json'):
         shutil.copy2(ROOT / 'cache' / name, cache / name)
+    archive = ROOT / 'UCF Source 1.14.zip'
+    if archive.is_file():
+        (folder / archive.name).symlink_to(archive)
     release = folder / 'release/1.31'
     release.mkdir(parents=True)
     for source in (ROOT / 'release/1.31').glob('*.md'):
@@ -49,7 +52,7 @@ def snapshot():
 
 def validate(folder):
     for script in ('audit_scene.py', 'audit_walk.py', 'audit_parking.py',
-                   'audit_library.py', 'audit_foliage.py', 'check_rooms.py',
+                   'audit_library.py', 'audit_foliage.py', 'audit_kitchens.py', 'check_rooms.py',
                    'tests/parking_angles.py'):
         run(folder, PYTHON, script)
     # Geographic discrepancies are historically accepted but must remain visible.
