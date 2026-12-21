@@ -1,8 +1,9 @@
 """Check all new furnishings against OSM shells independent of the game client."""
 from validate import areas
+# Arena geometry has its own generator and Studio checks since 1.30.
 from details import commons,pair
 from shapely.geometry import Polygon
-for b,k in [('a309479816','88'),('a308490448','95'),('a315876460','50'),('a309480214','1')]:
+for b,k in [('a309479816','88'),('a308490448','95'),('a309480214','1')]:
  g=areas[b][1]
  parts=[]
  bad=[]

@@ -17,10 +17,22 @@ import canopy
 import elevations
 from validate import *
 import landscape,district,podium,plaza,facades,grades,parking,honors,details,landmarks,residence,public_spaces
-import math,random
+import argparse,math,random
+parser=argparse.ArgumentParser(description='Generate campus geometry from cached research.')
+parser.add_argument('--building',action='append',default=[],metavar='AREA_ID',help='Regenerate existing non-garage building models using cached terrain; repeat for multiple buildings.')
+selected=set(parser.parse_args().building)
 random.seed(132)
 C=areas['a2318457'][1]
-grades.fit(areas,C,dem,proj,toDEM)
+if selected:
+ existing={r['area']:r for r in csv.DictReader(open('generated.csv'))}
+ for ident in selected:
+  if ident not in existing or ident not in B or not C.covers(B[ident][1].centroid):
+   parser.error(f'Unknown existing campus building: {ident}')
+  if B[ident][0].get('parking')=='multi-storey' or existing[ident]['name'].startswith('Parking Garage'):
+   parser.error(f'{ident} requires a full build to regenerate parking rows')
+ grades.load()
+else:
+ grades.fit(areas,C,dem,proj,toDEM)
 S=3.57
 base=None
 parts=[]
@@ -40,7 +52,17 @@ def part(name,p,y,size,col,mat='Concrete',u=1,cls='Part',rot=None,**kw):
  assert max(prop['Size'])<=2048,(name,size)
  parts.append(dict(ClassName=cls,Name=name,Properties=prop))
 def fill(g,y,h,col,mat,detail=.4):
- for tri in s.get_parts(s.constrained_delaunay_triangles(g.simplify(detail))):
+ outline=g.simplify(detail)
+ try:
+  triangles=s.constrained_delaunay_triangles(outline)
+ except s.errors.GEOSException:
+  # GEOS on Linux can retain near-coincident vertices after rotations.
+  # Snap only on failure, at sub-micrometre precision, and check coverage.
+  snapped=s.set_precision(outline,1e-7)
+  assert outline.symmetric_difference(snapped).area<.0001
+  triangles=s.constrained_delaunay_triangles(snapped)
+  assert snapped.symmetric_difference(s.union_all(s.get_parts(triangles))).area<.0001
+ for tri in s.get_parts(triangles):
   v=[complex(*p) for p in list(tri.exterior.coords)[:3]]
   a,b,c=max(((v[j],v[j-2],v[j-1]) for j in range(3)),key=lambda t:abs(t[0]-t[1]))
   u=(b-a)/abs(b-a); foot=a+u*((c-a)/u).real
@@ -56,105 +78,110 @@ def edges(g):
   for r in s.get_rings(poly):
    pts=[complex(*p) for p in r.coords]
    yield from zip(pts,pts[1:])
-base=0
-grades.terrain(part,reflecting.basin().union(hitt.terrain_cut(areas[hitt.key][1])),fill)
-base=None
-part('Tower III • East walk',356+507j,.11,(2,.1,2),'FFFFFF',cls='SpawnLocation',Transparency=1,Duration=0,Neutral=True)
-write('Ground')
-for i,(t,g) in areas.items():
- if not C.intersects(g) or 'building' in t:continue
- if t.get('highway')=='pedestrian' and t.get('area')=='yes':
-  fill(g.intersection(C),.082,.1,'cbbda6','Concrete',.16)
- elif i=='a545437624':continue
- elif t.get('natural')=='water':fill(g.intersection(C),.038,.14,'264755','Glass',.7)
+if not selected:
+ base=0
+ grades.terrain(part,reflecting.basin().union(hitt.terrain_cut(areas[hitt.key][1])),fill)
+ base=None
+ part('Tower III • East walk',356+507j,.11,(2,.1,2),'FFFFFF',cls='SpawnLocation',Transparency=1,Duration=0,Neutral=True)
+ write('Ground')
+ for i,(t,g) in areas.items():
+  if not C.intersects(g) or 'building' in t:continue
+  if t.get('highway')=='pedestrian' and t.get('area')=='yes':
+   fill(g.intersection(C),.082,.1,'cbbda6','Concrete',.16)
+  elif i=='a545437624':continue
+  elif t.get('natural')=='water':fill(g.intersection(C),.038,.14,'264755','Glass',.7)
 
- elif t.get('leisure')=='swimming_pool':landscape.water(part,parts,g,fill,edges,i)
- elif i=='a37023055':
-  fill(g,.036,.09,'a84940','Concrete',.23)
-  district.lanes(part,parts,g)
- elif t.get('leisure')=='pitch':
-  tennis=t.get('sport')=='tennis'
-  fill(g,.063,.1,'527996' if tennis else '41734a','Concrete' if tennis else 'Grass')
-  if i=='a315876530':ballpark.diamond(part,fill,g)
-  if i!='a315876472' and C.covers(g.centroid):district.stripe(part,parts,g,t.get('sport'))
-pavement=parking.surface(areas,C)
-fill(pavement,.02,.1,'64686c','Asphalt',.08)
-write('Surfaces')
-base=grades.z(millican.position(reflecting.X,reflecting.Y))
-assert abs(base-reflecting.datum)<.001,'Check water elevation against the new terrain.'
-reflecting.build(part,parts,areas,fill)
-write('ReflectingPond')
-base=grades.z(memory_mall.O)
-memory_mall.build(part,parts,fill,areas,data,local)
-write('MemoryMall')
-base=grades.z(knights_plaza.O)
-knights_plaza.build(part,parts,fill,areas,data,local)
-write('KnightsPlaza')
-base=grades.z(tower_shell.O)
-assert abs(base)<.001
-tower_court.build(part,parts,fill,areas,data,local)
-write('TowerCourt')
-base=grades.z(student_union.O)
-assert abs(base-.245)<.001
-union_gardens.build(part,parts,fill,areas)
-write('UnionGrounds')
-base=0
-transit.paving(part,grades.road)
-s121.paving(part,grades.road)
-for i,t,raw,*_ in data:
- if not i.startswith('w') or 'highway' not in t:continue
- # These two crossings and the paved median are made as one assembly.
- if i in plaza_crossings.crossings or i in ('w479401357','w479401358','w157935030'):continue
- h=t['highway']
- g=local(s.from_wkt(raw)).intersection(C.buffer(10))
- if i=='w1416775259':
-  from mensa_walk import side,E,A
-  g=s.LineString([g.coords[0],*[details.pair(E+A*z) for z in side[1:]],*list(g.coords)[7:]])
- if i=='w479401356':
-  from mensa_walk import adjusted
-  g=adjusted(g.coords)
- if i in plaza_crossings.carriageways:g=plaza_crossings.corridor(i,g,knights_plaza)
- if g.is_empty:continue
- foot=h in ('footway','path','cycleway','steps','pedestrian','bridleway')
- width=parking.width(t)
- # Keep the full clear width across the sloping northern edge of the Mall.
- if i in ('w159918713','w159918716'):width=memory_mall.walks[int(i[1:])]
- if i in ('w1416801657','w1312695363','w1416801658'):width=5.64
- if t.get('area')=='yes' or i=='w334901079':continue
- for line in s.get_parts(g.simplify(.16).segmentize(450)):
-  pts=[complex(*p) for p in line.coords]
-  for a,b in zip(pts,pts[1:]):
-   if abs(a-b)<.05:continue
-   u=(b-a)/abs(b-a)
-   grades.road(part,a,b,width,.066 if foot else .025,.1,'d5cdba' if foot else '505358','Concrete' if foot else 'Asphalt',t.get('name',h),min(.6,width*.22))
-   if t.get('footway')=='crossing':
-    for j in range(int(abs(a-b))):grades.road(part,a+u*(j+.275),a+u*(j+.725),width,.132,.025,'faf4de','SmoothPlastic','Crosswalk',paint=True)
- if h in ('primary','secondary','tertiary','unclassified') and not g.is_empty:
-  for line in s.get_parts(g.simplify(.3).segmentize(430)):
-   pts=[complex(*v) for v in line.coords]
+  elif t.get('leisure')=='swimming_pool':landscape.water(part,parts,g,fill,edges,i)
+  elif i=='a37023055':
+   fill(g,.036,.09,'a84940','Concrete',.23)
+   district.lanes(part,parts,g)
+  elif t.get('leisure')=='pitch':
+   tennis=t.get('sport')=='tennis'
+   fill(g,.063,.1,'527996' if tennis else '41734a','Concrete' if tennis else 'Grass')
+   if i=='a315876530':ballpark.diamond(part,fill,g)
+   if i!='a315876472' and C.covers(g.centroid):district.stripe(part,parts,g,t.get('sport'))
+ pavement=parking.surface(areas,C)
+ fill(pavement,.02,.1,'64686c','Asphalt',.08)
+ write('Surfaces')
+ base=grades.z(millican.position(reflecting.X,reflecting.Y))
+ assert abs(base-reflecting.datum)<.001,'Check water elevation against the new terrain.'
+ reflecting.build(part,parts,areas,fill)
+ write('ReflectingPond')
+ base=grades.z(memory_mall.O)
+ memory_mall.build(part,parts,fill,areas,data,local)
+ write('MemoryMall')
+ base=grades.z(knights_plaza.O)
+ knights_plaza.build(part,parts,fill,areas,data,local)
+ write('KnightsPlaza')
+ base=grades.z(tower_shell.O)
+ assert abs(base)<.001
+ tower_court.build(part,parts,fill,areas,data,local)
+ write('TowerCourt')
+ base=grades.z(student_union.O)
+ assert abs(base-.245)<.001
+ union_gardens.build(part,parts,fill,areas)
+ write('UnionGrounds')
+ base=0
+ transit.paving(part,grades.road)
+ s121.paving(part,grades.road)
+ for i,t,raw,*_ in data:
+  if not i.startswith('w') or 'highway' not in t:continue
+  # These two crossings and the paved median are made as one assembly.
+  if i in plaza_crossings.crossings or i in ('w479401357','w479401358','w157935030'):continue
+  h=t['highway']
+  g=local(s.from_wkt(raw)).intersection(C.buffer(10))
+  if i=='w1416775259':
+   from mensa_walk import side,E,A
+   g=s.LineString([g.coords[0],*[details.pair(E+A*z) for z in side[1:]],*list(g.coords)[7:]])
+  if i=='w479401356':
+   from mensa_walk import adjusted
+   g=adjusted(g.coords)
+  if i in plaza_crossings.carriageways:g=plaza_crossings.corridor(i,g,knights_plaza)
+  if g.is_empty:continue
+  foot=h in ('footway','path','cycleway','steps','pedestrian','bridleway')
+  width=parking.width(t)
+  # Keep the full clear width across the sloping northern edge of the Mall.
+  if i in ('w159918713','w159918716'):width=memory_mall.walks[int(i[1:])]
+  if i in ('w1416801657','w1312695363','w1416801658'):width=5.64
+  if t.get('area')=='yes' or i=='w334901079':continue
+  for line in s.get_parts(g.simplify(.16).segmentize(450)):
+   pts=[complex(*p) for p in line.coords]
    for a,b in zip(pts,pts[1:]):
-    if abs(b-a)<1:continue
+    if abs(a-b)<.05:continue
     u=(b-a)/abs(b-a)
-    if t.get('oneway')!='yes':
-     grades.road(part,a,b,.13,.092,.021,'edc65b','SmoothPlastic','Lane',paint=True)
-    else:
-     for n in range(int(abs(b-a)/9)):
-      grades.road(part,a+u*(n*9+1.5),a+u*(n*9+4.5),.12,.092,.021,'ede9da','SmoothPlastic','Lane',paint=True)
-write('Ways')
-base=None
-planner=parking.Planner(part,*parking.features(data,local,C,areas))
-for j,lot in enumerate(s.get_parts(pavement)):
- if lot.area>400:planner.layout(lot,.02,'surface-'+str(j))
-parking.islands(part,fill,areas,pavement,C,parking.features(data,local,C,areas,True))
-parking.garage_d_refuge(part,fill,planner.rows)
-write('Parking')
-plaza.shade(part,parts,fill,areas)
-write('Plaza')
+    grades.road(part,a,b,width,.066 if foot else .025,.1,'d5cdba' if foot else '505358','Concrete' if foot else 'Asphalt',t.get('name',h),min(.6,width*.22))
+    if t.get('footway')=='crossing':
+     for j in range(int(abs(a-b))):grades.road(part,a+u*(j+.275),a+u*(j+.725),width,.132,.025,'faf4de','SmoothPlastic','Crosswalk',paint=True)
+  if h in ('primary','secondary','tertiary','unclassified') and not g.is_empty:
+   for line in s.get_parts(g.simplify(.3).segmentize(430)):
+    pts=[complex(*v) for v in line.coords]
+    for a,b in zip(pts,pts[1:]):
+     if abs(b-a)<1:continue
+     u=(b-a)/abs(b-a)
+     if t.get('oneway')!='yes':
+      grades.road(part,a,b,.13,.092,.021,'edc65b','SmoothPlastic','Lane',paint=True)
+     else:
+      for n in range(int(abs(b-a)/9)):
+       grades.road(part,a+u*(n*9+1.5),a+u*(n*9+4.5),.12,.092,.021,'ede9da','SmoothPlastic','Lane',paint=True)
+ write('Ways')
+ base=None
+ planner=parking.Planner(part,*parking.features(data,local,C,areas))
+ for j,lot in enumerate(s.get_parts(pavement)):
+  if lot.area>400:planner.layout(lot,.02,'surface-'+str(j))
+ parking.islands(part,fill,areas,pavement,C,parking.features(data,local,C,areas,True))
+ parking.garage_d_refuge(part,fill,planner.rows)
+ write('Parking')
+ plaza.shade(part,parts,fill,areas)
+ write('Plaza')
 levels={'132':7,'137':2,'50':5,'40':3,'91':4,'95':2,'52':3,'2':5,'1':4,'88':3}
 info={r[2]:(r[0],r[1]) for r in audit}
 inventory=[]
 for i,(tags,g) in B.items():
  if not C.covers(g.centroid):continue
+ # Keep the original seeded colour sequence when skipping unrelated buildings.
+ if selected and i not in selected:
+  random.choice(['bc795b','d6bc98','d3c3a8','cc956e'])
+  continue
  base=grades.z(complex(*g.representative_point().coords[0]))
  k,name=info.get(i,('',tags.get('name',i)))
  if i==s120.center:name='Wayne Densch Center for Student-Athlete Leadership'
@@ -426,6 +453,13 @@ for i,(tags,g) in B.items():
  inventory.append([i,name,k,height,len(parts),'reference-based sample interior' if k in ('132','2','52') else 'estimated common area' if entry else 'photo-informed exterior' if i in elevations.profiles or district.lake(name) or i in facades.towers or i in facades.brick else study.classify(i,tags)])
  write('Buildings/'+i,'Model')
 base=None
+if selected:
+ updated={row[0]:row for row in inventory}
+ assert updated.keys()==selected
+ header=['area','name','UCF','estimated_m','parts','status']
+ save('generated.csv',' '.join(header),[updated.get(ident,[row[key] for key in header]) for ident,row in existing.items()])
+ print('Regenerated',', '.join(sorted(selected)))
+ raise SystemExit(0)
 planner.save()
 save('generated.csv','area name UCF estimated_m parts status',inventory)
 print(len(inventory))

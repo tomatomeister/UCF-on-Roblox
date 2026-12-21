@@ -8,38 +8,48 @@ The [local post kit](previews/Preview-Posts-01/Start.html) includes Studio captu
 
 In the desktop preview, press **P** in Play to hide the guide, walk markers and proximity prompts. Press **P** again to restore them. **V** toggles first person. **M** restores the guide and opens the map. Roblox's own system icons and chat are separate. Use Save As to keep your changes in a personal copy.
 
-## Build from supplied models
+## Linux development workflow
 
-Rojo 7.7.1 was used on Apple Silicon. The source archive includes generated geometry and navigation so rebuilding the place does not require geographic downloads.
-
-```sh
-rojo build default.project.json -o Rebuilt.rbxl
-```
-
-## Regenerate models
-
-Python 3.13, working directory at project root. The cached path starts at build.py and assumes that cache/features.json and source references already exist. For a clean source extraction run the full sequence. Fetching can require hundreds of megabytes. Latest regional extracts and university web pages may change. The matching generated files are in the source ZIP.
+The OptiPlex is the primary source-development machine. Ubuntu uses Python 3.14 and Rojo 7.7.1 for Linux x86-64. The transferred Mac virtual environment and its Rojo archive are preserved. The exact Python packages are pinned in `requirements.txt`. Setup uses only project-local tools.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python fetch.py
-unzip -o cache/rojo.zip -d .venv/bin
-.venv/bin/python extract.py > cache/extract.log
-.venv/bin/python review.py
-.venv/bin/python build.py
-.venv/bin/python tour.py
-.venv/bin/python audit_walk.py
-.venv/bin/python audit_parking.py
-.venv/bin/python audit_library.py
-.venv/bin/python audit_scene.py
-mkdir -p release/1.31
-.venv/bin/python parking_review.py
-.venv/bin/python check_rooms.py
-.venv/bin/rojo build -o Rebuilt.rbxl
+./setup-linux.sh
+.venv-linux/bin/python dev.py build
+.venv-linux/bin/python dev.py validate
+.venv-linux/bin/python dev.py package
 ```
 
-fetch.py includes the macOS arm64 Rojo ZIP. Use your platform's Rojo on other systems. Validate source digests in manifest.json and inspect failures before using a fresh cache. Run references/get.py, references/photos.py and references/campus.py with the same interpreter to refresh local design references. Run validate.py separately for geographic review. It returns nonzero for unresolved discrepancies as documented in VALIDATION.md. The project owner approved development with these known gaps.
+`build` assembles the current generated models with Rojo. `validate` copies only the necessary source, models, cached inputs and release assets into a new `tmp/candidate-*` directory, then runs the offline checks. `package` also regenerates the four HTML guides, tests the Coverage search, builds the place, checks both ZIPs and writes SHA-256 checksums. Commands print the candidate directory and leave the existing preview and release archives intact. Node and zstd are already available on the server. The working directory is the project root.
+
+For a local interior or exterior edit, look up the building area ID in `generated.csv`, edit its existing generator, and regenerate only that model using the cached terrain. For example, the Student Union is `a308490528`.
+
+```sh
+.venv-linux/bin/python dev.py package --building a308490528
+```
+
+Repeat `--building` for multiple existing non-garage buildings. Review the candidate's changed model and corresponding row in `generated.csv` before copying them back into the working source tree. A targeted build skips the terrain, roads, parking, landscaping and route regeneration. For footprint changes, parking garages, shared site geometry, terrain, exterior approaches or navigation changes, use the full candidate workflow and review geometry and route differences before adopting its outputs.
+
+```sh
+.venv-linux/bin/python dev.py package --full
+```
+
+The full command uses `cache/features.json`, `cache/map.html`, `cache/elevation.tif` and `cache/gis.json` to build the geometry and run `tour.py`. The cached source files are shared read-only by convention. Candidate `ground.npy`, `rows06.json` and all generated outputs are independent. The source ZIP includes the generated scene and navigation, so building a place does not require geographic downloads. The original Mac `cache/rojo.zip` and geographic source digests in `manifest.json` are retained. Fetch or extract new data only for an explicitly required research update, using `fetch.py`, `extract.py` and `review.py` in that order. The Mac Rojo archive recorded by `fetch.py` is for Apple Silicon; Linux uses `setup-linux.sh`.
+
+### Offline validation and remote playtesting
+
+The offline workflow checks model inventory, finite orthonormal part transforms and dimensions, baked navigation link clearance, parking stripe and bay clearance, library seating and floor footprints, palm geometry, common-room furnishings and guide links. `Coverage.html` displays a searchable plan of buildings; `Parking.html` visualizes marked spaces. These are CPU-generated geometry previews. Existing Studio captures in `Views` are historical; candidate packages explicitly mark playtesting as pending. For actual lighting, meshes, collisions, streaming, prompts, stairs, seating, lifts and avatar movement, run Studio Edit and Play tests on a supported Windows or Mac workstation as described below.
+
+Retrieve a candidate over the existing private SSH connection (substitute the printed directory name and the server's reachable SSH hostname). On the remote workstation:
+
+```sh
+scp ai-dev@grandpoptiplex:/home/ai-dev/projects/ucf/tmp/candidate-EXAMPLE/release/1.31/UCF-Explorer-1.31.rbxl .
+scp 'ai-dev@grandpoptiplex:/home/ai-dev/projects/ucf/tmp/candidate-EXAMPLE/UCF Campus Explorer 1.31.zip' .
+scp ai-dev@grandpoptiplex:/home/ai-dev/projects/ucf/tmp/candidate-EXAMPLE/SHA256SUMS-1.31 .
+```
+
+Compare the downloaded place's SHA-256 with its entry in the checksum file (`sha256sum` on Linux or `shasum -a 256` on macOS). Open a scratch copy in Studio, test locally, and record results in `PROGRESS.md` and the appropriate release testing notes. Return the numbered reviewed place via SCP if needed. Use `desktop_preview.py` only after Studio acceptance to promote a numbered preview. Source synchronization uses the existing Git remote; candidate artifacts are intentionally kept locally in `tmp/` and transferred over SSH.
+
+For Mac source builds, the original command remains `rojo build default.project.json -o Rebuilt.rbxl`. Rojo 7.7.1 was used on Apple Silicon. The original Python 3.13 workflow remains available there.
 
 ## Layout
 

@@ -14,7 +14,7 @@ game=root/'UCF-Explorer-1.31.rbxl'
 assert game.read_bytes().startswith(b'<roblox!')
 from review_release import check
 check(root)
-files=[*Path('.').glob('*.py'),*Path('.').glob('*.md'),*Path('.').glob('*.json'),*Path('.').glob('*.csv'),*Path('.').glob('*.txt'),Path('references/baseline13.txt'),*Path('references').glob('*.json'),*Path('references').glob('*.py'),*root.glob('*.md')]
+files=[*Path('.').glob('*.py'),*Path('.').glob('*.sh'),*[p for p in Path('.').glob('*.md') if p.name!='ROBLOX-STUDIO-COMPATIBILITY.md'],*Path('.').glob('*.json'),*Path('.').glob('*.csv'),*Path('.').glob('*.txt'),Path('references/baseline13.txt'),*Path('references').glob('*.json'),*Path('references').glob('*.py'),*root.glob('*.md')]
 for folder in ['world','tests','src']:files.extend(Path(folder).rglob('*'))
 files.extend([Path('cache/rows06.json'),Path('cache/ground.npy')])
 src=bundle('UCF Source 1.31',files)
