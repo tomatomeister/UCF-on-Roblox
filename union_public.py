@@ -3,7 +3,7 @@ Program adjacency follows the visitor map. Staff-only spaces are frontages.
 """
 from union_space import *
 from union_dining import chair, cafe_table, table, counter, register, display, graphite, mustard, seat_colors
-from union_rooms import screen
+from union_rooms import screen, plank_finish
 
 def frontage(s,x,y,u,L,title,line='',accent='6b523e',glass=True):
  # A public counter or a closed office front facing local -y.
@@ -155,11 +155,14 @@ def conference_chair(s,x,y,axis,name):
   t.rod('Caster spoke',(0,0,.114),(*xy(p),.082),.038,ink)
   t.ball('Caster',*xy(p),.043,.073,.045,.075,'343537','SmoothPlastic')
 
-def chamber_desk(t,span,name,chair_name,microphone):
- t.box(name,0,0,.746,span,.601,.065,'cdc4b7','Wood',solid=True)
- t.box('Desk front panel',0,.219,.056,span,.067,.704,'494740',solid=True)
- for x in (-span*.44,span*.44):
-  t.box('Desk end support',x,.016,.029,.041,.527,.72,'494740','Wood')
+def chamber_desk(t,span,name,chair_name,microphone,desktop=True,support=True):
+ if desktop:
+  t.box(name,0,0,.746,span,.601,.065,'c9b79f','Wood',solid=True)
+  t.box('Desk front panel',0,.219,.056,span,.067,.704,'494740',solid=True)
+ if support:
+  t.box('Desk end support',-span*.43,.016,.029,.061,.527,.72,'494740','Wood',solid=True)
+ else:
+  t.rod('Desk metal support',(-span*.42,.19,.026),(-span*.42,.19,.746),.038,'57585a','Metal')
  if microphone:
   t.rod('Conference microphone',(.15,.206,.801),(.15,-.031,1.102),.023,ink)
   t.cylinder('Microphone base',.15,.206,.811,.114,.027,'333438')
@@ -176,14 +179,37 @@ def chamber(root,fill):
  L=50*ft;D=55*ft;H=15*ft
  outline=S.box(-L/2,-D/2,L/2,D/2).intersection(S.Point(0,.59).buffer(9.494,quad_segs=16))
  floor(t,fill,outline,.027,.028,'a8a19a','WoodPlanks','Charge On floor')
+ plank_finish(t,fill,outline,.029,.19,('a79d91','b2a89c','938b80','b8b0a4','9d958b'),340)
  floor(t,fill,outline,H+.161,.134,'f0efed','SmoothPlastic','Chamber ceiling')
  for side in (-1,1):
-  color='d0a443' if side<0 else 'e8e7e3'
+  color='e8e7e3'
   t.box('Chamber partition',side*(L/2-.31),-.389,.02,.166,10.384,H,color,'SmoothPlastic',solid=True)
   t.box('Chamber front',side*4.89,-7.466,0,4.89,.113,H,'d4b080',solid=True)
  sign(t,'340    CHARGE ON CHAMBER',0,-7.561,2.893,4.12,.375)
- screen(t,0,6.393,1.445,4.05,2.505)
- t.box('Presentation wall',0,6.723,.031,10.899,.151,H,'e8e7e3','SmoothPlastic',solid=True)
+ # CPPI's chamber photo shows large glazed bays beside gold-painted
+ # piers. The prior solid presentation wall hid the actual exterior.
+ # The transferred façade has intact existing glazing at local y~10.7;
+ # use transparent inner sidelights aligned in x with the three existing
+ # north façade bays. Their setback is an unresolved schematic registration,
+ # so preserve the exterior and nominal room footprint rather than inventing an outdoor view.
+ back=7.86
+ bays=[(-3.44,2.59),(.70,2.76),(4.95,2.76)]
+ edge=-6.37
+ def pier(a,b):
+  if b-a>.02:t.box('Mustard window pier',(a+b)/2,back,0,b-a,.18,H,'d8ad43','SmoothPlastic',solid=True)
+ for x,w in bays:
+  left,right=x-w/2,x+w/2
+  pier(edge,left)
+  t.box('Window sill wall',x,back,0,w,.171,.435,'d0a64f','SmoothPlastic',solid=True)
+  t.box('Window head wall',x,back,3.415,w,.171,H-3.415,'d8ad43','SmoothPlastic',solid=True)
+  t.box('Chamber view glazing',x,back,.435,w,.052,2.98,'d4e5e8','Glass',Transparency=.76,solid=True,Reflectance=.055)
+  for side in (-1,0,1):t.box('Window mullion',x+side*w*.5,back-.025,.435,.057,.104,2.98,'cacbc8','Metal')
+  for h in (.435,1.925,3.415):t.box('Window transom',x,back-.026,h,w,.104,.066,'cacbc8','Metal')
+  edge=right
+ pier(edge,6.67)
+ # Side returns close the room towards the actual windows without covering them.
+ for side in (-1,1):
+  wall(t,'Chamber back return',complex(side*6.6,back),complex(side*7.31,5.0),0,H,'e8e7e3','SmoothPlastic',.164,True)
  for k in range(5):
   v=t.child(1.225*(k-2),5.28,-1)
   chamber_desk(v,1.225,'Head table','Committee seat',True)
@@ -201,7 +227,18 @@ def chamber(root,fill):
    for j in range(count):
     radial=side*polar(-angle+j*pitch)
     v=t.child(*xy(radial*radius),radial*1j)
-    chamber_desk(v,span,name,seat,mic)
+    chamber_desk(v,span,name,seat,mic,desktop=False,support=j%3==0 or j==count-1)
+   # Continuous curved timber tabletop as in the photograph; narrow black
+   # facing and individual dark support panels replace the segmented slabs.
+   phase=0 if side==1 else pi
+   def sector(r0,r1):
+    steps=48
+    angles=[phase-angle-pitch*.48+(2*angle+pitch*.96)*j/steps for j in range(steps+1)]
+    return S.Polygon([xy(polar(a)*r1) for a in angles]+[xy(polar(a)*r0) for a in reversed(angles)])
+   floor(t,fill,sector(radius-.30,radius+.30),.811,.065,'c9b79f','Wood',name+' continuous top',True,.006)
+   floor(t,fill,sector(radius-.30,radius-.24),.749,.125,'484543','SmoothPlastic','Curved desk edge',False,.006)
+   band=sector(radius+1.095,radius+1.119).intersection(outline)
+   floor(t,fill,band,.031,.015,'c0bab0','Metal','Curved floor transition trim',False,.005)
  # Two audience rows, split by a continuous center aisle at the main entry.
  for y in (-5.98,-7.05):
   for side,count in ((-1,6),(1,7)):
@@ -215,6 +252,7 @@ def chamber(root,fill):
  outer=scale(inner,5.85,6.58)
  floor(t,fill,outer.difference(core),H-.303,.252,'eeede9','SmoothPlastic','Chamber soffit',False,.01)
  floor(t,fill,outer.buffer(.154).difference(outer),H-.185,.104,'d6d5d0','SmoothPlastic','Chamber cove',False,.01)
+ floor(t,fill,outer.buffer(.23).difference(outer.buffer(.154)),H-.153,.025,'f7f3e8','Neon','Indirect chamber light ring',False,.01)
  for j in range(24):
   a=polar(2*pi*j/24)
   disk(t,a.real*5.28,a.imag*6.01+.18,H-.315,.091,j%3==0)
@@ -236,7 +274,13 @@ def partitions(root):
  s=root.child(0,0,z=floors[0])
  def line(points,h=4.185,c='e7d9c1',material='SmoothPlastic'):
   for a,b in zip(points,points[1:]):
-   wall(s,'Public partition',a,b,.01,h,c,material)
+   wall(s,'Public partition',a,b,.01,h,'f0eae0',material)
+   # Photo of the upper rotunda shows a light beige lower wall, broad
+   # cream upper wall and a thin dark horizontal divider. Keep the base
+   # partition and door positions, adding only finish layers.
+   if h>1.6:
+    wall(s,'Public corridor dado',a,b,.139,1.12,'d7ba96','SmoothPlastic',.188,False)
+    wall(s,'Public corridor dark divider',a,b,1.247,.044,'4f4a43','SmoothPlastic',.203,False)
    wall(s,'Wall skirting',a,b,.015,.138,'594f48','SmoothPlastic',.202,False)
  # Double-height ballroom, single-height office and service areas.
  line([-57.338+16.58j,-57.338+17.721j],7.39)

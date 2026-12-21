@@ -3,11 +3,15 @@ Ballrooms are shown in the empty configuration used in the photo gallery.
 Door positions, furniture, wall details and operable divisions are illustrative.
 """
 from union_space import *
+from random import Random
+import numpy as np
+import union_inlay
+from tension import triangle
 
 def coffer(s,w,d,h,style,lit):
  # Each bay has a recessed white center and a stepped border.
- ceiling='f0ece1' if style!='Pegasus' else 'e2e5e7'
- gap={'Pegasus':.468,'Key West':.196,'Cape Florida':.317}[style]
+ ceiling='f3eee5' if style!='Pegasus' else 'f1f2f2'
+ gap={'Pegasus':.55,'Key West':.42,'Cape Florida':.56}[style]
  W,D=w-gap*2,d-gap*2
  s.box('Ceiling well',0,0,h,w+.003,d+.003,.093,ceiling,'SmoothPlastic')
  wash(s,0,0,h-gap-.069,W*.941,D*.911,.455 if style!='Key West' else .381,33 if style!='Key West' else 17)
@@ -19,24 +23,38 @@ def coffer(s,w,d,h,style,lit):
    c='8e6e58' if style=='Pegasus' else 'e7cda2' if style=='Key West' else 'dcc1a0'
    t.box('Recessed beam',0,outer,h-gap,a,gap+.007,gap,c,'SmoothPlastic')
    t.box('Painted edge',0,sign*(b*.5-gap),h-gap+.012,a-gap*1.8,.117,.085,'f3ebda' if style!='Pegasus' else '4e4139','SmoothPlastic')
+   # Recessed coves have broad white stepped faces and shadow reveals in
+   # the reference images. Keep the measured clear ceiling plane unchanged.
+   t.box('Coffer shadow reveal',0,sign*(b*.5-gap-.09),h-gap+.16,a-gap*1.9,.082,.145,'796d61' if style=='Pegasus' else 'c5b196','SmoothPlastic')
+   t.box('Coffer stepped lining',0,sign*(b*.5-gap-.23),h-.31,a-gap*2.0,.26,.157,'f1ede5','SmoothPlastic')
+   t.box('Coffer inner moulding',0,sign*(b*.5-gap-.38),h-.14,a-gap*2.2,.15,.09,'e4dcd0','SmoothPlastic')
    if style=='Pegasus':
-    t.box('Indirect light',0,sign*(b*.5-gap-.136),h-.078,a-gap*2.35,.166,.05,'fff6e6','Neon')
+    t.box('Dark beam lower face',0,outer,h-gap-.029,a,gap+.021,.031,'403c39','SmoothPlastic')
+    t.box('Continuous recessed cove',0,sign*(b*.5-gap-.28),h-.147,a-gap*2.32,.154,.034,'fff8ec','Neon')
    elif style=='Cape Florida':
-    for off in (-.25,0,.25):disk(t,a*off,outer,h-gap,.105)
+    t.box('Cape cove light strip',0,sign*(b*.5-gap-.27),h-.13,a-gap*2.3,.104,.027,'fff3df','Neon')
+    for off in (-.25,0,.25):disk(t,a*off,outer,h-gap,.105,lit and off==0)
+   else:
+    for off in (-.3,0,.3):disk(t,a*off,outer,h-gap,.078,lit and off==0)
  # Reflected ceiling grid. Light fixtures share a small number of light sources.
- for k in range(1,6):
-  s.box('Grid tee',W*(k/6-.5),0,h-.024,.017,D,.024,'b4b1a8')
- for k in range(1,7):
-  s.box('Grid tee',0,D*(k/7-.5),h-.024,W,.018,.023,'c0bcb1')
+ # Photographed acoustic panels use a small square grid rather than the
+ # previous six oversized divisions. 0.61 m is a nominal tile module.
+ nx,ny=max(2,round(W/.61)),max(2,round(D/.61))
+ for k in range(1,nx):
+  s.box('Grid tee',W*(k/nx-.5),0,h-.024,.017,D,.018,'c3c3bd','Metal')
+ for k in range(1,ny):
+  s.box('Grid tee',0,D*(k/ny-.5),h-.024,W,.017,.018,'c3c3bd','Metal')
  if style=='Cape Florida':
   for y in (-.288,-.144,0,.144,.288):
    t=s.box('Linear light',0,D*y,h-.053,W*.541,.29,.033,'ffefde','Neon')
    if y==0 and lit:lamp(t,.79,39,'fff5e5')
  elif style=='Key West':
-  for x in (-.243,.243):
-   for y in (-.284,0,.284):
-    t=s.box('Grid light',x*W,y*D,h-.038,W*.158,D*.136,.032,'fff8e8','Neon')
-    if x>0 and not y and lit:lamp(t,.397,27)
+  for x in (-.30,0,.30):
+   for y in (-.32,0,.32):
+    t=s.box('Flush square ceiling light',x*W,y*D,h-.038,.59,.59,.032,'fff8e8','Neon')
+    if x==0 and not y and lit:lamp(t,.58,29)
+  for x in (-.39,.39):
+   for y in (-.19,.19):disk(s,x*W,y*D,h-.035,.093,False)
  else:
   for side in (-1,1):
    for y in (-.272,0,.272):disk(s,side*W*.306,y*D,h-.026,.093)
@@ -55,7 +73,7 @@ def room_wall(s,L,H,style,entries,main=False):
  low=1.411 if style!='Key West' else .841
  high=H-1.18
  dark=style=='Pegasus'
- upper='3e3834' if dark else 'ecddc7'
+ upper='2d2b2c' if dark else 'ecddc7'
  lower='bfa781' if dark else 'd5b893' if style=='Cape Florida' else 'e5d1af'
  w=2.458
  def panel(a,b):
@@ -73,7 +91,23 @@ def room_wall(s,L,H,style,entries,main=False):
     for z in (1.55,4.21):
      if b-a<1.2:continue
      s.box('Acoustic shadow',X,-.095,z,(b-a)/N*.805,.13,1.459,'948475')
-     s.box('Acoustic panel',X,-.153,z+.042,(b-a)/N*.798,.125,1.438,'c1b9b0','SmoothPlastic')
+     s.box('Acoustic panel',X,-.153,z+.042,(b-a)/N*.798,.125,1.438,'c1b9b0','Fabric')
+  if dark:
+   # Dark upper acoustic panels and full-height pilasters with slender gold
+   # edges appear in the Pegasus event photos, dividing the tan wall fields.
+   s.box('Pegasus charcoal upper wall',x,-.045,H*.57,b-a,.081,H*.43,'2f2d2e','Fabric')
+   s.box('Pegasus gold dado',x,-.067,H*.57-.065,b-a,.086,.061,'b6a06d','Metal')
+   if b-a>3.2:
+    count=max(1,round((b-a)/7.2))
+    for j in range(count+1):
+     xx=a+.16+(b-a-.32)*j/count
+     s.box('Pegasus dark pilaster',xx,-.095,0,.29,.179,H-.085,'2e2c2e','Fabric')
+     for off in (-.135,.135):s.box('Pilaster gold reveal',xx+off,-.19,.039,.029,.033,H-.13,'b4a18a','Metal')
+  elif style=='Key West' and b-a>4.0:
+   for j in range(max(1,round((b-a)/5.5))):
+    xx=a+(j+.5)*(b-a)/max(1,round((b-a)/5.5))
+    s.box('Key West wall pilaster',xx,-.077,0,.425,.158,H-.013,'e5d4b7','SmoothPlastic')
+    s.box('Key West plinth',xx,-.162,.017,.46,.056,.13,'b7a185','SmoothPlastic')
   if dark and b-a>3.7:
    for k in range(round((b-a)/6)):
     X=a+(k+.5)*(b-a)/round((b-a)/6)
@@ -90,13 +124,52 @@ def room_wall(s,L,H,style,entries,main=False):
  if main:
   title={'Pegasus':'140    PEGASUS GRAND BALLROOM','Key West':'218    KEY WEST BALLROOM','Cape Florida':'316    CAPE FLORIDA BALLROOM'}[style]
   sign(s,title,0,.233,2.749 if dark else 2.42,5.744,.373 if dark else .254,True)
-def ballroom(root,name,i):
+def plank_finish(s,fill,outline,z,width,colors,seed):
+ """Stagger neutral wood-look planks in the photographed finish family.
+ Exact installed plank dimensions and color lot are not documented.
+ """
+ rng=Random(seed)
+ x,y,X,Y=outline.bounds
+ rows=max(1,round((X-x)/width))
+ pitch=(X-x)/rows
+ for row in range(rows):
+  a=x+row*pitch
+  start=y-rng.uniform(.08,1.9)
+  while start<Y:
+   end=start+rng.uniform(1.45,2.42)
+   shape=S.box(a+.005,max(y,start)+.005,a+pitch-.005,min(Y,end)-.005)
+   if shape.is_valid and shape.area>.012:
+    color=rng.choice(colors)
+    if outline.covers(shape):
+     p=shape.bounds
+     if min(p[2]-p[0],p[3]-p[1])>.015:
+      s.box('Staggered wood plank',(p[0]+p[2])/2,(p[1]+p[3])/2,z-.017,p[2]-p[0],p[3]-p[1],.017,color,'WoodPlanks')
+    else:
+     strip=outline.intersection(shape)
+     if strip.area>.022:floor(s,fill,strip,z,.017,color,'WoodPlanks','Staggered wood edge plank',False,.015)
+   start=end
+
+
+def feature_emblem(s,y,z):
+ # The empty Pegasus ballroom photo shows a gold Pegasus silhouette on
+ # a charcoal feature panel. Reuse the hand-modelled terrazzo geometry as
+ # a wall-mounted metal emblem, rather than importing a logo photograph.
+ for tri in S.get_parts(S.constrained_delaunay_triangles(union_inlay.shapes().simplify(.018))):
+  pts=[]
+  for x,h in list(tri.exterior.coords)[:3]:
+   p=s.loc(x*.55,y)
+   pts.append(np.array([p.real,s.h+z+h*.55,-p.imag]))
+  triangle(s.put,*pts,'Pegasus feature emblem','d1a345','Metal',.035)
+
+
+def ballroom(root,name,i,fill):
  x,y,W,D,h=rooms[name]
  s=root.child(x,y,z=floors[i]+.028)
  peg=i==0
  cape=i==2
- floorcol=('433f41','dbb880','393438')[i]
+ floorcol=('373536','bf9f72','393438')[i]
  s.box(name+' floor',0,0,-.03,W,D,.03,floorcol,'WoodPlanks' if i==1 else 'Fabric')
+ if i==1:plank_finish(s,fill,S.box(-W/2,-D/2,W/2,D/2),.002,.18,('d5b88c','d3b488','d9be94','c9ac80','cdb18a'),218)
  # The Pegasus room opens to the east concourse. Upstairs, guests
  # approach the two pairs of doors from the atrium side of the gallery.
  room_wall(s.child(0,D/2),W,h,name,[] if peg else [-.304*W,.304*W])
@@ -108,20 +181,31 @@ def ballroom(root,name,i):
   for k in range(rows):
    a,b=W*((j+.5)/cols-.5),D*((k+.5)/rows-.5)
    coffer(s.child(a,b),W/cols,D/rows,h,name,True)
-   if i!=1:s.box('Woven field',a,b,0,W/cols-1.889,D/rows-1.762,.018,('766e63' if peg else 'd0a354'),'Concrete')
-   if peg:
-    for dx in (-1,1):
-     for dy in (-1,1):
-      s.box('Carpet corner',a+dx*(W/cols*.5-.954),b+dy*(D/rows*.5-.892),.014,.347,.347,.016,'807467','Fabric',axis=polar(pi/4))
+   if i!=1:
+    # Both photographs show patterned textile fields bounded by a dark
+    # cross. The coarse warm-gray and mustard tile variations approximate
+    # the visible carpet character, not an exact manufactured pattern.
+    w,d=W/cols-(1.89 if peg else 1.38),D/rows-(1.76 if peg else 1.38)
+    nx,ny=round(w/.86),round(d/.86)
+    colors=('58514b','5d554f','5a524b','5f574f','574f49') if peg else ('d4a74d','d6aa51','d3a54b','d5a84e','d8ad55')
+    rng=Random((i+1)*100+j*10+k)
+    for u in range(nx):
+     for v in range(ny):
+      s.box('Woven carpet tile',a+w*((u+.5)/nx-.5),b+d*((v+.5)/ny-.5),-.011,w/nx,d/ny,.018,rng.choice(colors),'Fabric')
  if peg:
   for j in (-1,1):
    for side in (-1,1):
     s.box('Movable partition stack',W*.165*j,D*.494*side,0,1.034,.407,h-.08,'332d2e','Fabric')
     for d in (-.382,0,.382):s.box('Partition band',W*.165*j+d,D*.487*side,.017,.042,.084,h-.101,'a7a190','Metal')
   s.box('Projection backdrop',0,D/2-.103,1.391,W*.292,.134,h-1.78,'282629','Fabric')
+  for x in (-W*.146,W*.146):s.box('Feature wall gold border',x,D/2-.187,1.39,.073,.046,h-1.76,'b39b71','Metal')
+  feature_emblem(s,D/2-.202,3.68)
+  # Photos 57/58 show the empty room with the screens retracted and the
+  # feature emblem visible; retain the housings from the alternate setup.
   for x in (-W/3,0,W/3):
    size=6.399 if not x else 4.998
-   screen(s,x,D/2-.413,h-1.1-size*.572,size,size*.572)
+   s.box('Retracted screen housing',x,D/2-.395,h-1.09,size+.21,.328,.232,'292827','Metal')
+   s.rod('Rolled screen edge',(x-size*.5,D/2-.565,h-1.09),(x+size*.5,D/2-.565,h-1.09),.062,'ebe9df')
    s.box('Projector',x,1.47,h-.859,.52,.61,.263,'232427','Metal')
    s.cylinder('Projector stem',x,1.47,h-.741,.114,.726,steel)
   # Stacked chairs in a holding position against the far wall.
@@ -179,8 +263,8 @@ def task_chair(s,x,y,d):
  s.box('Chair back',x,y+d*.228,.517,.469,.061,.419,'514c49','Fabric')
  s.cylinder('Seat stem',x,y,.02,.073,.426,'333133')
  s.cylinder('Pedestal base',x,y,.021,.463,.054,'454442')
-def events(root):
- for i,name in enumerate(rooms):ballroom(root,name,i)
+def events(root,fill):
+ for i,name in enumerate(rooms):ballroom(root,name,i,fill)
  # 219 adjoins the upper food seating, 220–222 line the north corridor.
  for x,y,u,w,d,h,name,b in [
   (.438,40.817,1,28,24,9,'220    SAND KEY',False),

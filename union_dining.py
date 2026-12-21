@@ -21,28 +21,29 @@ def stair(root,fill):
  dz=(floors[1]-floors[0])/2
  stride=.352
  reach=12*stride
- t.box('Food hall landing',0,5.241,dz-.165,2.712,2.046,.165,'867973','Concrete',solid=True)
+ t.box('Food hall landing',0,5.241,dz-.165,2.712,2.046,.165,'746f6c','Granite',solid=True)
  for i,start in enumerate((0,6.258)):
   v=t.child(0,start,z=dz*i)
   for j in range(12):
    y=(j+.5)*stride
    h=(j+1)*dz/12
-   v.box('Tread',0,y,h-.19,2.698,stride+.006,.19,'897d71','Concrete',solid=True)
-   v.box('Aluminum edge',0,y-.158,h,2.517,.038,.018,'b3aea9','Metal')
+   v.box('Tread',0,y,h-.19,2.698,stride+.006,.19,'77746f','Granite',solid=True)
+   v.box('Aluminum edge',0,y-.158,h,2.517,.038,.018,'c5c5c2','Metal')
+   for x in (-.675,0,.675):v.box('Stair tile joint',x,y,h-.009,.017,.31,.018,'595957','SmoothPlastic')
   for d in (-1,1):
    x=d*1.292
    for h in (-.122,.224,.408,.603,.816,1.073):
-    v.rod('Steel stair rail',(x,0,h+.071),(x,reach,h+dz+.071),.168 if h<0 else .055,iron,'Metal',False,width=.126 if h<0 else .058)
+    v.rod('Steel stair rail',(x,0,h+.071),(x,reach,h+dz+.071),.168 if h<0 else .068 if h>1 else .048,'a8adae','Metal',h>=0,width=.126 if h<0 else None)
    for j in range(5):
-    v.box('Newel',x,reach*j*.25,dz*j*.25,.064,.076,1.14,iron,'Metal')
+    v.cylinder('Newel',x,reach*j*.25,dz*j*.25,.083,1.14,'a8adae','Metal')
    v.rod('Flight guard',(x,0,.622),(x,reach,dz+.622),1.08,iron,'Metal',False,.077,solid=True,Transparency=1,CastShadow=False)
  for d in (-1,1):
   x=d*1.291
   t.box('Landing guard',x,5.241,dz,.088,2.149,1.1,iron,'Metal',solid=True,Transparency=1)
-  for h in (.27,.48,.67,.861,1.132):t.box('Rail',x,5.241,dz+h,.058,2.06,.058,iron,'Metal')
+  for h in (.27,.48,.67,.861,1.132):t.rod('Round landing rail',(x,4.19,dz+h),(x,6.29,dz+h),.076 if h>1 else .049,'a8adae','Metal')
   for h in (.196,.382,.569,.757,.947,1.123):
-   t.box('Food gallery rail',d*1.398,5.238,2*dz+h,.061,10.531,.052,iron,'Metal')
-   if d==1:t.box('Food gallery rail',0,-.054,2*dz+h,2.817,.061,.052,iron,'Metal')
+   t.rod('Food gallery rail',(d*1.398,-.027,2*dz+h),(d*1.398,10.503,2*dz+h),.083 if h>1 else .049,'a8adae','Metal')
+   if d==1:t.rod('Food gallery rail',(-1.408,-.054,2*dz+h),(1.408,-.054,2*dz+h),.083 if h>1 else .049,'a8adae','Metal')
   t.box('Gallery guard',d*1.397,5.238,2*dz,.079,10.584,1.13,iron,'Metal',solid=True,Transparency=1)
   t.box('Stair reveal',d*1.405,5.245,2*dz-.66,.115,10.581,.677,bone,'SmoothPlastic')
   for j in range(9):t.box('Rail post',d*1.397,-.053+1.311*j,2*dz,.068,.064,1.158,iron,'Metal')
@@ -152,7 +153,10 @@ def dining_finish(t,fill,main,i,ceiling):
  # Photo registration follows the curved dining wing, its staircase and
  # vendor frontage. Finishes stop at a straight corridor transition.
  area=S.Polygon([(-44,5.7),(-19,5.7),(-11,10),(29,11),(29,29),(0,33),(-21,34),(-44,25)])
- if i==1:area=area.union(S.box(-42,-4,-19,7.4)) # coffee/lounge terrazzo visible in the completed photo
+ if i==1:
+  # The upper visitor plan shows the dining wing west of the meeting suite.
+  # Do not paint terrazzo across Key West or the seven meeting rooms.
+  area=area.intersection(S.box(-100,-100,-8.9,100)).union(S.box(-42,-4,-19,7.4))
  area=area.intersection(main).difference(S.Point(*xy(atrium)).buffer(11.34))
  floor_area=area.difference(stair_space(.045)) if i else area
  floor(t,fill,floor_area,.024,.018,'d9d7cf','Granite','Food hall polished terrazzo',False,.018)

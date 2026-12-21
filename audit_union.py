@@ -133,7 +133,7 @@ def analyze(out):
     chamber_floor=max(g[2] for _,g in all_geometry if g[0]=='Charge On floor')
     chamber_ceiling=min(g[1] for _,g in all_geometry if g[0]=='Chamber ceiling')
     assert abs(chamber_ceiling-chamber_floor-15*ft)<.002
-    seat_names=set(chamber)|{'Coffee lounge seat','Seminar chair'}
+    seat_names=set(chamber)|{'Coffee lounge seat','Seminar chair','Dining chair','Café chair'}
     tree=S.STRtree([g[3] for g in raw])
     conflicts=[]
     for seat in raw:

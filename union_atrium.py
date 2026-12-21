@@ -100,7 +100,9 @@ def stairs(root,fill):
    t.cylinder('Return clip',*xy(v),z+1.076,.044,.092,steel)
   # Upper guard separates the unoccupied part of the opening from the gallery.
   t.ring('Stairwell edge',0,0,rise-.206,radius+.052,.163,1.276,white,'SmoothPlastic',24,0,pi,solid=True)
-  t.ring('Stairwell rail',0,0,rise+1.088,radius+.052,.092,.085,steel,'Metal',24,0,pi)
+  for j in range(36):
+   a,b=(polar(pi*k/36)*(radius+.052) for k in (j,j+1))
+   t.rod('Stairwell rounded rail',(*xy(a),rise+1.132),(*xy(b),rise+1.132),.092,'b6b9b9','Metal')
   for k in (-1,1):
    t.box('Stairwell guard',k*(radius+.048),-run*.5,rise-.12,.162,run,1.19,white,solid=True)
    t.rod('Stairwell rail',(k*(radius+.039),-run,rise+1.131),(k*(radius+.039),0,rise+1.131),.094,steel)

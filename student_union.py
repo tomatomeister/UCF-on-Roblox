@@ -237,7 +237,7 @@ def indoor(part,parts,fill,g):
   lamp(s.box('Arcade light',x,y,z,.037,.034,.024,white,Transparency=1),.821,29)
  core.hall(s,fill,local(g))
  core.elevator(s)
- events.events(s)
+ events.events(s,fill)
  food.dining(s,fill,main)
  public.ground(s)
  public.study(s)
