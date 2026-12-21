@@ -1,0 +1,223 @@
+from validate import *
+C=areas["a2318457"][1]
+from heapq import heappush,heappop
+import math
+xy={}
+for w in paths:
+ xy.update(zip(w[3],local(s.from_wkt(w[2])).coords))
+import mensa_walk
+for node,offset in (mensa_walk.walk | mensa_walk.outside).items():
+ if node in xy:
+  p=mensa_walk.E+mensa_walk.A*offset
+  xy[node]=(p.real,p.imag)
+solid=s.union_all([g for i,(t,g) in B.items() if C.covers(g.centroid) and t["building"]!="roof"])
+s.prepare(solid)
+blocked=solid.buffer(-.2)
+s.prepare(blocked)
+boundary=C.buffer(8)
+s.prepare(boundary)
+for n in list(adj):
+ for m in list(adj[n]):
+  if not boundary.covers(Point(xy[n])) or blocked.intersects(s.LineString([xy[n],xy[m]])):
+   adj[n].discard(m);adj[m].discard(n)
+index=-10
+for n in list(adj):
+ for m in list(adj[n]):
+  if m<n or m<0:continue
+  steps=math.ceil(math.dist(xy[n],xy[m])/7)
+  if steps<=1:continue
+  adj[n].remove(m);adj[m].remove(n);prev=n
+  for j in range(1,steps):
+   xy[index]=tuple(a+(b-a)*j/steps for a,b in zip(xy[n],xy[m]))
+   adj[prev].add(index);adj[index].add(prev);prev=index;index-=1
+  adj[m].add(prev);adj[prev].add(m)
+seed=-1;xy[seed]=(356,507);m=min(adj[1701655570],key=lambda n:math.dist(xy[n],xy[seed]));adj[seed].add(m);adj[m].add(seed)
+from clearance import Clearance
+checker=Clearance()
+# Connect open pedestrian surface to the footway network. No guessed road crossings.
+import knights_plaza
+# A through-route goes around the low step and the lawn furniture. The stage
+# is still freely approachable from the west lawn, outside the through paths.
+stage=areas['a2852261288'][1].centroid.buffer(knights_plaza.stage_radius+.65)
+islands=[knights_plaza.transform(g) for g in knights_plaza.furniture()]
+plaza=areas['a677132960'][1].difference(solid).difference(s.union_all([stage,*islands]))
+inside=plaza.buffer(-.76)
+existing=[n for n in xy if adj.get(n) and plaza.covers(Point(xy[n]))]
+grid={}
+for x in range(152,281,4):
+ for y in range(475,564,4):
+  if not inside.covers(Point(x,y)):continue
+  grid[x,y]=index
+  xy[index]=(x,y)
+  index-=1
+for (x,y),n in grid.items():
+ nearby=[grid[x+dx,y+dy] for dx,dy in [(4,0),(0,4),(4,4),(4,-4)] if (x+dx,y+dy) in grid]
+ for m in nearby+[v for v in existing if math.dist(xy[n],xy[v])<5.8]:
+  if plaza.covers(s.LineString([xy[n],xy[m]])):
+   adj[n].add(m);adj[m].add(n)
+# Center the mapped East Plaza path on the usable portion of the sidewalk,
+# clear of the door swings, projecting signs, and parcel lockers.
+from residence import O,U
+for n,v in xy.items():
+ r=(complex(*v)-O)/U
+ if -55<r.real<46 and abs(r.imag-(46.94-r.real*.019))<.45:
+  q=O+U*complex(r.real,48.98-.0204*r.real)
+  xy[n]=(q.real,q.imag)
+original=set(xy)
+# Refine only path segments close to structures for the clearance pass.
+pairs=[(a,b) for a in adj for b in adj[a] if a<b]
+near,_=checker.check([s.LineString([xy[a],xy[b]]) for a,b in pairs],.68)
+for j in sorted(near):
+ a,b=pairs[j]
+ steps=math.ceil(math.dist(xy[a],xy[b])/.75)
+ if steps<2:continue
+ adj[a].remove(b);adj[b].remove(a);prev=a
+ for k in range(1,steps):
+  xy[index]=tuple(x+(y-x)*k/steps for x,y in zip(xy[a],xy[b]))
+  adj[index].add(prev);adj[prev].add(index);prev=index;index-=1
+ adj[prev].add(b);adj[b].add(prev)
+checker.adjust(xy,adj,[seed])
+edges=[(a,b) for a in adj for b in adj[a] if a<b]
+rejected,counts=checker.check([s.LineString([xy[a],xy[b]]) for a,b in edges],.52)
+for idx in rejected:
+ a,b=edges[idx]
+ adj[a].discard(b)
+ adj[b].discard(a)
+print("blocked segments",len(rejected))
+seen={seed};stack=[seed]
+while stack:
+ for n in adj[stack.pop()]-seen:
+  seen.add(n);stack.append(n)
+all_roofs=s.union_all([g for i,(t,g) in B.items() if C.covers(g.centroid)])
+safe=[n for n in seen if n in original and all_roofs.distance(Point(xy[n]))>1.6]
+def route(a,b):
+ q=[(0,a,None)];prev={}
+ while q:
+  d,n,p=heappop(q)
+  if n in prev:continue
+  prev[n]=p
+  if n==b:
+   res=[]
+   while n:
+    res.append(xy[n]);n=prev[n]
+   return d,res[::-1]
+  for m in adj[n]:
+   if m not in prev:heappush(q,(d+math.dist(xy[n],xy[m]),m,n))
+ raise ValueError(b)
+def vec(p):return '{'+str(round(p[0]*3.57,1))+','+str(round(-p[1]*3.57,1))+'}'
+nodes=sorted(seen)
+ids={n:i+1 for i,n in enumerate(nodes)}
+import grades
+grades.load()
+net=['%s,%s,%s,'%(round(xy[n][0]*3.57,1),round(-xy[n][1]*3.57,1),round(grades.height(*xy[n])*3.57,3))+','.join(str(ids[m]) for m in sorted(adj[n])) for n in nodes]
+Path("src/Network.luau").write_text("return [=[\n"+"\n".join(net)+"\n]=]")
+stops=[]
+log=[]
+safeCoords=s.points([xy[n] for n in safe])
+def stop(name,goal,g,area=None,store=None,entry_focus=None):
+ p=xy[goal]
+ lon,lat=proj.transform(*p,direction="INVERSE")
+ elevation=round(float(next(dem.sample([toDEM.transform(lon,lat)]))[0]),1)
+ assert 0<elevation<100
+ t=g.representative_point()
+ look=(t.x,t.y)
+ entry=''
+ if store:
+  look=store.coords[0]
+  entry=',entry=true,retail=true'
+ if area and (model:=Path('world/Buildings/'+area+'.model.json')).exists():
+  frames=[obj['Properties']['CFrame'] for obj in json.loads(model.read_text())['Children'] if obj['Name']=='Sliding entry']
+  if frames:
+   focus_point=entry_focus if entry_focus is not None else p
+   look=min(((a[0]/3.57,-a[2]/3.57) for a in frames),key=lambda q:math.dist(focus_point,q))
+   if entry_focus is not None:assert math.dist(look,entry_focus)<.01,(name,look)
+   # Use the same recessed west wall as the modeled Honors facade.
+   inside=g.difference(s.box(-260,24,-234,30.1)) if area=='a308490448' else g
+   rings=[list(r.coords)[:-1] for poly in s.get_parts(inside.buffer(-.32)) for r in s.get_rings(poly)]
+   assert rings and not inside.buffer(-.32).contains(Point(p)),name
+   entry=',entry=true,rings={'+','.join('{'+','.join(map(vec,r))+'}' for r in rings)+'}'
+ stops.append('{name='+json.dumps(name,ensure_ascii=False)+',point='+vec(p)+',target='+vec(look)+entry+',ground='+str(round(grades.height(*p)*3.57,3))+',elevation='+str(elevation)+',node='+str(ids[goal])+'}')
+ log.append([len(stops),name,*p,round(g.distance(Point(p)),2),elevation])
+last=None
+for k in '132 137 50 135 memorymall 40 91 95 52 2 360 1 88'.split():
+ _,name,i,*_=next(r for r in audit if r[0]==k)
+ g=areas[i][1]
+ if k=='135':name='Bounce House'
+ targets2=[p for n,p,t in doors if g.boundary.distance(p)<1.2]
+ entry_focus=None
+ focus=s.MultiPoint(targets2) if targets2 else g
+ goal=safe[(s.distance(focus,safeCoords)+.02*s.distance(g.centroid,safeCoords)).argmin()]
+ if k=='50':
+  # Leave a camera setback beyond the arena canopy, with clear line to the doorway.
+  q=complex(*targets2[0].coords[0])
+  def aisle(n):
+   p=complex(*xy[n]);v=(p-q)/abs(p-q)
+   segment=s.LineString([xy[n],((q+1.52*v).real,(q+1.52*v).imag)])
+   return plaza.covers(segment) and not checker.check([segment],.58)[0]
+  goal=min((n for n in safe if 5.5<abs(complex(*xy[n])-q)<11 and aisle(n)),key=lambda n:abs(complex(*xy[n])-q+complex(2,6)))
+ if k=='95':
+  # West portal has a narrow approach. Check actual clearance instead of the generic setback.
+  west=min(targets2,key=lambda d:d.x)
+  pool=[n for n in seen if -244<xy[n][0]<-234 and 30.6<xy[n][1]<31.94]
+  goal=min(pool,key=lambda n:abs(xy[n][0]+241.6))
+  assert not checker.check([s.LineString([xy[goal],(west.x-1,west.y)])],.5)[0]
+ if k=='52':
+  # Face the round window over the public atrium entrance on the library
+  # walk. The closest outer node to any door was a side door at the café.
+  from student_union import U as union_axis
+  door=next(p for n,p,t in doors if n==3095577369)
+  q=complex(*door.coords[0])
+  entry_focus=door.coords[0]
+  desired=q-14.7j*union_axis
+  direct=[]
+  for n in seen:
+   p=complex(*xy[n])
+   delta=(p-q)/union_axis
+   if not (-20.9<delta.imag< -7.21 and abs(delta.real)<1.82):continue
+   line=s.LineString([xy[n],((q-1.65j*union_axis).real,(q-1.65j*union_axis).imag)])
+   if line.intersects(solid) or checker.check([line],.55)[0]:continue
+   direct.append(n)
+  assert direct,'no unobstructed Union arrival on the library walk'
+  goal=min(direct,key=lambda n:abs(complex(*xy[n])-desired))
+ if k=='137':goal=min(safe,key=lambda n:math.dist(xy[n],(151,527)))
+ if k=='132':goal=seed
+ d,line=route(last or goal,goal)
+ spot=(356,507) if k=='132' else xy[goal]
+ print(name,round(d),spot,round(g.distance(Point(spot)),2))
+ stop(name,goal,g,i,entry_focus=entry_focus)
+ last=goal
+for name,i,g in sorted((t['name'],i,g) for i,(t,g) in B.items() if t.get('name') and C.covers(g.centroid) and i not in [r[2] for r in audit] and g.area>220 and t.get('building')!='roof'):
+ focus=[p for n,p,t in doors if g.boundary.distance(p)<1.2]
+ goal=safe[(s.distance(s.MultiPoint(focus) if focus else g,safeCoords)+.04*s.distance(g.centroid,safeCoords)).argmin()]
+ if g.distance(Point(xy[goal]))<25 and g.centroid.y>-1100:stop(name,goal,g)
+from plaza import tenants
+tower=B['a315870026'][1]
+for door,label in tenants(tower).items():
+ q=door.coords[0]
+ for n in sorted(safe,key=lambda n:math.dist(q,xy[n])):
+  delta=complex(*xy[n])-complex(*q)
+  if abs(delta)>18:raise RuntimeError('No clear storefront approach '+label)
+  if abs(delta)<2.4:continue
+  end=complex(*q)+delta/abs(delta)*1.1
+  line=s.LineString([xy[n],(end.real,end.imag)])
+  if line.intersects(solid) or checker.check([line],.52)[0]:continue
+  stop(label+' • East Plaza',n,tower,store=door)
+  break
+from memory_mall import world as mall_point
+approach=mall_point(.58,-10.44)
+goal=min(safe,key=lambda n:abs(complex(*xy[n])-approach))
+assert abs(complex(*xy[goal])-approach)<4,xy[goal]
+stop('Veterans Commemorative Site',goal,places['w833799129'][1])
+save('destinations.csv','number name east_m north_m gap_m USGS_m',log)
+roads=[]
+for i,t,w,*_ in data:
+ if t.get('highway') not in ('primary','secondary','tertiary','unclassified','residential') or not i.startswith('w'):continue
+ for line in s.get_parts(local(s.from_wkt(w)).intersection(C).simplify(8)):
+  for a,b in zip(line.coords,line.coords[1:]):
+   if math.dist(a,b)>13:roads.append('{%d,%d,%d,%d}'%(a[0],-a[1],b[0],-b[1]))
+tiles=[]
+for i,(t,g) in B.items():
+ if C.covers(g.centroid) and g.area>180:
+  a,b,c,*_=g.minimum_rotated_rectangle.exterior.coords
+  tiles.append('{'+','.join(str(round(v)) for v in [g.centroid.x,-g.centroid.y,math.dist(a,b),math.dist(b,c),math.degrees(math.atan2(a[1]-b[1],b[0]-a[0]))])+'}')
+Path('src/Tour.luau').write_text('return {stops={'+',\n'.join(stops)+ '},roads={'+','.join(roads)+'},tiles={'+','.join(tiles)+'}}')

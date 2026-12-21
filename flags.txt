@@ -1,0 +1,25 @@
+Knights Plaza I has no connected mapped entrance
+Acrisure Bounce House (Football Stadium) has no connected mapped entrance
+Health & Public Affairs I footprint overlap 79.8% needs review
+Health & Public Affairs II footprint overlap 77.3% needs review
+Engineering II footprint overlap 56.7% needs review
+Harris Corporation Engineering Center footprint overlap 77.3% needs review
+John C. Hitt Library footprint overlap 73.0% needs review
+Engineering I footprint overlap 67.7% needs review
+Band Practice Facility candidate Marching Band Practice Facility is 28.35 m away
+Soccer Practice Field candidate a3014967924 is 94.97 m away
+Softball Stadium candidate a542574600 is 37.42 m away
+Engineering Research Pavilion candidate Parking Garage C is 123.57 m away
+Rec Services Soccer Field Pavilion candidate a2997701686 is 19.21 m away
+John Euliano Park candidate a315876490 is 40.86 m away
+Arboretum candidate a2852180384 is 16.8 m away
+Water Tower candidate Print Shop is 39.92 m away
+University Writing Center candidate Trevor Colbourn Hall is 43.46 m away
+Challenge Course candidate a542574564 is 55.2 m away
+RWC Park candidate Hercules 111 is 68.76 m away
+Orange County School System candidate College of Arts & Humanities is 25.42 m away
+Track & Soccer Stadium candidate a2698113464 is 52.13 m away
+Lake Claire Recreational Area candidate ΚΣ is 64.85 m away
+Disc Golf Course candidate Parking Garage D is 63.2 m away
+Recreation Services Field Maintenance candidate a542574564 is 34.83 m away
+Football Practice Field candidate a2698125658 is 65.06 m away

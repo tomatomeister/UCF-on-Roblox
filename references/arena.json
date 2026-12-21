@@ -1,0 +1,139 @@
+{
+  "area": "Addition Financial Arena, a315876460, UCF building 50",
+  "review": "2026-12-17",
+  "use": "Public references for proportions, finishes and circulation only. No photographs, venue graphics, trademarks or ticket maps used as textures. Graphics and pregame figures are illustrative.",
+  "units": "Metres. 3.57 studs per metre. Local x along the baseline, local y from the plaza towards The Venue.",
+  "registration": {
+    "footprint": "OSM a315876460. Plaza glass line, vestibules and south returns follow the exterior polygon.",
+    "roofCentre": [
+      260.5345664246,
+      601.3135966757
+    ],
+    "roofUnitX": [
+      0.8889934633091565,
+      -0.45791988621765645
+    ],
+    "roofSource": "Bay offsets on opposite edges of the roof. Tile references recorded in knights-plaza.json.",
+    "courtCentre": [
+      270.1826715884,
+      610.0072743217
+    ],
+    "method": "Rectify the courtside visitor diagram at 974 by 1260 pixels. A 220 pixel floor is 34.1376 m. Convert a diagram point (u,v) to (657 - v, 245 - u) times that scale. Register matching corners to the mapped exterior in roof coordinates. Use the mean shift. The east door is projected onto the exterior.",
+    "pairsRoofXYImageUV": [
+      [
+        53.96,
+        -77.87,
+        830,
+        356
+      ],
+      [
+        38.38,
+        -78.08,
+        830,
+        441
+      ],
+      [
+        31.55,
+        -62.1,
+        722,
+        482
+      ],
+      [
+        -9.61,
+        -70.86,
+        773,
+        731
+      ]
+    ],
+    "meanShift": [
+      4.59609454545,
+      12.14668181818
+    ],
+    "cornerResidualMetres": [
+      2.76,
+      0.61,
+      0.31,
+      2.93
+    ]
+  },
+  "evidence": [
+    [
+      "https://ucfknights.com/facilities/addition-financial-arena",
+      "Current basketball capacity 9,400. South courtside conversion, east club seating. Capacity depends on setup."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/doc/Addition-Financial-Arena-2024-Production-Guide-d045f70e00.pdf#page=7",
+      "124 by 85 foot opening. Page 8 gives 1,850 bench positions and 502 club positions. Its older fixed capacity was superseded for this game configuration."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/doc/Addition-Financial-Arena-2024-Production-Guide-d045f70e00.pdf#page=17",
+      "Section order and 112 by 60 foot portable floor. Pages 24 to 26 give 80 fixtures, 102 by 34 inch scorer displays, low steel 54 to 58 feet, high steel 67 to 71 feet, 16 by 12 foot bays."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/doc/Addition-Financial-Arena-2024-Production-Guide-d045f70e00.pdf#page=32",
+      "Ribbon and four-sided display layout. Page 33 shows the ticket windows and poster frames. Page 40 gives the two lobby elevators."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/doc/AdditionFiArena_Commencement-Guide-2024-8306cee094.pdf#page=18",
+      "Levels, lobby, service points and access in section order. North is left on this diagram."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/doc/AdditionArena-Concessions-map-5201ed97ab.pdf",
+      "Public concessions map. Names and side of concourse. Concessions can change between events."
+    ],
+    [
+      "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/ucfknights.com/images/2023/5/30/2324MBB_Season_Ticket_Pricing_Map.png",
+      "2023–24 UCF season-ticket chart. The courtside club replaces lower baseline seats below blocks 101–103."
+    ],
+    [
+      "https://storage.googleapis.com/ucfknights-com-prod/2023/06/29/fsccGOWJhYlJakmqJ5FLmVcw6nLoQ5JfF7POtlMt.jpg",
+      "2022–23 UCF visitor diagram. East Plaza entrance, two turns underneath the stands and the ten table locations."
+    ],
+    [
+      "https://ucfknights.com/ucf-basketball-2026-27-a-z-guide",
+      "East Plaza Drive. Cypress Room access for courtside visitors. A separate Black & Gold entrance serves additional premium seating."
+    ],
+    [
+      "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRXBB_CourtDiagram.pdf",
+      "94 by 50 foot boundaries, rim placement, keys and arcs."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/20/files/2024/06/Addition-Financial-Arena.jpg",
+      "UCF front photograph, current lettering, stone, glazing, canopy and mullions."
+    ],
+    [
+      "https://thecelestehotel.com/wp-content/uploads/2020/07/AdditionFinancialArena_HeroImage.jpg",
+      "Oblique aerial comparison of the lobby, annexes, barrel vault and north end."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/img/Host-an-Event-2-0fd4ec8363.jpg",
+      "Lobby glazing, sign over the doors, drum columns, light tile, floor mats. Temporary event furniture omitted."
+    ],
+    [
+      "https://www.isitemediagroup.com/hubfs/addition%20finance%20arena.jpg",
+      "Four sided centre display, side panels, roof and seating tones."
+    ],
+    [
+      "https://theamerican.org/images/2020/12/30/UCF_Arena.jpg?height=797&mode=crop&width=1416",
+      "End view, guard rails, amber and black seats, upper fascia, suite openings and lights."
+    ],
+    [
+      "https://images.gametime.co/wcbbucf/hero%404x.jpg",
+      "Interior bowl proportions and east wall comparison."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/img/Gemini_ConcessionStand_24-bb6b367925.jpg",
+      "The arena’s concession photograph shows Gemini Pub beside Orlando Fryer, dark fascia, kiosks, low counters, a white soffit, two screens, dark queue posts and pale terrazzo with an inset band."
+    ],
+    [
+      "https://storage.googleapis.com/ucfknights-com-prod/2023/06/29/1CPzrizYMLn4CXuZIPAs80dblOzBDZgj8zRqgNF6.jpg",
+      "UCF Athletics court photograph. Black border, paired sideline benches, floor tone and graphics. The conference name and event promotions change over time."
+    ]
+  ],
+  "estimates": [
+    "The scale fit has metre-scale residuals. It is not a surveyed floor plan. Roof curves, eaves, facade depths, lighting, cladding and glazing have been interpreted from photographs.",
+    "The addressable sections are 101–118 and 201–212. Row and seat allocations, aisles, decks, tread heights, courtside and loge positions are interpolations that total the reported capacity.",
+    "Stairs, lift heights, portal widths, concourse, room dimensions and finishes are estimates. The modeled public paths are for an exploratory basketball scene. Only the plaza and Cypress Room entrances are operable. Back-of-house and private rooms are outside this study. Never rely on game paths for venue access or egress.",
+    "The short northwestern wedge and east suite ends have been fitted to preserve sightlines inside the mapped shell. Concession openings, serving equipment and display text interpret the photograph."
+  ]
+}

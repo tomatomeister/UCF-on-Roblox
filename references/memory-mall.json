@@ -1,0 +1,87 @@
+{
+  "area": "Memory Mall and Veterans Commemorative Site",
+  "review": "2026-12-16",
+  "units": "Survey coordinates in metres, 3.57 studs per metre. Origin (53 east, 172 north). Unit east vector parallel to (0.891 east, -0.454 north).",
+  "use": "Visual comparisons and site measurements. No imagery, panoramas, University emblems or official service seals copied into the place.",
+  "mapped": {
+    "lawn": "OSM a8237463. Three open areas.",
+    "walks": [
+      "w159918717",
+      "w159918721",
+      "w159918719",
+      "w159918715",
+      "w159918716",
+      "w159918713",
+      "w833801556",
+      "w338565076"
+    ],
+    "inlays": [
+      "w833801557",
+      "w833801555",
+      "w833802811",
+      "w833802812"
+    ],
+    "monument": "OSM n2776554522 pole, n7783490103 commemorative marker, w833799129 footway loop. The UCF pin for site 480 falls inside the loop. It had been assigned to Health Sciences I.",
+    "D1": "OSM a342124794, n12432197053 charging point. Eastern corner of w833801555."
+  },
+  "evidence": [
+    [
+      "https://www.ucf.edu/location/veterans-commemorative/",
+      "Location at the south end of the mall."
+    ],
+    [
+      "https://www.ucf.edu/news/honoring-veterans-sacrifices-with-new-campus-landmark/",
+      "Don Reynolds sculpture. 80 ft pole, bronze ring, five marble columns depicting the services. 24.384 metre pole in the model."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/20/files/2016/11/veterans-day-2013.jpg",
+      "South lawn axial sightline and oak spacing. Temporary flags excluded."
+    ],
+    [
+      "https://cosmaincms.cm.ucf.edu/wp-content/uploads/sites/50/2016/05/UCF-LNR-Master-Plan.pdf#page=31",
+      "2016 landscape master plan. Open lawns, rows of live oaks and scored concrete walks."
+    ],
+    [
+      "https://www.google.com/maps/@28.6034569,-81.1995183,42a,75y,27h,84t/data=!3m8!1e1!3m6!1sCIABIhCRub4trQgqiRFoCfy0NmYz!2e10!5s20250518T000000",
+      "Adrian Tse, May 2025. Front and reverse views of the commemorative court, crescent, plaques, bollards and palm beds. Temporary construction omitted."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6034655,-81.1995109&heading=27",
+      "Street View, 2011. Older view of the memorial approach."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6042215,-81.1987618&heading=21",
+      "Street View, 2011. East walk at MM19. Black seats and lamp. Reverse view at 188 degrees shows the four pointed inlay. 133 degrees shows service court and solar structure."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.604472,-81.1986298&heading=27",
+      "Street View, 2011. Lantern number MM23, bin and tree spacing."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.605244,-81.1982836&heading=303",
+      "Street View, 2011. Northwest crossing, circular paving, joints and brick pedestals."
+    ],
+    [
+      "https://www.ucf.edu/news/new-solar-charging-station-on-campus/",
+      "Site and structure of the solar charging carport in D1."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/20/files/2010/02/solar.jpg",
+      "Photograph of sloped array with three pale supports, head-in parking, individual chargers and protective posts."
+    ],
+    [
+      "https://parking.ucf.edu/resources/ev-charging-stations/",
+      "UCF lists six stations at D1."
+    ],
+    [
+      "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+      "Esri World Imagery. Visual dimensions from the grid and aerial comparison, with tile coordinates and SHA-256 values preserved locally in cache/refs129-tiles.json."
+    ]
+  ],
+  "estimated": [
+    "All dimensions except pole height and mapped footprint locations. Lamp and receptacle quantities and locations, tree ages, seat positions, paving widths, star curves and flag shape.",
+    "Five simplified relief stars in place of service seals. Plaques use short generic lettering and relief marks. The precise inscriptions and artwork are not reproduced.",
+    "Service court perimeter from the aerial. Wall height, gates, panel count, charger hardware and conduit routing are visual estimates. No internal service equipment simulated.",
+    "The panorama dates vary. Landscaping has changed. The model represents usual open conditions."
+  ]
+}

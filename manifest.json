@@ -1,0 +1,262 @@
+{
+  "roth.html": {
+    "url": "https://ucfknights.com/roth-tower-project",
+    "sha256": "e3224c2c31fb10493fce4464a5f656d9b7fc729e3d283015f6bd423bbe32d5d9"
+  },
+  "library.html": {
+    "url": "https://library.ucf.edu/21st/phase-ia/",
+    "sha256": "21ed4ebc3b9da427bc273418d11d021d4a00efbad932c6a77dbf8d247a6f96dc"
+  },
+  "uwc.html": {
+    "url": "https://cah.ucf.edu/uwc/faq-items/where-are-you-located/",
+    "sha256": "7234642f011892b680ae5d248b449ee9eb96fd5235a18e0ef12adeefd0417885"
+  },
+  "survey-response.html": {
+    "url": "https://spaceadmin.provost.ucf.edu/documents/reports/2021-Educational-Plant-Survey.pdf",
+    "sha256": "274753ec22ad66d4012d60bb39863faed42c270ab5ef6b99b09aeaf554c06a92"
+  },
+  "map.html": {
+    "url": "https://map.ucf.edu/",
+    "sha256": "004379cc10e00f0bb17ae2d2191256e618817d50b5be3f26b54a3eb03b0c0426"
+  },
+  "map.js": {
+    "url": "https://map.ucf.edu/static/js/map.min.js?1.17.0",
+    "sha256": "f4183369f31927c7110b6c6b35e7706489f3fed690ef7c96acc385087ed6550e"
+  },
+  "rojo.zip": {
+    "url": "https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-macos-aarch64.zip",
+    "sha256": "a702659940f6ca061a62df34aa0002ff024aa264efb859007ba890e9524753a4"
+  },
+  "gis.json": {
+    "url": "https://services.arcgis.com/dVL5xxth19juhrDY/ArcGIS/rest/services/UCF_Study_Space_Labelled_WFL1/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+    "sha256": "cdc651a54a09fa74ef3a672163c5c218edb0a60d017d2a83dfc7b187fbc313c1"
+  },
+  "Orlando.osm.pbf": {
+    "url": "https://download.bbbike.org/osm/bbbike/Orlando/Orlando.osm.pbf",
+    "sha256": "b381630501f80a1624aaf3462b84a1deb7d9a14e454213bc87feb940d353508f"
+  },
+  "locations.kml": {
+    "url": "https://map.ucf.edu/locations.kml?v=1676054291.0",
+    "sha256": "276de6240847f89511c5f5bdd7358ca8e9edc82f6a584221eeef60cd5bef01a7"
+  },
+  "elevation.tif": {
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n29w082/USGS_13_n29w082.tif",
+    "sha256": "ead6e2dccfd9cd2d453bcf71385253a87cb727966e557a5696a90f26183c874b"
+  },
+  "aerial.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/54658/35970",
+    "sha256": "5e172854b1a725b03468aa72d1904fec85382d6156841528d4147a7988bac86f"
+  },
+  "71944-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71944",
+    "sha256": "b8be085fe962377e3943b879e118178b34603fa0410b1d92c78223364c17816c"
+  },
+  "71944-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71944",
+    "sha256": "4bec4d07c21f7b7b3fedf7f7778858c9d7dfd57f9d020a4398bb9ad21b2006f8"
+  },
+  "71944-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71944",
+    "sha256": "4aa1c52240826773372e1211a4460c6bbb502885e76414871df802fc1bbd153f"
+  },
+  "71945-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71945",
+    "sha256": "9a333e9db47e2d609dc1bf50930f6b22be36eea6b0f7b2ff8d3f2177636e8bb5"
+  },
+  "71945-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71945",
+    "sha256": "e0a365755374ae4d3912f5f8040fbaf7a2731f7edbb11cbaa4f4305800bfcd09"
+  },
+  "71945-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71945",
+    "sha256": "8739326d810d483cae0f872bf0104e16e957165c94fb274bd9d2ef3cbc6e2ded"
+  },
+  "71946-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71946",
+    "sha256": "b495591add13f493611710fa9c2018517e0162a06045c634e2090f143e692d4d"
+  },
+  "71946-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71946",
+    "sha256": "26440d9235927409d301dd18067e8196da3f69b9999452fa53570e8dadfacc3e"
+  },
+  "71946-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71946",
+    "sha256": "3689e7b49cced236308062f021a67b0c05f19e18bf54778d4310345b095e210d"
+  },
+  "71943-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71943",
+    "sha256": "04aef6fc577d91307f4478741243d37fdb6d66feb104effc979e9d74cd4ecfc5"
+  },
+  "71943-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71943",
+    "sha256": "8685757ceedad462bc9e89bb3968f77f714a4feced55e706e20cc5b72d2b12a9"
+  },
+  "71943-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71943",
+    "sha256": "a6f6f23eb7fa4df2599f2db13d589dc14c53bad85984562db1f56df3555d4571"
+  },
+  "71941-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71941",
+    "sha256": "e2fd314075a2a3d0afd445a8c057589472d750567b41baf1bf8f017033c8baef"
+  },
+  "71941-109323.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109323/71941",
+    "sha256": "83779e52083094841f17c45758966887fc20c5e4a2b33b5f12394fa48b0bceb0"
+  },
+  "71941-109324.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109324/71941",
+    "sha256": "92bec154fb43858cf025523768858d6d5412743a70476769d4d0570ae01ebed4"
+  },
+  "71942-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71942",
+    "sha256": "29a81aa574d0dbc70502e093800dee515155b5f76ed17c1b165c6f7276551acd"
+  },
+  "71942-109323.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109323/71942",
+    "sha256": "7de3fc3d65932b13862026069c2776b8ecf1066658928329202f95b956a04651"
+  },
+  "71942-109324.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109324/71942",
+    "sha256": "bf359206422a6d6e88da44c778c376a2934d04a2d1189324ab4c4962d649fe0b"
+  },
+  "71943-109323.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109323/71943",
+    "sha256": "4c0d597cd13073a6d320f701b946c63668b4c86af152613e11e6eeb79bf261d5"
+  },
+  "71943-109324.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109324/71943",
+    "sha256": "693aadd4ef17ec29cb4abb1b03b3a678b14fe4876d1d9d2988f10ae552ad64c5"
+  },
+  "71945-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71945",
+    "sha256": "adf0613f96f008c62c52c7a014cf5742935cb713f8f4ed2a4cd087f62933c1e0"
+  },
+  "71945-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71945",
+    "sha256": "20237e6d4216371514baac795d79c689092f1c8ad7c0691d643c57fe9a81433c"
+  },
+  "71945-109318.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109318/71945",
+    "sha256": "81e2672fb28791d4049e3669e48732de54067c99513035c421cbfcdf176fb120"
+  },
+  "71946-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71946",
+    "sha256": "b577b537af11b0e14f1515adb20c5d320d4c85d7ff31f2fc061dcafc5c6d7dec"
+  },
+  "71946-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71946",
+    "sha256": "4c3b8c12e39e5ec365ec0630ea58e9a535282b6e0fc2d2bc1678e4a2ecf4b2fc"
+  },
+  "71946-109318.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109318/71946",
+    "sha256": "3f5f7623e822a006199bcb0920250bdcf8cdf32cdf718eb1134452b07d20090f"
+  },
+  "71947-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71947",
+    "sha256": "ae4ef54921af1fc3334342796829bf5d55e565a8b01e11b9d606b8c7cab9e22b"
+  },
+  "71947-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71947",
+    "sha256": "670c7fbcda65845ba85a8b8770c0b47e8e0ffb54a301bd114bf00237df96d3bc"
+  },
+  "71947-109318.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109318/71947",
+    "sha256": "8eb1567cda4a2ce24cb49eaec6be73b9bde391564a2183d693d70a4e9199593d"
+  },
+  "71941-109325.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109325/71941",
+    "sha256": "bb277e1942db85d76f04fc6021467b557ddc3104bf59528c3e26fcf8b0eb28e7"
+  },
+  "71942-109325.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109325/71942",
+    "sha256": "65fff8b30224f5d7450eaf698c58c2b536a045cecd3f59f9a529c0327d4f284b"
+  },
+  "71943-109325.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109325/71943",
+    "sha256": "cb838fb97d0e87f409e57745201cd9fdcc58f9494ef0ce01d4519fd84ac4e6ac"
+  },
+  "71948-109315.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109315/71948",
+    "sha256": "15a898cb25244d3bcd64875b999d73ab0ba924c1ce6f5433db38d53d211f322b"
+  },
+  "71948-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71948",
+    "sha256": "e0f3edf8b63ce8f1a35ed572c5226f22bac74619148816e926617659d16d0624"
+  },
+  "71948-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71948",
+    "sha256": "31c3d12185050e7fd19f4a192bf23b5dd2618025405212392e8d648feaf6bcdd"
+  },
+  "71949-109315.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109315/71949",
+    "sha256": "b7aca01317c0a163601e7daafda812a4a05f01debe632c4811a38ffe178db2b9"
+  },
+  "71949-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71949",
+    "sha256": "14ee41793830edd5a66b7fcefbf479609c54d1ff79dd61d8f4281d1206607b9c"
+  },
+  "71949-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71949",
+    "sha256": "47bb39047424a03f919bf2904d14f00cce070f06a1bc5768b4adb19eced95094"
+  },
+  "71950-109315.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109315/71950",
+    "sha256": "08d9facbbd358cc8541b71bdb495f2466343734dfd8724b534893dd0f557de5d"
+  },
+  "71950-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71950",
+    "sha256": "a98895dc93aef26933cb65b8379d90c8fe80c3d0a3cf3d161df18eb892180405"
+  },
+  "71950-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71950",
+    "sha256": "f718fae83851cae54a4873b409ebbaaddbf1885b135acfc12b0e192c0db3d3e7"
+  },
+  "71944-109316.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109316/71944",
+    "sha256": "90e510515a2a95da45c15ae4caddb465a3fb7a29ab1b9c59cbb3eb5be63297b4"
+  },
+  "71944-109317.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109317/71944",
+    "sha256": "3ea193e96280f506247542562164aa6b693cac6bf1fec4c381b96d38b6f87663"
+  },
+  "71944-109318.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109318/71944",
+    "sha256": "558b822968eaf95f5e3b088bd2d807e2c9b10abc34cd8e101d9b35cb6a45f588"
+  },
+  "71947-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71947",
+    "sha256": "a26527fc6d548bd1c84466b4e839044d233c8dfd3b303d6503f9125853ebd476"
+  },
+  "71947-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71947",
+    "sha256": "eb67934d0042686518cb7305f824d362ccd081a981d2f03e1fce1332a46e2e9b"
+  },
+  "71947-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71947",
+    "sha256": "81610dc8d34bfe7fa95bb7647160316ee755b367e05ef3950d28aa4c5e641da5"
+  },
+  "71948-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71948",
+    "sha256": "f75a6b0c7e48ed775d9c33fbec36aa0a6e1300dca54c935159a0abd324de6769"
+  },
+  "71948-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71948",
+    "sha256": "fc1487a28e3b6be00fdb125f3099a6a9fefef676d464a54be66726f2dea225a8"
+  },
+  "71948-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71948",
+    "sha256": "b53529a5ea19d538ed5664454ea8b049c48065ba17f50e2fe2f9e7b52dda984f"
+  },
+  "71949-109320.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109320/71949",
+    "sha256": "df3ac47e13fd3acd9afc5d0a13321e31ebb19a06ffd760723bffc20ccae868c1"
+  },
+  "71949-109321.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109321/71949",
+    "sha256": "03aac49a5157a8cf5aaa62d0d7641dff4298c7daf63ab9d5c3e2ffad07b97b74"
+  },
+  "71949-109322.jpg": {
+    "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/18/109322/71949",
+    "sha256": "131f28c8d96575e3e50d9a56243fafaf35e50df611c0802e8f2fa4ee79f521d3"
+  }
+}

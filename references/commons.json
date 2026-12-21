@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "scope": "Reflecting Pond, Millican Hall and John C. Hitt Library. Used for visual comparison. No external photographs, aerial tiles or panorama textures in the Roblox place.",
+  "scale": "3.57 studs per metre",
+  "layers": [
+    {
+      "feature": "Reflecting Pond",
+      "facts": "UCF reports 182 by 120 feet with depths from 18 inches to 4 feet. The model estimates the profile, edge, fixture sizes and spray.",
+      "links": [
+        "https://www.ucf.edu/news/reflecting-pond-qa/",
+        "https://cah.ucf.edu/imprint/the-reflecting-pond-the-history-behind-the-heart-of-ucf/"
+      ]
+    },
+    {
+      "feature": "Millican and the pond",
+      "images": [
+        "https://www.ucf.edu/wp-content/blogs.dir/16/files/2020/03/ucf-zoom-Millican-1920x1080.jpg",
+        "https://www.ucf.edu/wp-content/blogs.dir/16/files/2020/03/ucf-zoom-MillicanHallDetail-1920x1080.jpg",
+        "https://www.ucf.edu/wp-content/blogs.dir/16/files/2020/03/ucf-zoom-ReflectingPondAndLibrary-1920x1080.jpg",
+        "https://www.ucf.edu/wp-content/blogs.dir/16/files/2019/05/Millican-Hall-1920x1080.jpg",
+        "https://www.ucf.edu/wp-content/blogs.dir/16/files/2019/05/Reflecting-Pond-1920x1080.jpg",
+        "https://www.ucf.edu/wp-content/blogs.dir/16/files/2019/05/Reflecting-Pond-Night-1920x1080.jpg"
+      ],
+      "estimated": "Facade divisions, heights, tree species, setting, entrances and visual finishes."
+    },
+    {
+      "feature": "Hitt Library and forecourt",
+      "facts": "Both entrances are on level 2. Room 405 and room 450 seat 235 and 131 respectively. Furniture positions, partitions and exact aisle dimensions are interpreted. A sample event setup represents room 402.",
+      "links": [
+        "https://www.ucf.edu/pegasus/more-than-meets-the-eye/",
+        "https://library.ucf.edu/maps/",
+        "https://library.ucf.edu/news/get-to-know-your-library/",
+        "https://library.ucf.edu/library-spaces/",
+        "https://library.ucf.edu/21st/phase-ia/"
+      ],
+      "images": [
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/09/hitt-entrance-nick-leyva.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/08/front-entrance-couches.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/09/ucf-stairs-nick-leyva.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/08/circ-security-gate.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2022/02/circ-desk.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/09/ucf-library-circulation-nick-leyva.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/08/reading-room-from-entrance.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/08/reading-room-02.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/08/reading-room-01.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/402-glass-wall_web_mmh.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/402-serving-counter_web_mmh.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2021/08/45-years-of-collecting-panorama-sm.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2026/02/dec-prod-studio-1024x683.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2026/02/dec-immersion-studio-1024x683.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2026/02/dec-workstations-03-1024x683.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2025/09/silent-study-01-1024x683.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2025/09/silent-study-02-1024x683.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/1st-Floor-Study-Room-01_reducedsize-1024x768-1.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/360H_web_mmh.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/360F_web_mmh.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/LIB170.2_web-1024x678-1.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/LIB175.2_web-1024x678-1.jpg",
+        "https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/Art-wall_left_web_cd.jpg"
+      ]
+    }
+  ],
+  "panoramas": [
+    {
+      "name": "Pond",
+      "month": "2017-05",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.5998133,-81.2017467&heading=210"
+    },
+    {
+      "name": "Library island",
+      "month": "2011-11",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6000131,-81.201655&heading=29"
+    },
+    {
+      "name": "Library walk",
+      "month": "2011-11",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6000131,-81.201655&heading=210"
+    }
+  ],
+  "imagery": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ]
+}

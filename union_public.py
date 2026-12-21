@@ -1,0 +1,240 @@
+"""Student Union public corridors, service counters and study spaces.
+Program adjacency follows the visitor map. Staff-only spaces are frontages.
+"""
+from union_space import *
+from union_dining import chair, cafe_table, table, counter, register, display, graphite, mustard, seat_colors
+from union_rooms import screen
+
+def frontage(s,x,y,u,L,title,line='',accent='6b523e',glass=True):
+ # A public counter or a closed office front facing local -y.
+ t=s.child(x,y,u)
+ tall=3.454 if s.h>2 else 4.192
+ t.box('Tenant wall',0,.129,0,L,.242,tall,'eadbc5','SmoothPlastic',solid=True)
+ if glass:
+  t.box('Interior glazing',0,-.012,.198,L-.276,.099,2.301,'45565b','Glass',Reflectance=.078)
+  N=max(2,round(L/1.407))
+  for i in range(N+1):
+   t.box('Anodized mullion',(L-.26)*(i/N-.5),-.088,.156,.067,.087,2.393,'75675d','Metal')
+  for z in (.152,1.018,2.438):t.box('Head and sill',0,-.079,z,L-.219,.106,.064,'8d7d6e','Metal')
+ t.box('Header',0,-.106,2.555,L,.284,.767,accent,'SmoothPlastic')
+ t.label('Destination',title,0,-.263,2.746,L*.868,.374,'fff0d4',face='Back')
+ if line:
+  sign(t,line,0,-.143,1.383,L*.611,.273,False,'372e26')
+ if not glass:
+  for a in (-.494,.494):leaf(t,a,-.044,.016,.947,2.27,'b27e52',True)
+ for j in range(max(1,int(L/1.8))):
+  k=max(1,int(L/1.8))
+  disk(t,L*((j+.5)/k-.5),-.201,2.558,.064)
+def desk(s):
+ # The map puts the information desk on the east edge of the open floor.
+ t=s.child(7.93,-3.479,-1j)
+ for j in range(5):
+  a=(j-2)*.303
+  d=polar(a)
+  t1=t.child(*xy(1j*(4.297-5.123*d)),d)
+  t1.box('Information base',0,0,.018,1.578,.828,.112,ink)
+  t1.box('Information desk',0,0,.122,1.615,.881,.892,'926143','Wood',solid=True)
+  t1.box('Stone counter',0,0,1.008,1.695,1.041,.091,'d9c5a2','Marble',solid=True)
+  if j%2:register(t1,0,.053,1.107)
+  for z in (.221,.879):t1.box('Brass inlay',0,-.451,z,1.707,.037,.037,'ccae79','Metal')
+ t.label('Counter name','INFO',0,-1.299,.389,1.338,.365,'fff4e0',face='Back')
+ t.box('Information wall',0,2.851,0,8.085,.188,4.192,'b58562','Wood',solid=True)
+ for j in (-1,1):
+  for k in (0,1):
+   p=t.child(1.139*j,2.719,z=1.418+k*1.249)
+   p.box('Display frame',0,0,0,2.257,.116,1.239,'1e2225')
+   p.box('Display',0,-.069,.052,2.16,.041,1.124,'333d43' if k==0 else '493835')
+   p.label('Screen heading',('EVENTS' if j<0 else 'FOOD COURT') if k else ('STUDY' if j<0 else 'KNIGHTS MALL'),0,-.098,.661,1.945,.295,'ffcd62',face='Back')
+   p.label('Screen detail',('BALLROOMS' if j<0 else 'DINING') if k else ('FLOOR 3' if j<0 else 'FLOOR 1'),0,-.097,.324,1.628,.199,'f8f5ea',face='Back')
+def ground(root):
+ t=root.child(0,0,z=floors[0])
+ desk(t)
+ # Pegasus Hall runs north to south. The two cross aisles lead to the
+ # ballroom, the retail arcade and the two west-side exits.
+ for a,b,c in [(-56.97+13.62j,-56.97+17.61j,'d9c6a6'),(-56.99-19.85j,-56.99-24.96j,'d9c6a6'),(-46.74+17.69j,-46.74+5.51j,stone),(-46.74+5.51j,-37.738+5.51j,stone),(-41.992-44.68j,-41.992-34.723j,'cbb18f'),(-19.528-44.66j,-19.528-34.723j,'cbb18f'),(-47.4-28.67j,-47.4-18.979j,'e4d8c5'),(-47.4-18.979j,-32.117-18.979j,stone),(-32.117-18.979j,-26.56-14.443j,stone)]:
+  wall(t,'Hall return',a,b,.004,4.191,c)
+ for j in range(4):
+  x=-52.888
+  t.box('Terrazzo compass',x,-15.2+j*9.221,.005,2.267,2.267,.024,'6e5a4c','Granite',axis=polar(pi/4))
+  t.box('Inset tile',x,-15.2+j*9.221,.025,1.873,1.873,.019,'d8c5ad','Marble',axis=polar(pi/4))
+ for x in (-55.273,-49.374):t.box('Arcade inlay',x,-4.16,.007,.139,42.91,.023,'58493e','Granite')
+ for j in range(4):
+  y=-19.085+j*9.966
+  t.cylinder('Pegasus Hall column',-47.711,y,0,.681,4.198,paper,'SmoothPlastic',solid=True)
+  t.cylinder('Pegasus Hall plinth',-47.711,y,0,.758,.543,'483c35','Granite')
+ # Directional blades at aisle junctions.
+ for x,y,text in [(-51.26,2.83,'PEGASUS BALLROOM'),(-42.06,-31.546,'KNIGHTS MALL'),(-23.376,1.476,'ATRIUM    /    FOOD COURT')]:
+  for d in (-1,1):t.cylinder('Suspension',x+2.171*d,y,3.485,.028,.746,steel)
+  sign(t,text,x,y,3.116,4.74,.46)
+  t.label('Return direction',text,x,y+.041,3.187,4.376,.301,'ffeed6')
+ frontage(t,-42.238,5.306,1,8.43,'RESTROOMS','',trim,False)
+ frontage(t,-43.48,-28.584,1,7.834,'REFLECTION ROOM','',trim,False)
+ frontage(t,-35.731,-28.584,1,7.55,'FAMILY ROOM','',trim,False)
+ frontage(t,-42.092,-34.653,-1,10.164,'VOLUNTEER UCF','102 M','555256',False)
+ frontage(t,-34.933,-34.653,-1,4.089,'BIKE N’ GOLD','102 H','7a592f')
+ frontage(t,-23.277,-34.653,-1,7.49,'COLLEGE OPTICAL','102 G','4c6768')
+ frontage(t,-16.573,-32.846,-1,4.911,'TICKET CENTER','',trim,False)
+ frontage(t,-24.336,-5.438,1,5.206,'RESTROOMS','',trim,False)
+ frontage(t,13.787,4.032,1,8.276,'RESTROOMS','',trim,False)
+ for x,y,d,L,title,color,labels in [
+  (-25.44,-23.104,1j,7.46,'PURPLE OCEAN','4c3659',('BOWLS','FRUIT','DRINKS')),
+  (-17.546,-26.438,-1j,6.958,'KNIGHTSTOP','625538',('SNACKS','COFFEE','TOPPER’S')),
+  (8.777,-15.566,-1j,6.274,'LOCAL BITES','a15231',('LOCAL','SPECIALS','SIDES')),
+  (13.243,-26.646,1,6.171,'SMOOTHIE KING','9a3430',('FRUIT','BLENDS','EXTRAS'))
+ ]:counter(t,x,y,d,L,title,color,labels)
+ # Local Bites and Knight Cade share the east wing. The eight mapped exterior
+ # entries stay in open aisles, including the two at the south patio.
+ frontage(t,16.39,-12.458,1,7.62,'KNIGHT CADE','RECREATION','42394b')
+ for j in range(4):
+  p=t.child(13.374+j*1.695,-13.275)
+  p.box('Arcade cabinet',0,0,.021,.894,.787,1.924,'373444','SmoothPlastic',solid=True)
+  p.box('Game screen',0,-.407,1.003,.782,.038,.589,('265459','703959','533874','475642')[j],'Neon')
+  p.box('Control panel',0,-.478,.903,.89,.373,.086,steel,'Metal')
+  for i in range(3):p.cylinder('Button',i*.148,-.592,.981,.079,.038,('b74430','459160','e8b337')[i])
+  p.label('Play',('HOOPS','RALLY','FLIGHT','RACE')[j],0,-.413,1.662,.772,.146,'ffcf5b',face='Back')
+ for x,y in [(-39.682,1.709),(-35.732,1.773),(-31.89,1.668),(-39.579,-13.524),(-35.748,-13.42),(-31.764,-13.42),(4.742,-10.337),(4.798,-16.315),(2.36,-22.697)]:
+  cafe_table(t,x,y,polar(.314*x))
+ for x,y in [(-45.967,4.312),(-47.975,-22.987),(1.414,-17.891),(-19.313,-31.493),(-30.389,-17.937)]:
+  planter(t,x,y,.024,.418,1.794)
+def study(root):
+ for f in (1,2):
+  t=root.child(0,0,z=floors[f])
+  # Four groups along the edge allow a view of the whole rotunda.
+  if f==2:
+   for j in range(8):
+    a=polar((j*33-81)*pi/180)
+    v=atrium+12.578*a
+    if v.imag< -16 or v.real< -17 or v.imag>6.34:continue
+    cafe_table(t,*xy(v),a)
+  title='ACTIVITY & SERVICE FEE   •   215' if f==1 else 'STUDENT UNION   •   313'
+  frontage(t,11.369,-3.249,-1j,9.393,title,'',trim,False)
+  frontage(t,10.658,6.712,-1j,7.51,'RESTROOMS','',trim,False)
+  frontage(t,-24.566,-5.59,1,6.359,'RESTROOMS','',trim,False)
+  frontage(t,-28.281,-21.052,-1,10.676,'STUDENT INVOLVEMENT   •   208' if f==1 else 'STUDENT LEGAL SERVICES','',trim)
+  frontage(t,6.446,-16.241,-1,11.319,'CULTURAL CENTER    214' if f==1 else 'ADMINISTRATION    312','',trim)
+  for x in (-44.096,-38.562,-32.815,-26.763):
+   for y in (-1.922,-9.453):
+    if x>-28 and y< -6:continue
+    if x< -41:continue
+    table(t,x,y,1,int(x%3))
+  for j in range(3):
+   for k in range(3):
+    x=-43.46+j*4.333
+    y=-38.43+k*4.765
+    table(t,x,y,1,j+k)
+  for v in (-41.67,-34.297,-26.934):
+   for y in (-29.771,-40.282):
+    if v< -33:continue
+    cafe_table(t,v,y)
+  sign(t,'GINSBURG LOUNGE' if f==1 else 'OPEN STUDY',-38.711,-26.157,2.784,5.079,.421,True)
+  if f==2:
+   frontage(t,-19.033,-27.47,1j,9.006,'ESPORTS LAB','',trim)
+   for j in range(3):
+    b=t.child(-23.854,-30.479+j*3.333)
+    table(b,0,0,1,j)
+    b.box('Console',0,.097,.787,1.027,.129,.481,ink,solid=True)
+    b.box('Display',0,.028,.836,.948,.031,.389,'375067','Glass')
+  for x,y in [(-20.63,-18.47),(-8.073,10.334),(7.524,-9.105),(-40.637,-22.573),(-31.817,-42.648)]:
+   if x>-9 and y<-9 and x<0:continue
+   planter(t,x,y,.027,.319,1.527)
+def chamber(root,fill):
+ # Room 340 is a curved assembly room, not a rectangular lecture hall.
+ # Its published extents are used for a fan within the third-floor arc.
+ c=-26.054+17.671j
+ u=polar(.798)
+ t=root.child(*xy(c),u,floors[2])
+ L=50*ft;D=55*ft;H=15*ft
+ # Two rectangular floor margins with a clipped corner follow the outside wall.
+ outline=S.box(-L/2,-D/2,L/2,D/2).intersection(S.Point(0,.59).buffer(9.494,quad_segs=16))
+ floor(t,fill,outline,.027,.028,'c3a88b','WoodPlanks','Charge On floor')
+ floor(t,fill,outline,H+.134,.134,'f0e6d6','SmoothPlastic','Chamber ceiling')
+ for sign_ in (-1,1):
+  t.box('Chamber partition',sign_*(L/2-.31),-.389,.02,.166,10.384,H,'e8dbca','SmoothPlastic',solid=True)
+  t.box('Chamber front',sign_*4.89,-7.466,0,4.89,.113,H,'d4b080',solid=True)
+ sign(t,'340    CHARGE ON CHAMBER',0,-7.561,2.893,4.12,.375)
+ screen(t,0,6.393,1.445,4.05,2.505)
+ t.box('Presentation wall',0,6.723,.031,10.899,.151,H,'dcc7b1','SmoothPlastic',solid=True)
+ for k in range(5):
+  t.box('Head table',1.384*(k-2),4.17,.743,1.37,.767,.056,'d5ccbc','Wood',solid=True)
+  t.box('Modesty panel',1.384*(k-2),3.873,.036,1.359,.092,.719,'433c35',solid=True)
+  chair(t,(k-2)*1.381,4.976,-1,'514b45','Committee seat')
+ for row,n in enumerate((8,10,12,14)):
+  R=4.05+row*1.702
+  for j in range(n):
+   a=-.758+1.516*j/(n-1)
+   r=polar(a)
+   center=3.861j-1j*r*R
+   if abs(center.real)>6.06:continue
+   b=t.child(*xy(center),r)
+   size=1.516*R/(n-1)-.029
+   b.box('Desk',0,0,.746,size,.601,.065,'cdc4b7','Wood',solid=True)
+   b.box('Modesty panel',0,.215,.056,size,.067,.704,'494740',solid=True)
+   b.rod('Microphone',(.284,.206,.801),(.284,-.031,1.102),.028,ink)
+   chair(b,0,-.764,1,'474344','Chamber chair')
+ for rad in (4.78,5.543):
+  t.ring('Ceiling halo',0,0,H-.396,rad,.684,.382,'efede7','SmoothPlastic',n=32)
+ for j in range(16):
+  p=polar(pi*j/8)*5.36
+  disk(t,*xy(p),H-.391,.091,j%4==0)
+ frontage(root.child(0,0,z=floors[2]),-11.656,22.271,-1j,12.73,'STUDENT GOVERNMENT','',trim)
+
+def partitions(root):
+ """Close the unmodeled back-of-house strips and form real connecting
+ passages. None of the public entrances is replaced by a barrier."""
+ s=root.child(0,0,z=floors[0])
+ def line(points,h=4.185,c='e7d9c1',material='SmoothPlastic'):
+  for a,b in zip(points,points[1:]):
+   wall(s,'Public partition',a,b,.01,h,c,material)
+   wall(s,'Wall skirting',a,b,.015,.138,'594f48','SmoothPlastic',.202,False)
+ # Double-height ballroom, single-height office and service areas.
+ line([-57.338+16.58j,-57.338+17.721j],7.39)
+ line([-57.338-19.38j,-57.338-24.959j],7.39)
+ line([-46.74+17.64j,-46.74+5.51j,-37.788+5.51j,-37.788+20.927j],4.234)
+ line([-47.314-28.664j,-47.314-19.125j,-32.117-19.125j,-26.541-14.532j,-26.541-5.262j,-24.59-5.262j])
+ line([-31.976-28.55j,-28.014-28.55j,-28.014-19.165j,-31.976-19.165j])
+ line([-47.117-34.704j,-47.117-44.803j])
+ line([-32.899-34.704j,-32.899-44.803j])
+ line([-27.018-34.723j,-27.018-44.786j])
+ line([-14.099-32.926j,-14.099-33.461j])
+ line([10.831+.52j,10.831+4.167j,25.562+4.167j])
+ line([10.832-7.412j,23.07-7.412j])
+ line([17.84+4.157j,17.84+11.482j,25.894+11.482j])
+ line([19.321-12.669j,19.32-21.959j])
+ # The rear of the retail volume follows the south patio cut in the footprint.
+ line([8.872-23.023j,16.615-23.023j,16.615-26.571j])
+ # Frame the routes around the gallery. Use generous openings at the
+ # public counter and event rooms instead of inventing nearby offices.
+ for f in (1,2):
+  s=root.child(0,0,z=floors[f])
+  h=(floors[2] if f==1 else top)-floors[f]-.213
+  line([10.577+2.987j,10.577+10.482j,26.549+10.482j,26.549+3.881j],h)
+  line([11.32+1.377j,11.32-7.898j,22.965-7.898j],h)
+  line([-27.625-5.399j,-27.625-15.321j,-24.677-15.321j,-24.677-5.399j],h)
+  line([-33.599-21.248j,-33.599-25.047j,-41.729-25.047j],h)
+  line([-22.892-21.248j,-22.892-22.798j],h)
+  line([.826-16.511j,.826-25.92j],h)
+  line([12.158-16.511j,17.984-16.511j,17.984-21.924j],h)
+  if f==2:
+   line([32.392+10.678j,32.392+37.487j,-3.971+37.487j,-3.971+34.212j],h)
+   line([-11.626+15.847j,-11.626+28.602j,-17.187+34.918j],h)
+   for a in range(3):
+    table(s,3.145+4.951*a,12.532,1,a)
+   for y in (18.13,26.448):cafe_table(s,30.223,y,1)
+  if f==1:
+   for x in (-37.622,-33.847):
+    for y in (-19.58,-15.525):cafe_table(s,x,y,1)
+  for x in (-38.173,-34.587,-30.054):
+   for y in (-4.961,-12.746):
+    cafe_table(s,x,y,1)
+  # Light trough and a continuous wall bench along the gallery windows.
+  for i in range(5):
+   v=s.child(15.153+1.664*i,-12.471)
+   v.box('Window bar',0,0,.938,1.66,.664,.083,'c49968','Wood',solid=True)
+   v.box('Support',-.618,0,.009,.063,.512,.932,'493d37','Metal')
+   chair(v,0,-.682,1,'373636','Study chair')
+  for x0,y0,a in [(-30.849,-39.584,.6)]:
+   cafe_table(s,x0,y0,polar(a))
+  for x,y in [(-29.738,-32.711),(-21.647,-30.978),(-34.759,-43.91)]:
+   if x<-23 or f==1:planter(s,x,y,.01,.394,1.616)
+ for y in (18.7,21.116,28.211):
+  planter(s,30.118,y+2.117,.018,.298,1.55)

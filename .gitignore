@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Cached data
+cache/
+
+# Generated releases and previews
+release/
+previews/
+tmp/
+*.zip
+
+# Temporary and backup files
+*.bak
+*.lock
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key.venv/
+cache/
+__pycache__/
+
+*.lock
+.DS_Store

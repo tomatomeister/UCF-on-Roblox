@@ -1,0 +1,119 @@
+{
+  "name": "Student Union",
+  "campusNumber": 52,
+  "feature": "a308490528",
+  "reviewed": "2026-12-20",
+  "scope": "Everyday public spaces, with the documented occupied layout as baseline. Current temporary construction closures and unbuilt changes are not navigation instructions.",
+  "registration": {
+    "source": "Project OSM extract, campus directory and cached Esri World Imagery tiles for local alignment only",
+    "localOriginMetres": [
+      -37.95803166,
+      -10.83896315
+    ],
+    "angleDegrees": -30,
+    "skylightCentreMetres": [
+      -6.83,
+      -3.16
+    ],
+    "mainDoorNode": "n3095577369",
+    "northPlaza": "a669775858",
+    "beds": [
+      "a669802172",
+      "a669802174",
+      "a669802176",
+      "a669802178",
+      "a669802180",
+      "a1659860840"
+    ],
+    "walks": [
+      "w304987976",
+      "w334887931",
+      "w208580236",
+      "w1562070204",
+      "w829930418",
+      "w1562070202",
+      "w1562070206",
+      "w1562070213"
+    ]
+  },
+  "references": [
+    [
+      "https://studentunion.ucf.edu/wp-content/uploads/sites/39/2025/12/SU-MAP-2.pdf",
+      "Three-level visitor map. Department names, room groups, lift side, main stair orientation, retail hall and dining cues. The visitor diagram is schematic."
+    ],
+    [
+      "https://studentunion.ucf.edu/wp-content/uploads/sites/39/2025/07/Room_Rates_Updated_July_2025.pdf",
+      "UCF room dimensions. Convert whole-room measurements from feet at 0.3048 metres per foot. Pegasus 99 by 118 by 22, Key West 84 by 58 by 9, Cape Florida 80 by 58 by 23. Smaller meeting rooms and the Chamber use the same schedule. Divided room measurements are not additive."
+    ],
+    [
+      "https://www.ucf.edu/pegasus/bigger-picture/",
+      "The seal is 18 feet across."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6019313,-81.2005485&heading=345",
+      "November 2016 Street View. White piers, two rail profiles, floor medallion, skylight, metal display structure, screens and furniture. Older than the food hall expansion."
+    ],
+    [
+      "https://studentunion.ucf.edu/food-and-vendors/",
+      "Current food directory used for names where it differs from the visitor map. The 407 Stack takes the sandwich counter location. The model does not give live opening times or show a real menu."
+    ],
+    [
+      "https://fp.ucf.edu/projects/student-union-renovation-2026/",
+      "Renovation phasing and future renderings. Future spaces were not represented as already built."
+    ],
+    [
+      "https://www.fp.ucf.edu/projects/student-union-expansion/",
+      "Expansion layout, terrace shape, food court circulation, upper seating and Charge On Chamber."
+    ],
+    [
+      "https://cppi.com/portfolio/student-union-expansion-and-renovation/",
+      "Completed works. Mustard and gray chairs, linear ceiling breaks, upstairs coffee, metal stair railings, curved chamber seating, entry trim and terrace steps."
+    ],
+    [
+      "https://studentunion.ucf.edu/pegasus-ballroom/",
+      "Empty ballroom setup, wall colors, ceiling pattern, screen and door types."
+    ],
+    [
+      "https://studentunion.ucf.edu/cape-florida-ballroom/",
+      "Empty ballroom setup, wall colors, ceiling pattern, screen and door types."
+    ],
+    [
+      "https://studentunion.ucf.edu/key-west-ballroom/",
+      "Empty ballroom setup, wall colors, ceiling pattern, screen and door types."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/20/files/2022/01/UCF-seal-compressed.jpg",
+      "Overhead photographs of rotunda details and material relationships."
+    ],
+    [
+      "https://registrar.ucf.edu/wp-content/uploads/sites/45/2021/03/UCF-student-union.jpg",
+      "Overhead photographs of rotunda details and material relationships."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/20/files/2015/04/Student-Union.jpg",
+      "Overhead photographs of rotunda details and material relationships."
+    ],
+    [
+      "https://studentunion.ucf.edu/wp-content/uploads/sites/39/2025/07/UCFSU-Policy-Manual-Updated-2024-1.pdf",
+      "Approach from the library. Recessed entrance, roundels, facade openings, sign, lamps, garden, patio and palms."
+    ],
+    [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/UCF_Student_Union_%2830278642362%29.jpg",
+      "Approach from the library. Recessed entrance, roundels, facade openings, sign, lamps, garden, patio and palms."
+    ],
+    [
+      "https://cloudfront-us-east-1.images.arcpublishing.com/cmg/NDNWKYJLTZAWZEZ6NXROHOWA6A.JPG",
+      "Approach from the library. Recessed entrance, roundels, facade openings, sign, lamps, garden, patio and palms."
+    ],
+    [
+      "https://www.ucf.edu/admissions/undergraduate/wp-content/uploads/sites/4/2019/10/UCF-Campus-Tour-1600x800.jpg",
+      "Approach from the library. Recessed entrance, roundels, facade openings, sign, lamps, garden, patio and palms."
+    ]
+  ],
+  "limitations": [
+    "The footprint and real entrance nodes are retained. Floor pitches, mezzanine footprints, roof heights, glazing, garden furnishing, dining counter dimensions and finishes are estimates from the references.",
+    "Event room origins and doors approximate the relationship to surrounding corridors. The public diagram does not provide surveyed coordinates. The Chamber has illustrative seating, not its full event capacity.",
+    "The medallion and signs are individually modeled. Aerial imagery, panoramas, UCF photographs, promotional artwork and institutional image files are not incorporated.",
+    "Only selected interior areas can be visited. Staff-only areas, restrooms and preparation areas are represented by fronts or closed edges. No live data about building access is provided."
+  ]
+}

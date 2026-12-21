@@ -1,0 +1,5 @@
+# UCF Campus Explorer 1.17
+
+Latest place in release/1.17. No upload. 81 baseline estimates remain, including 69 unnamed footprints. 41 records have varying reference support. The four LYNX shelters share a single study. There are ten sample interiors and 26 geographic flags. Read Testing.md for coverage.
+
+Next prioritize Tower III bedroom and washroom details from UCF stills and the shared 4/2 tour. Check the west-side stadium auxiliary footprints against real aerial images and exterior photos. Do not mark each as individually verified from a shared image. Check the pavement width on the south side of the bus loop and access to the activity buildings. Last check of all 131 transfers was 1.16. Use changes13.py and evidence.py after a build. Preserve previous versions. Test a disposable cache copy. Reuse an idle Studio session, save the preview locally then close that project tab. If Studio is not connected, open -n -a RobloxStudio with a disposable .rbxl path, then use open_place if Studio is idle.

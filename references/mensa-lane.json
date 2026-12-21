@@ -1,0 +1,83 @@
+{
+  "area": "Tower III, shared court, Mensa Lane and Garage E",
+  "review": "2026-12-20",
+  "sourceUse": "Visual reference only. The model uses independent geometry. No panorama or satellite images embedded.",
+  "observations": [
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6070119,-81.1961289&heading=202.39&pitch=39.84",
+      "Google Street View, April 2026. Between the sports grounds and the residential block. Seven levels at the main wing with dark ground strip. Six residential window rows in pale, orange, ochre and grey panels, broad white frames on paired and single windows. Green open grille on projecting bay."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6070119,-81.1961289&heading=152.34&pitch=13.37",
+      "Google Street View, April 2026. Fan palms, hedges, yellow curb with a narrow paver border and asphalt without centerline. Look towards Garage E."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6068051,-81.195776&heading=152.34&pitch=13.37",
+      "Google Street View, April 2026. Garage E cream and apricot facade, vents, green guards, yellow curbs and lower dark wall. Tower 132 marking."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6064431,-81.1957395&heading=269.71&pitch=22.76",
+      "Google Street View, April 2026. The green trellis has open slats, a low seat wall and paired posts on pale caps. Multiple deciduous and evergreen trees partially screen the lobby."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6064431,-81.1957395&heading=312.89&pitch=16.88",
+      "Google Street View, April 2026. The outer end of the north wing drops to five storeys. Service stalls, fixture, walk and hedge layout."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6066192,-81.1957174&heading=312.89&pitch=16.88",
+      "Google Street View, April 2026. End elevation of 4167. Three green standing seam awnings and three upper green guards. Center recess is blind. White trim and two small pale relief rectangles. Narrow paired security lights. Scooter stand along the base."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6066192,-81.1957174&heading=238.48&pitch=11.7",
+      "Google Street View, April 2026. Service vehicle bay, ramp and yellow curbs with a hydrant and local wayfinding marker."
+    ],
+    [
+      "https://earth.google.com/web/@28.6064431,-81.1957395,23a,260d,35y,270h,52t,0r",
+      "Google Earth oblique. Both wings of each of the two residences east of the arena step down towards the street. Taller lobby roofs have teal pyramids. Retail projects from the taller building towards the arena."
+    ],
+    [
+      "https://earth.google.com/web/@28.60648476,-81.19604422,24.28619982a,126.04650682d,35y,-89.99948235h,0t,0r",
+      "Google Earth, imagery date displayed as Dec 18 2023. One circular grove at Tower III, two trellis arcs on the street side and umbrella table groups near the walk to the lobby. Tree shadows and oblique distortion limit precision."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6062653,-81.1957071&heading=301.26&pitch=8.99",
+      "Google Street View, April 2026. View along the front walk. Gold-trimmed shelter with three back panels and bench sits left of the blue light marker. Both ends drop to five floors. The single grove has two separate open arcs, with pairs of posts on cast stone caps. Hedges screen the units."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6062653,-81.1957071&heading=6.02&pitch=-30.36",
+      "Google Street View, April 2026. Two individual zebra crossings around the bend, pale concrete landings, paved returns, yellow curbs and planting along the garage wall."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6065323,-81.1957301&heading=192.48&pitch=-28.09",
+      "Google Street View, April 2026. Two parallel service vehicle positions with white bars and light wording on a darker painted patch."
+    ],
+    [
+      "https://www.housing.ucf.edu/towers-at-knights-plaza/",
+      "UCF Housing. Published 4/2 furniture specifications and facilities, including laundry on all floors and study spaces on 2 through 6."
+    ],
+    [
+      "https://map.ucf.edu/media/uploads/images/T3.jpg",
+      "UCF Tower III photograph. Peach lower wings, cream upper fields, dark base and warm gray entry bay. The plants are less mature than in the April 2026 street view."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6062063,-81.1956588&heading=20&pitch=5",
+      "Google Street View, April 2026. The concrete walk curves around the solid corner of Garage E. The stair wall sits inside a low yellow curb. Planting and a street tree flank the walkway."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.6061867,-81.1954665&heading=296.69&pitch=14.38",
+      "Google Street View, April 2026. Looking back toward Tower III, the walk connects to another crossing beyond the garage corner."
+    ],
+    [
+      "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=28.606113,-81.1952665&heading=0&pitch=20",
+      "Google Street View, April 2026. A separate vehicle entrance has two access lanes and a striped driveway crossing. It is outside the two pedestrian crossings tested in this version and remains unmodeled."
+    ]
+  ],
+  "estimates": [
+    "The panoramas provide visible architectural relationships. Occluded faces, elevations, spacing, furniture and measurements inferred from images remain estimates.",
+    "Exterior photos cannot establish a particular apartment assignment or the internal location of rooms.",
+    "Residential floor pitch 3.7 m. Step line at local y -28.394 m follows the north facade jog and is extended to the south wing. Low roof 18.5 m, high roof 25.9 m. Upper shoulder caps and parapets extend above the roof. No elevation survey was available.",
+    "Trellis radius, three north terrace tables and two grove tables, paving seams, sculpture, plants and furniture are inferred. Vehicle bay lengths, crossing stripe spacing, shelter placement, emergency marker and curb treatment are illustrative. No transit timetable or emergency service is provided."
+  ],
+  "coordinateSource": "Building a315870026 and surrounding paths and nodes from the project OSM extract, projected locally using the project origin. Center tree n13725903383. Gardens a2997701656, a2997701658, a2997701660 and a2997701664. Paving stone loop w479401353, walks w157935031, w157935033, w157935035 and w157935036. Mensa Lane w157935030 and crossings w479401357 and w479401358.",
+  "walkAdjustment": "The two approaches follow the observed outside corner of the stair tower. Bend radii, curb and lane widths are estimated. Mapped centerlines are retained in the raw extract. The local corrections in mensa_walk.py inform the generated walk and route."
+}

@@ -1,0 +1,206 @@
+{
+  "name": "Campus",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$attributes": {
+        "Rojo_Target_CurrentCamera": "campus-editor-camera"
+      },
+      "$properties": {
+        "StreamingEnabled": true,
+        "GlobalWind": [
+          -9.0,
+          0,
+          -9.3
+        ],
+        "StreamOutBehavior": "Opportunistic",
+        "StreamingIntegrityMode": "PauseOutsideLoadedArea"
+      },
+      "Camera": {
+        "$className": "Camera",
+        "$id": "campus-editor-camera",
+        "$properties": {
+          "CFrame": [1333.277503286,9.2106,-1773.23523246,0.512288803,0.234596036,0.826150641,0,0.961967751,-0.273163041,-0.85881324,0.139938367,0.492805308],
+          "Focus": [1251.6517284,36.1998,-1821.9256445,1,0,0,0,1,0,0,0,1],
+          "FieldOfView": 70
+        }
+      },
+      "Campus": {
+        "$path": "world"
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "GlobalShadows": true,
+        "Brightness": 2.275,
+        "GeographicLatitude": 28.6,
+        "TimeOfDay": "10:25:12",
+        "Ambient": [
+          0.36470588235294116,
+          0.3568627450980392,
+          0.34901960784313724
+        ],
+        "OutdoorAmbient": [
+          0.6352941176470588,
+          0.6666666666666666,
+          0.6901960784313725
+        ],
+        "LightingStyle": "Realistic",
+        "PrioritizeLightingQuality": true,
+        "EnvironmentDiffuseScale": 0.599,
+        "EnvironmentSpecularScale": 0.7,
+        "ShadowSoftness": 0.365,
+        "ExposureCompensation": 0.091,
+        "Technology": "Future"
+      },
+      "Florida": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Density": 0.24,
+          "Offset": 0.13,
+          "Color": [
+            0.81,
+            0.9,
+            1
+          ],
+          "Haze": 1.12,
+          "Glare": 0.06
+        }
+      },
+      "Daylight": {
+        "$className": "ColorCorrectionEffect",
+        "$properties": {
+          "Contrast": 0.017,
+          "Saturation": -0.024,
+          "TintColor": [
+            1,
+            0.987,
+            0.96
+          ]
+        }
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Tour": {
+        "$path": "src/Tour.luau"
+      },
+      "MapLayout": {
+        "$path": "src/MapLayout.luau"
+      },
+      "OutdoorFinishes": {
+        "$path": "src/OutdoorFinishes.luau"
+      },
+      "FlagCloth": {
+        "$path": "src/FlagCloth.luau"
+      },
+      "SurfaceMaps": {
+        "$path": "src/SurfaceMaps"
+      },
+      "MallGround": {
+        "$path": "src/MallGround.luau"
+      },
+      "PlazaGround": {
+        "$path": "src/PlazaGround.luau"
+      },
+      "ArenaGround": {
+        "$path": "src/ArenaGround.luau"
+      },
+      "ArenaGuide": {
+        "$path": "src/ArenaGuide.luau"
+      },
+      "ArenaChairs": {
+        "$path": "src/ArenaChairs.luau"
+      },
+      "Visit": {
+        "$className": "RemoteEvent"
+      },
+      "TakeSeat": {
+        "$className": "RemoteEvent"
+      },
+      "SeatChoice": {
+        "$path": "src/SeatChoice.luau"
+      },
+      "Network": {
+        "$path": "src/Network.luau"
+      },
+      "Route": {
+        "$path": "src/Route.luau"
+      },
+      "Indoor": {
+        "$path": "src/Indoor.luau"
+      },
+      "BuildingAt": {
+        "$path": "src/BuildingAt.luau"
+      },
+      "HittGuide": {
+        "$path": "src/HittGuide.luau"
+      },
+      "UnionGuide": {
+        "$path": "src/UnionGuide.luau"
+      },
+      "UnionGround": {
+        "$path": "src/UnionGround.luau"
+      },
+      "Botany": {
+        "$path": "src/Botany.luau"
+      },
+      "LeafAtlas": {
+        "$path": "src/LeafAtlas.luau"
+      },
+      "PlantForms": {
+        "$path": "src/PlantForms.luau"
+      },
+      "Finishes": {
+        "$path": "src/Finishes.luau"
+      },
+      "TowerGround": {
+        "$path": "src/TowerGround.luau"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Visit": {
+        "$path": "src/Visit.server.luau"
+      },
+      "Building": {
+        "$path": "src/Building.server.luau"
+      },
+      "ArenaSeating": {
+        "$path": "src/ArenaSeating.server.luau"
+      },
+      "ReflectingPool": {
+        "$path": "src/ReflectingPool.luau"
+      },
+      "ReflectingWater": {
+        "$path": "src/ReflectingWater.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Guide": {
+          "$path": "src/Guide.client.luau"
+        },
+        "Planting": {
+          "$path": "src/Planting.client.luau"
+        },
+        "ArenaSeating": {
+          "$path": "src/ArenaSeating.client.luau"
+        },
+        "InteriorFinishes": {
+          "$path": "src/InteriorFinishes.client.luau"
+        },
+        "GroundDetail": {
+          "$path": "src/GroundDetail.client.luau"
+        },
+        "MemorialFlag": {
+          "$path": "src/MemorialFlag.client.luau"
+        }
+      }
+    }
+  }
+}

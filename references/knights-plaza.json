@@ -1,0 +1,99 @@
+{
+  "area": "Knights Plaza and north approach from Memory Mall",
+  "review": "2026-12-17",
+  "use": "Geometric and visual comparisons. No reference imagery embedded or redistributed with the place.",
+  "units": "Metres, 3.57 studs per metre. Origin 214.57 east and 515.38 north. Local x parallel to (0.963 east, -0.267 north).",
+  "mapped": {
+    "polygon": "OSM pedestrian area a677132960",
+    "bandstand": "a2852261288",
+    "canopies": [
+      "a2935642308",
+      "a2935642310",
+      "a2935642312",
+      "a2935642314",
+      "a2935642316"
+    ],
+    "treeCentres": [
+      "n3456757100 to n3456757111",
+      "n8402788917 to n8402788936"
+    ],
+    "rack": "n2980303862",
+    "carriageways": [
+      "w140302118",
+      "w548603149",
+      "w1074982793"
+    ],
+    "crossings": [
+      "w338566481",
+      "w1312695362"
+    ],
+    "sidewalks": [
+      "w1416775253",
+      "w1312695363",
+      "w1416801657",
+      "w1416801658"
+    ]
+  },
+  "evidence": [
+    [
+      "https://www.ucf.edu/news/73289-2/",
+      "2016 landscape renovation. Black granite, six fountains, twin spires at Gemini, updated west seating, east crepe myrtles."
+    ],
+    [
+      "https://knightnews.com/2016/07/knights-plaza-gets-2-6-million-renovation/",
+      "Additional scope information, locations at East and West Plaza Drive."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/4/files/2017/02/OnCampusSpring2017-9.jpg",
+      "2017 UCF aerial view. Paver courses, rows of fans and date palms, soft seating, white edging, bollards and grass beds. Original arena name predates the current sign."
+    ],
+    [
+      "https://www.ucf.edu/wp-content/blogs.dir/20/files/2024/06/Addition-Financial-Arena.jpg",
+      "Newer facade view. Main entrance, ticket kiosk, canopy, palm heights and relative widths."
+    ],
+    [
+      "https://thecelestehotel.com/wp-content/uploads/2020/07/AdditionFinancialArena_HeroImage.jpg",
+      "Oblique aerial check of west lawn, plaza proportions and arena roof rotation."
+    ],
+    [
+      "https://www.flbog.edu/wp-content/uploads/Exhibits-101-120.pdf#page=42",
+      "Florida Board of Governors concept drawing. Two spires and proposed event fire feature. Fire is off in this daytime build."
+    ],
+    [
+      "https://www.todaysorlando.com/sites/default/files/todo/img/9y3a4789.jpg",
+      "Older street photograph looking towards the plaza from the East Plaza intersection. Used for the spire profiles, two poles, canopy, panel proportion, traffic lights and street signage."
+    ],
+    [
+      "https://www.additionfiarena.com/assets/doc/Addition-Financial-Arena-2024-Production-Guide-d045f70e00.pdf#page=32",
+      "Venue exterior and digital display comparison. Display artwork is original."
+    ],
+    [
+      "https://earth.google.com/web/@28.606841,-81.197885,21a,370d,35y,8h,50t,0r",
+      "Google Earth comparison on 2026-12-17. Palm rows, west stage and shade sails, median and pedestrian apron. The east and west residential blocks sit behind one-story retail projections."
+    ]
+  ],
+  "aerial": "Esri World Imagery comparison, zoom level 19. Cache used for alignment only.",
+  "tiles": [
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218631/143890",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218632/143890",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218633/143890",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218631/143891",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218632/143891",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218633/143891",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218631/143892",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218632/143892",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218633/143892",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218631/143893",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218632/143893",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218633/143893",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218634/143893",
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/218635/143893"
+  ],
+  "estimates": [
+    "Palm species and heights, planter shapes, turf, joints, stage radius and furniture are visual estimates. Five shade roofs and the stage remain outdoors.",
+    "The plaza granite uses a simplified original wing design. The public photos span multiple years and event setups.",
+    "Spire centers are approximately (-45.181, -20.570) and (43.656, -20.608). Heights, signage, colored panels, 16 myrtles, lighting positions and furniture placement are inferred from public images.",
+    "Street widths, curb cuts, paint, median profiles and signal fittings are reconstructed from the aerial and street photos. Signals are static. The two principal crosswalks follow mapped points.",
+    "Six raised troughs have four simulated jets apiece. Jet counts, planting and bench arrangement around the mapped palms are estimates."
+  ]
+}
