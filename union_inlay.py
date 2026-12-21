@@ -48,16 +48,29 @@ def shapes():
  gold.append(inlay([.124+.811j+.084*polar(a*pi/4)*(1 if a%2==0 else .309) for a in range(8)]))
  return S.union_all(gold)
 def draw(t,fill):
- floor(t,fill,shapes(),.095,.019,'c59744','Marble','Wing inlay',False,.004)
+ floor(t,fill,shapes(),.035,.018,'c59744','Marble','Wing inlay',False,.004)
+ # The close photograph resolves fine square terrazzo joints across both
+ # the black disc and gold motif. Clip them by color to keep them subdued.
+ disk=S.Point(0,0).buffer(2.105,quad_segs=48)
+ gold=shapes()
+ for color,region in [('ab803b',gold),('49423c',disk.difference(gold))]:
+  for i in range(-6,7):
+   for swap in (False,True):
+    xy0=[(i*.315,-2.2),(i*.315,2.2)]
+    if swap:xy0=[(y,x) for x,y in xy0]
+    for line in S.get_parts(S.LineString(xy0).intersection(region)):
+     if line.geom_type!='LineString' or line.length<.025:continue
+     a,b=map(lambda p:complex(*p),(line.coords[0],line.coords[-1]))
+     t.box('Medallion tile joint',*xy((a+b)/2),.022,abs(b-a),.016,.015,color,'SmoothPlastic',axis=(b-a)/abs(b-a))
  def letters(line,a,b,size,reverse=False):
   for j,l in enumerate(line):
    if l==' ':continue
    v=polar(a+(b-a)*j/(len(line)-1))
-   p=t.box('Inlaid capital',*xy(v*2.398),.058,size,.473,.039,'eee4d7',axis=(-1 if reverse else 1)*-1j*v,Transparency=1,CastShadow=False)
+   p=t.box('Inlaid capital',*xy(v*2.398),.024,size,.473,.015,'eee4d7',axis=(-1 if reverse else 1)*-1j*v,Transparency=1,CastShadow=False)
    p['Children']=[dict(ClassName='SurfaceGui',Name='Gold leaf',Properties=dict(Face='Top',CanvasSize=[102,120],LightInfluence=.913,MaxDistance=246),Children=[dict(ClassName='TextLabel',Name='Inlay',Properties=dict(Text=l,TextScaled=True,TextColor3=rgb(ink),BackgroundTransparency=1,Size={'UDim2':[[1,0],[1,0]]},Font='Bodoni'))])]
  letters('UNIVERSITY OF CENTRAL FLORIDA',pi*1.291,-.291*pi,.421)
  letters('1963',-pi*.602,-pi*.398,.419,True)
  for a in (-.35,-.65):
   p=polar(pi*a)*2.437
   star=S.Polygon([xy(p+polar(i*pi/4)*(.165 if not i%2 else .049)) for i in range(8)])
-  floor(t,fill,star,.093,.018,'c59349','Marble','Terrazzo star',False,.002)
+  floor(t,fill,star,.035,.017,'c59349','Marble','Terrazzo star',False,.002)

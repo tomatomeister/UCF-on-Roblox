@@ -14,3 +14,7 @@ CHECKPOINT AND RECOVERY REQUIREMENTS
 - Create checkpoints at least every 15 minutes when meaningful changes have been made.
 - Never commit credentials, secrets, or large cached files.
 - If interrupted by a usage limit, the next session must be able to resume from the latest checkpoint without repeating work.
+Architectural milestones require measurable visual improvements
+supported by before-and-after renders and real-world reference
+comparisons. Passing automated validation alone does not
+constitute completion.

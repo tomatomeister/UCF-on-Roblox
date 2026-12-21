@@ -124,5 +124,18 @@
       "CPPI completion photographs show curved desk banks, rolling mesh chairs, gray wood-look flooring, elliptical ceiling, recessed downlighting, and warm wood and upholstered lounge seating at the coffee counter."
     ],
     "dimensions": "All three ballrooms and seven meeting rooms retain published whole-room dimensions; board-room counts are 14 Sanibel, 18 Pensacola, 12 Siesta Key. Room origin, exact partitions and finishes remain interpreted from schematic plans and photographs."
+  },
+  "architecturalOverhaul": {
+    "atriumAndDining": {
+      "evidence": [
+        "SU131Seal.jpg and SU131Registrar.jpg: rose-toned terrazzo outside black ring, fine joints across the gold/black seal, dark fascia with words visible in photograph, rounded metal gallery rails, hanging translucent artwork and round tables around the ring.",
+        "SUphoto131-0.jpg, SUphoto131-1.jpg and SUphoto131-2.jpg: polished light floor, white suspended grid, dark service channels, recessed lights and vents, dense light rectangular tables, yellow/gray molded chairs, wood cafe counter and upholstered seats."
+      ],
+      "modeled": [
+        "Near-flush seal layers and clipped tile lines; rounder gallery rails; dark fascia strips; photo-informed hanging artwork; rose floor finish and six additional perimeter table groups.",
+        "Joined dining tables and thin metal legs, shaped seat backs, contrasting light terrazzo and continuous acoustic ceiling grid/black recess treatment; warm cafe backsplash and trim."
+      ],
+      "uncertainty": "The seal remains a hand-modeled interpretation. Exact atrium radius, gallery/column position, hanging artwork dimensions, storefront branding and furniture coordinates remain estimates; photographed installation may be temporary. Lighting needs Studio review."
+    }
   }
 }

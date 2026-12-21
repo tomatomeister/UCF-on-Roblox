@@ -27,24 +27,39 @@ def guard(s,i):
  r=radii[i-1];mid=215*pi/180
  theta=acos((offset**2+r*r-(radius+.015)**2)/(2*r*offset))
  start,end=mid+theta,mid+2*pi-theta
- n=60
+ n=92
  def band(title,R,z,w,h,c,mat='SmoothPlastic',**kw):
   s.ring(title,0,0,z,R,w,h,c,mat,n,start,end,**kw)
  band('Cantilever',r+.084,-.455,.369,.47,white)
  band('Plaster reveal',r-.107,-.164,.06,.177,stone)
- band('Fascia shadow',r-.134,-.048,.091,.06,'897d72')
+ # The photographs show a broad off-white edge with a dark blue-black
+ # lettering strip below it, on both levels. The existing collision rim stays.
+ band('Fascia rounded lip',r-.092,-.255,.194,.195,'f0ede7')
+ band('Fascia lower trim',r-.113,-.462,.127,.046,'b9b5ab')
+ band('Atrium inscription band',r-.186,-.425,.084,.205,'272b32','SmoothPlastic')
+ # Set only words visible in the photographed band, on tangent segments.
+ words=('SCHOLARSHIP','COMMUNITY','CREATIVITY','EXCELLENCE') if i==2 else ('BLACK AND GOLD',)
+ for j,word in enumerate(words):
+  a=start+(end-start)*(j+1)/(len(words)+1)
+  v=polar(a)
+  s.label('Atrium fascia inscription',word,*xy(v*(r-.245)),-.403,min(2.75,len(word)*.135),.154,'d6b56b',face='Back',axis=-1j*v)
+ # Round stainless-steel rail tubing rather than square strips.
+ def tube(title,R,z,d,color):
+  for j in range(n):
+   a,b=(polar(start+(end-start)*k/n)*R for k in (j,j+1))
+   s.rod(title,(*xy(a),z),(*xy(b),z),d,color,'Metal')
  if i==1:
   band('Rail kerb',r,.006,.168,.107,'504748')
   band('Rail safety',r,.018,.076,1.081,steel,Transparency=1,solid=True,CastShadow=False)
   for h in (.249,.455,.664,.873,1.099):
-   band('Stainless balcony rail',r,h,.061 if h<1 else .098,.044 if h<1 else .077,'9a9d9c','Metal')
+   tube('Stainless balcony rail',r,h,.058 if h<1 else .098,'b6b9b9')
   for j in range(31):
    a=start+(end-start)*j/30
    s.cylinder('Roundel post',*xy(polar(a)*r),0,.061,1.156,steel)
  else:
   band('Gallery parapet',r+.02,0,.26,1.09,white,solid=True)
   band('Gallery rail base',r+.02,1.08,.315,.047,'cbc5bb')
-  band('Gallery handrail',r+.01,1.167,.104,.082,steel,'Metal')
+  tube('Gallery handrail',r+.01,1.211,.104,'b4b7b7')
   for j in range(30):s.cylinder('Gallery clip',*xy(polar(start+(end-start)*j/29)*r),1.09,.05,.103,steel)
  for j in range(28):
   a=start+(end-start)*(j+.5)/28
@@ -97,19 +112,31 @@ def stairs(root,fill):
  s.ring('Stair plinth',0,0,.149,radius-.049,.18,(second-floors[0])*.5-.224,white,'SmoothPlastic',24,0,pi,solid=True)
  s.ring('Stair foot',0,0,.149,radius-.043,.211,.148,'51443d','Granite',24,0,pi)
 
-def seal(s,fill):
+def seal(s,fill,footprint):
  # Thin non-colliding inlay over the structural floor. All markings are
  # generated as geometry or text. Separate from any official identity asset.
- s.cylinder('Terrazzo field',0,0,.002,20.95,.025,'e1d5bd','Marble',Reflectance=.082)
- s.ring('Border of atrium',0,0,.005,10.845,.824,.029,'393433','Granite',n=64)
- for k in (-1,1):
-  for j in (-2.47,2.47):
-   s.box('Terrazzo divider',j,k*6.59,.024,.018,7.123,.016,'a49480','Metal')
-   s.box('Terrazzo divider',k*6.59,j,.024,7.121,.019,.016,'a49480','Metal')
+ # Warm rose terrazzo extends through the surrounding public arc in both
+ # overhead photographs. Clip the finish to the registered building shell
+ # and the photographed atrium zone, keeping all structural floor parts.
+ field=S.Point(0,0).buffer(10.44,quad_segs=48)
+ finish=world(footprint,-atrium).intersection(S.box(-18.2,-18.4,17.8,13.6)).difference(field)
+ floor(s,fill,finish,.022,.022,'b99988','Marble','Rose terrazzo surround',False,.025)
+ s.cylinder('Terrazzo field',0,0,.003,20.95,.023,'ede4d3','Marble',Reflectance=.10)
+ s.ring('Border of atrium',0,0,.006,10.845,.824,.023,'292a2b','Granite',n=112,Reflectance=.065)
+ # Fine expansion seams follow the large rectangular terrazzo bays, with
+ # dark field boundaries and subtle contrast instead of raised trim.
+ for offset in (-7.15,-3.55,0,3.55,7.15):
+  for flip in (False,True):
+   a,b=(complex(offset,-11),complex(offset,11)) if not flip else (complex(-11,offset),complex(11,offset))
+   line=S.LineString([xy(a),xy(b)]).intersection(field.difference(S.Point(0,0).buffer(2.76)))
+   for piece in S.get_parts(line):
+    if piece.geom_type=='LineString' and piece.length>.03:
+     p,q=map(lambda x:complex(*x),(piece.coords[0],piece.coords[-1]))
+     s.box('Terrazzo joint',*xy((p+q)/2),.014,abs(q-p),.016,.016,'c6bba9','SmoothPlastic',axis=(q-p)/abs(q-p))
  t=s.child(0,0,polar(pi/2))
- t.cylinder('Inscription surround',0,0,.024,18*ft,.018,ink,'Granite')
- t.cylinder('Inscription ground',0,0,.04,18*ft-.104,.019,'e1d5bd','Marble')
- t.cylinder('Medallion',0,0,.058,4.245,.019,'302c30','Granite')
+ t.cylinder('Inscription surround',0,0,.013,18*ft,.016,ink,'Granite')
+ t.cylinder('Inscription ground',0,0,.015,18*ft-.047,.016,'eee5d4','Marble',Reflectance=.065)
+ t.cylinder('Medallion',0,0,.017,4.245,.016,'302c30','Granite')
  union_inlay.draw(t,fill)
  # A shallow gravity curve between each pair of gold standards.
  for i in range(12):
@@ -169,6 +196,18 @@ def colonnade(s):
  for i in range(40):
   a,b=(second-.419,second-.067) if i%2 else (second-.067,second-.419)
   side.rod('Truss brace',(2.692,-9+i*.45,a),(2.692,-9+(i+1)*.45,b),.027,'b1b3b3')
+ # The overhead photos show hanging rows of translucent rectangular
+ # plaques. The shape and drop are photo-informed; exact artwork is unknown.
+ for group in range(3):
+  p=side.child(2.692,-3.4+group*3.4,polar((-1)**group*.30))
+  top_z=second-.48
+  p.rod('Suspended artwork support',(-1.28,0,top_z),(1.28,0,top_z),.046,'b5b7b7')
+  for col in range(13):
+   x=(col-6)*.19
+   bottom=top_z-.54-.54*(1-abs(col-6)/6)
+   p.rod('Pendant wire',(x,0,top_z),(x,0,bottom),.015,'aeb0b1')
+   for k in range(3):
+    p.box('Translucent artwork plaque',x,0,bottom+.19*k,.132,.025,.15,'d2dadd','Glass',Transparency=.35,CastShadow=False)
  # Keep the view of the centre from the south entrance clear.
  for theta,title,sub,accent in [(1.104,'STUDENT  UNION','THE HEART OF CAMPUS','986026'),(.711,'GATHER','MEET  •  LEARN  •  CONNECT','285059'),(.337,'KNIGHTS','ORLANDO     FLORIDA','38282d')]:
   t=s.child(*xy(polar(theta)*9.212),polar(theta)*-1j,z=second)
@@ -178,12 +217,12 @@ def colonnade(s):
   t.label('Event name',title,0,-.034,-.861,2.829,.466,'fff3d9',face='Back')
   t.label('Event details',sub,0,-.034,-1.257,2.636,.213,'efd6a1',face='Back')
   t.box('Gold bar',0,-.026,-1.509,2.784,.021,.031,'efbc57','Metal')
-def hall(root,fill):
+def hall(root,fill,footprint):
  t=root.child(*xy(atrium))
  stairs(root,fill)
  for i in (1,2):guard(t.child(0,0,z=floors[i]),i)
  colonnade(t)
- seal(t.child(0,0,z=floors[0]),fill)
+ seal(t.child(0,0,z=floors[0]),fill,footprint)
  for side in (0,1):
   # Sightline from the entry and the bright front window bays.
   for j in range(4):
@@ -219,3 +258,48 @@ def elevator(s):
     dict(ClassName='ProximityPrompt',Name='Lift',Properties=dict(ActionText='Floor '+str(i+1+step),ObjectText='Student Union • Elevator',KeyboardKeyCode='E' if step==1 else 'Q',MaxActivationDistance=10,RequiresLineOfSight=False,HoldDuration=.2)),
     dict(ClassName='NumberValue',Name='RiseMetres',Properties=dict(Value=abs(floors[i+step]-z)))]
   sign(t,'ELEVATORS',0,-.228,3.17,2.083,.28)
+
+
+def perimeter_seating(root,fill,g,main):
+ # The overhead references show numerous round cafe tables just outside
+ # the black terrazzo border and along the second floor. Preserve the
+ # photographed arrangement type, with site placement fitted to actual
+ # existing aisle clearance instead of claiming surveyed chair coordinates.
+ from union_dining import cafe_table,stair_space
+ datum=next(obj['Properties']['CFrame'][1] for obj in root.parts if obj['Name']=='Sliding entry')/3.57-1.55
+ for f in (0,1):
+  z=floors[f]
+  slab=g if not f else main.difference(opening(f).union(stair_hole()).union(stair_space()))
+  blocks=[]
+  for obj in root.parts:
+   props=obj.get('Properties',{})
+   if not props.get('CanCollide',True) or obj['ClassName']=='WedgePart' or 'CFrame' not in props:continue
+   frame=props['CFrame'];size=props['Size'];m=frame[3:]
+   half_y=sum(abs(m[j+3])*size[j]/7.14 for j in range(3))
+   h=frame[1]/3.57-datum
+   if h+half_y<z+.18 or h-half_y>z+1.9:continue
+   q=rel(complex(frame[0],-frame[2])/3.57)
+   axes=[complex(m[j],-m[j+6])*size[j]/7.14/U for j in range(3)]
+   if props.get('Shape')=='Cylinder' and abs(m[3])>.999:
+    shape=S.Point(*xy(q)).buffer(max(size[1:])/7.14)
+   else:
+    from itertools import product
+    shape=S.MultiPoint([xy(q+sum(a*d for a,d in zip(axes,signs))) for signs in product((-1,1),repeat=3)]).convex_hull
+   blocks.append(shape)
+  index=S.STRtree(blocks)
+  if not f:
+   routes=[[(-5.624,-17.11),(-8.8,-7.153),(-11.54,-3.065),(-20.75,-9)],
+           [(-27.75,5.133),(-18.25,5.75),(-18.5,9.25),(-12.174,16.065)],
+           [(-21.79,-10.53),(-17.75,-14.5),(-5.624,-17.11)]]
+  else:
+   routes=[[(-19.691,-10.74),(-16.52,-8.519),(-15.527,-7.824),(-14.187,-9.737),(-19.47,-13.437)],
+           [(-18.21,-6.211),(-18.5,-4.5),(-16.75,3.25),(-14.731,4.826),(-6.49,6.663),(1.75,8.5),(4.121,8.723),(9.25,11.0)]]
+  walk=S.union_all([S.LineString(route).buffer(.68) for route in routes])
+  added=[];s=root.child(0,0,z=z)
+  for a in (-.75,-.38,.04,.46,.88,1.3,1.72,2.14,2.56,2.98):
+   center=atrium+polar(a)*(12.65 if f else 12.25)
+   envelope=S.Point(*xy(center)).buffer(1.35)
+   if not slab.covers(envelope) or walk.intersects(envelope) or len(index.query(envelope,predicate='intersects')) or any(p.intersects(envelope) for p in added):continue
+   cafe_table(s,*xy(center),polar(a),.49)
+   added.append(envelope)
+  print('Atrium perimeter seating floor',f+1,len(added),'groups')
