@@ -33,7 +33,7 @@ return function(position)
   elseif x>3.57 and y< -23.91 then
    return title,"South patio","Look for Smoothie King near the two patio doors. The atrium is beyond Local Bites."
   elseif y< -18.74 and x< -10.34 then
-   return title,"Knights Mall","Find Knightstop opposite Purple Ocean. The elevators are beside the curved stair near the seal."
+   return title,"Knights Mall","Find Launch Pad and Knightstop opposite Purple Ocean. The elevators are beside the curved stair near the seal."
   elseif x< -40 then
    return title,"Pegasus Hall","The ballroom has two entrances along this hall. Head toward the round skylight for the atrium."
   elseif x>4.75 and y< -9.08 then

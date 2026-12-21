@@ -18,5 +18,5 @@ files=[*Path('.').glob('*.py'),*Path('.').glob('*.sh'),*[p for p in Path('.').gl
 for folder in ['world','tests','src']:files.extend(Path(folder).rglob('*'))
 files.extend([Path('cache/rows06.json'),Path('cache/ground.npy')])
 src=bundle('UCF Source 1.31',files)
-play=bundle('UCF Campus Explorer 1.31',[game,root/'flags.txt',*root.glob('*.html'),*root.glob('*.md'),*root.glob('*.csv'),*(root/'Views').glob('*.jpg')])
+play=bundle('UCF Campus Explorer 1.31',[game,root/'flags.txt',*root.glob('*.html'),*root.glob('*.md'),*root.glob('*.csv'),*(root/'Views').glob('*.jpg'),*(root/'UnionPlans').glob('*.png')])
 Path('SHA256SUMS-1.31').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p)+'\n' for p in [game,src,play]))

@@ -30,6 +30,8 @@ local function cast(from,dir)
  stats.rays+=1
  return workspace:Raycast(from,dir,check)
 end
+local chamberExpected={["Committee seat"]=5,["Conference seat"]=18,["Classroom seat"]=58,["Theater seat"]=26}
+local chamberCounts={}
 local ceilings={}
 for _,p in building:GetChildren() do
  if p.Name=="Ceiling well" then table.insert(ceilings,p) end
@@ -37,6 +39,7 @@ end
 for _,p in building:GetChildren() do
  if p:IsA("Seat") then
   stats.chairs+=1
+  if chamberExpected[p.Name] then chamberCounts[p.Name]=(chamberCounts[p.Name] or 0)+1 end
   local region=inside(p.Position)
   expect(region==9 and choices.available(choices.hall(campus.Buildings,region),p),"Seat "..p.Name)
   expect(not choices.available(campus.Buildings.a315876460,p),"Foreign seat accepted")
@@ -85,6 +88,8 @@ end
 expect(stats.doors==8 and stats.legs==4 and stats.treads==72,"Passage count")
 expect(stats.panels==16 and stats.columns==7 and stats.diameter>5.48,"Rotunda")
 expect(stats.chairs>250,"Seating inventory")
+for name,count in chamberExpected do expect(chamberCounts[name]==count,name.." count") end
+stats.chamber=chamberCounts
 expect(stats.rooms["Pegasus floor"] and stats.rooms["Cape Florida floor"] and stats.rooms["Key West floor"],"All ballrooms")
 for _,r in {
  {1,-72.5,-1.4,"Pegasus Ballroom"},{1,-6.833,-11.144,"Atrium"},{1,11,17,"Food court"},

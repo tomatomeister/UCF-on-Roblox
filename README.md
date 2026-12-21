@@ -19,15 +19,15 @@ The OptiPlex is the primary source-development machine. Ubuntu uses Python 3.14 
 .venv-linux/bin/python dev.py package
 ```
 
-`build` assembles the current generated models with Rojo. `validate` copies only the necessary source, models, cached inputs and release assets into a new `tmp/candidate-*` directory, then runs the offline checks. `package` also regenerates the four HTML guides, tests the Coverage search, builds the place, checks both ZIPs and writes SHA-256 checksums. Commands print the candidate directory and leave the existing preview and release archives intact. Node and zstd are already available on the server. The working directory is the project root.
+`build` assembles the current generated models with Rojo. `validate` copies only the necessary source, models, cached inputs and release assets into a new `tmp/candidate-*` directory, then runs the offline checks. `package` also regenerates the four HTML guides, tests the Coverage search, builds the place, checks both ZIPs and writes SHA-256 checksums. Commands print the candidate directory and leave the existing preview and release archives intact. Every successful `dev.py build` or `dev.py package` atomically updates `UCF-Latest.rbxl` in the project root for convenient retrieval. This file is the latest local build; the tested preview remains under `previews/`. Node and zstd are already available on the server. The working directory is the project root.
 
 For a local interior or exterior edit, look up the building area ID in `generated.csv`, edit its existing generator, and regenerate only that model using the cached terrain. For example, the Student Union is `a308490528`.
 
 ```sh
-.venv-linux/bin/python dev.py package --building a308490528
+.venv-linux/bin/python dev.py package --building a308490528 --union-interior
 ```
 
-Repeat `--building` for multiple existing non-garage buildings. Review the candidate's changed model and corresponding row in `generated.csv` before copying them back into the working source tree. A targeted build skips the terrain, roads, parking, landscaping and route regeneration. For footprint changes, parking garages, shared site geometry, terrain, exterior approaches or navigation changes, use the full candidate workflow and review geometry and route differences before adopting its outputs.
+Use `--union-interior` with the Student Union alone to preserve its serialized exterior and previously tested entrances. Repeat `--building` for multiple existing non-garage buildings when regenerating the entire selected models. Review the candidate's changed model and corresponding row in `generated.csv` before copying them back into the working source tree. A targeted build skips the terrain, roads, parking, landscaping and route regeneration. For footprint changes, parking garages, shared site geometry, terrain, exterior approaches or navigation changes, use the full candidate workflow and review geometry and route differences before adopting its outputs.
 
 ```sh
 .venv-linux/bin/python dev.py package --full

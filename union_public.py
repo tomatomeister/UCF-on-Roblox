@@ -70,7 +70,9 @@ def ground(root):
  frontage(t,-42.238,5.306,1,8.43,'RESTROOMS','',trim,False)
  frontage(t,-43.48,-28.584,1,7.834,'REFLECTION ROOM','',trim,False)
  frontage(t,-35.731,-28.584,1,7.55,'FAMILY ROOM','',trim,False)
- frontage(t,-42.092,-34.653,-1,10.164,'VOLUNTEER UCF','102 M','555256',False)
+ frontage(t,-44.633,-34.653,-1,5.082,'COMMUNITY OUTREACH','153','555256',False)
+ frontage(t,-39.551,-34.653,-1,5.082,'VOLUNTEER UCF','154','555256',False)
+ frontage(t,-17.546,-20.756,-1j,3.478,'LAUNCH PAD','','815936',False)
  frontage(t,-34.933,-34.653,-1,4.089,'BIKE N’ GOLD','102 H','7a592f')
  frontage(t,-23.277,-34.653,-1,7.49,'COLLEGE OPTICAL','102 G','4c6768')
  frontage(t,-16.573,-32.846,-1,4.911,'TICKET CENTER','',trim,False)
@@ -137,45 +139,95 @@ def study(root):
   for x,y in [(-20.63,-18.47),(-8.073,10.334),(7.524,-9.105),(-40.637,-22.573),(-31.817,-42.648)]:
    if x>-9 and y<-9 and x<0:continue
    planter(t,x,y,.027,.319,1.527)
+def conference_chair(s,x,y,axis,name):
+ # The completion photo shows dark upholstered rolling mesh-back chairs.
+ t=s.child(x,y,axis)
+ t.box(name,0,0,.439,.474,.445,.083,'36383b','Fabric',cls='Seat',solid=True,CanTouch=False)
+ t.box('Chair back frame',0,-.222,.52,.462,.071,.445,'292a2b','Metal')
+ for j in range(9):
+  t.box('Chair mesh',0,-.266,.552+j*.042,.381,.023,.026,'55585a','Fabric')
+ for side in (-1,1):
+  t.rod('Chair arm support',(side*.229,-.12,.45),(side*.252,-.09,.687),.039,ink)
+  t.box('Chair arm',side*.252,.01,.681,.054,.305,.044,'333537','SmoothPlastic')
+ t.cylinder('Gas lift',0,0,.077,.071,.362,'727476')
+ for j in range(5):
+  p=polar(2*pi*j/5)*.259
+  t.rod('Caster spoke',(0,0,.114),(*xy(p),.082),.038,ink)
+  t.ball('Caster',*xy(p),.043,.073,.045,.075,'343537','SmoothPlastic')
+
+def chamber_desk(t,span,name,chair_name,microphone):
+ t.box(name,0,0,.746,span,.601,.065,'cdc4b7','Wood',solid=True)
+ t.box('Desk front panel',0,.219,.056,span,.067,.704,'494740',solid=True)
+ for x in (-span*.44,span*.44):
+  t.box('Desk end support',x,.016,.029,.041,.527,.72,'494740','Wood')
+ if microphone:
+  t.rod('Conference microphone',(.15,.206,.801),(.15,-.031,1.102),.023,ink)
+  t.cylinder('Microphone base',.15,.206,.811,.114,.027,'333438')
+ t.cylinder('Cable grommet',-.15,.14,.811,.056,.018,'6c6b62')
+ conference_chair(t,0,-.71,1,chair_name)
+
 def chamber(root,fill):
- # Room 340 is a curved assembly room, not a rectangular lecture hall.
- # Its published extents are used for a fan within the third-floor arc.
+ # Room 340: 50 x 55 x 15 ft in the room schedule. Its 107-place
+ # inventory is 5 head, 18 fixed conference, 58 classroom and 26 theater.
+ # The photograph shows curved desk banks and gray wood-look floor tiles.
  c=-26.054+17.671j
  u=polar(.798)
  t=root.child(*xy(c),u,floors[2])
  L=50*ft;D=55*ft;H=15*ft
- # Two rectangular floor margins with a clipped corner follow the outside wall.
  outline=S.box(-L/2,-D/2,L/2,D/2).intersection(S.Point(0,.59).buffer(9.494,quad_segs=16))
- floor(t,fill,outline,.027,.028,'c3a88b','WoodPlanks','Charge On floor')
- floor(t,fill,outline,H+.134,.134,'f0e6d6','SmoothPlastic','Chamber ceiling')
- for sign_ in (-1,1):
-  t.box('Chamber partition',sign_*(L/2-.31),-.389,.02,.166,10.384,H,'e8dbca','SmoothPlastic',solid=True)
-  t.box('Chamber front',sign_*4.89,-7.466,0,4.89,.113,H,'d4b080',solid=True)
+ floor(t,fill,outline,.027,.028,'a8a19a','WoodPlanks','Charge On floor')
+ floor(t,fill,outline,H+.161,.134,'f0efed','SmoothPlastic','Chamber ceiling')
+ for side in (-1,1):
+  color='d0a443' if side<0 else 'e8e7e3'
+  t.box('Chamber partition',side*(L/2-.31),-.389,.02,.166,10.384,H,color,'SmoothPlastic',solid=True)
+  t.box('Chamber front',side*4.89,-7.466,0,4.89,.113,H,'d4b080',solid=True)
  sign(t,'340    CHARGE ON CHAMBER',0,-7.561,2.893,4.12,.375)
  screen(t,0,6.393,1.445,4.05,2.505)
- t.box('Presentation wall',0,6.723,.031,10.899,.151,H,'dcc7b1','SmoothPlastic',solid=True)
+ t.box('Presentation wall',0,6.723,.031,10.899,.151,H,'e8e7e3','SmoothPlastic',solid=True)
  for k in range(5):
-  t.box('Head table',1.384*(k-2),4.17,.743,1.37,.767,.056,'d5ccbc','Wood',solid=True)
-  t.box('Modesty panel',1.384*(k-2),3.873,.036,1.359,.092,.719,'433c35',solid=True)
-  chair(t,(k-2)*1.381,4.976,-1,'514b45','Committee seat')
- for row,n in enumerate((8,10,12,14)):
-  R=4.05+row*1.702
-  for j in range(n):
-   a=-.758+1.516*j/(n-1)
-   r=polar(a)
-   center=3.861j-1j*r*R
-   if abs(center.real)>6.06:continue
-   b=t.child(*xy(center),r)
-   size=1.516*R/(n-1)-.029
-   b.box('Desk',0,0,.746,size,.601,.065,'cdc4b7','Wood',solid=True)
-   b.box('Modesty panel',0,.215,.056,size,.067,.704,'494740',solid=True)
-   b.rod('Microphone',(.284,.206,.801),(.284,-.031,1.102),.028,ink)
-   chair(b,0,-.764,1,'474344','Chamber chair')
- for rad in (4.78,5.543):
-  t.ring('Ceiling halo',0,0,H-.396,rad,.684,.382,'efede7','SmoothPlastic',n=32)
- for j in range(16):
-  p=polar(pi*j/8)*5.36
-  disk(t,*xy(p),H-.391,.091,j%4==0)
+  v=t.child(1.225*(k-2),5.28,-1)
+  chamber_desk(v,1.225,'Head table','Committee seat',True)
+ # Two symmetric banks leave the center and the door-side cross aisle open.
+ # Desk lengths follow their circular chords; installed microphones appear
+ # at the head table and the central conference desks only.
+ for radius,count,angle,name,seat,mic in [
+  (2.79,9,1.06,'Conference desk','Conference seat',True),
+  (4.49,14,1.02,'Classroom desk','Classroom seat',False),
+  (6.18,15,.88,'Classroom desk','Classroom seat',False)
+ ]:
+  pitch=2*angle/(count-1)
+  span=2*radius*sin(pitch*.5)-.012
+  for side in (-1,1):
+   for j in range(count):
+    radial=side*polar(-angle+j*pitch)
+    v=t.child(*xy(radial*radius),radial*1j)
+    chamber_desk(v,span,name,seat,mic)
+ # Two audience rows, split by a continuous center aisle at the main entry.
+ for y in (-5.98,-7.05):
+  for side,count in ((-1,6),(1,7)):
+   for j in range(count):
+    conference_chair(t,side*(.96+j*.614),y,1,'Theater seat')
+ # Elliptical reflected ceiling: two dropped rings with an exposed white
+ # acoustic grid above the chamber and suspended linear lighting.
+ inner=S.Point(0,.18).buffer(1,quad_segs=32)
+ from shapely.affinity import scale
+ core=scale(inner,4.68,5.52)
+ outer=scale(inner,5.85,6.58)
+ floor(t,fill,outer.difference(core),H-.303,.252,'eeede9','SmoothPlastic','Chamber soffit',False,.01)
+ floor(t,fill,outer.buffer(.154).difference(outer),H-.185,.104,'d6d5d0','SmoothPlastic','Chamber cove',False,.01)
+ for j in range(24):
+  a=polar(2*pi*j/24)
+  disk(t,a.real*5.28,a.imag*6.01+.18,H-.315,.091,j%3==0)
+ for x in range(-4,5):
+  extent=5.52*sqrt(1-(x/4.68)**2)
+  t.box('Ceiling grid',x,.18,H-.024,.021,extent*2,.024,'b9b9b6','Metal')
+ for y in range(-5,6):
+  extent=4.68*sqrt(1-(y/5.52)**2)
+  t.box('Ceiling grid',0,y+.18,H-.024,extent*2,.021,.024,'b9b9b6','Metal')
+ for x in (-2.52,2.52):
+  light=t.box('Suspended linear light',x,.83,H-.736,.126,4.86,.084,'fff7e9','Neon')
+  lamp(light,.74,30,'fff8ea')
+  for y in (-1.27,2.94):t.cylinder('Light suspension',x,y,H-.716,.023,.72,'a8aaa8')
  frontage(root.child(0,0,z=floors[2]),-11.656,22.271,-1j,12.73,'STUDENT GOVERNMENT','',trim)
 
 def partitions(root):

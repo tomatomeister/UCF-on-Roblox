@@ -97,6 +97,12 @@ def counter(s,x,y,a,L,title,accent,labels,material='SmoothPlastic',rear=True):
  v.box('Toe kick',0,.031,.008,L-.075,.842,.143,ink)
  v.box('Counter facing',0,0,.139,L,.866,.809,'493931' if material=='Wood' else '373635',material,solid=True)
  v.box('Counter trim',0,-.439,.139,L,.031,.063,accent,'Metal')
+ if material=='Wood':
+  # Warm illuminated timber slats visible on the completed coffee counter.
+  n=round(L/.117)
+  for j in range(n):
+   v.box('Coffee counter slat',L*((j+.5)/n-.5),-.454,.19,L/n-.018,.039,.741,'b9854b','Wood')
+  v.box('Amber toe-kick light',0,-.45,.15,L-.08,.033,.037,'ffce83','Neon')
  v.box('Quartz top',0,0,.938,L+.065,1.054,.098,'eeebe3','Marble',solid=True)
  v.box('Tray slide',.417,-.547,.773,L*.62,.257,.037,steel,'Metal')
  for side in (-1,1):
@@ -174,7 +180,20 @@ def dining(s,fill):
  # Starbucks serves the second-floor study tables, not the ground level.
  upper=s.child(0,0,z=floors[1])
  counter(upper,-31.36,4.76,1,10.37,'S T A R B U C K S','275446',('COFFEE','ESPRESSO','TEA'),'Wood')
- for j in range(3):cafe_table(upper,-35.08+j*4.158,1.886,polar(.65*j))
+ # The completion photograph shows gray lounge chairs in front of the coffee
+ # counter and mustard accents around pale tables. Use one lounge group in
+ # place of a cafe set while keeping the existing central aisle open.
+ lounge=upper.child(-35.08,1.886)
+ lounge.box('Lounge table',0,0,.462,.83,.69,.056,'c3a47b','Wood',solid=True)
+ lounge.box('Lounge table base',0,0,.021,.242,.238,.431,'4c4945','Metal')
+ for x in (-.87,.87):
+  t=lounge.child(x,0,1j if x<0 else -1j)
+  t.box('Coffee lounge seat',0,0,.408,.62,.585,.114,'777778','Fabric',cls='Seat',solid=True,CanTouch=False)
+  t.box('Lounge chair back',0,-.308,.437,.74,.16,.49,'737476','Fabric')
+  for side in (-1,1):t.box('Lounge arm',side*.357,0,.405,.114,.67,.23,'797a7b','Fabric')
+  for dx in (-.27,.27):
+   for dy in (-.24,.24):t.box('Lounge chair leg',dx,dy,.023,.043,.043,.385,'434345','Metal')
+ for j in (1,2):cafe_table(upper,-35.08+j*4.158,1.886,polar(.65*j))
  for x,y in [(-14.269,7.958),(-19.15,4.181),(-10.119,9.205),(-2.394,9.209),(3.711,4.594),(6.85,2.313)]:
   if min(abs(complex(x,y)-complex(p,q)) for p,q,*_ in stations)>3.03:
    cafe_table(g,x,y,polar(.22*x))

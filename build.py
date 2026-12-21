@@ -20,7 +20,11 @@ import landscape,district,podium,plaza,facades,grades,parking,honors,details,lan
 import argparse,math,random
 parser=argparse.ArgumentParser(description='Generate campus geometry from cached research.')
 parser.add_argument('--building',action='append',default=[],metavar='AREA_ID',help='Regenerate existing non-garage building models using cached terrain; repeat for multiple buildings.')
-selected=set(parser.parse_args().building)
+parser.add_argument('--union-interior',action='store_true',help='Retain the existing Student Union shell and generate only the public interior.')
+args=parser.parse_args()
+selected=set(args.building)
+if args.union_interior and selected!={student_union.key}:
+ parser.error('--union-interior requires --building '+student_union.key)
 random.seed(132)
 C=areas['a2318457'][1]
 if selected:
@@ -183,6 +187,15 @@ for i,(tags,g) in B.items():
   random.choice(['bc795b','d6bc98','d3c3a8','cc956e'])
   continue
  base=grades.z(complex(*g.representative_point().coords[0]))
+ if args.union_interior:
+  model=json.loads(Path('world/Buildings/'+i+'.model.json').read_text())
+  first=next(j for j,obj in enumerate(model['Children']) if obj['Name']=='Union carpet')
+  parts.extend(model['Children'][:first])
+  student_union.indoor(part,parts,fill,g)
+  row=existing[i]
+  inventory.append([i,row['name'],row['UCF'],row['estimated_m'],len(parts),row['status']])
+  write('Buildings/'+i,'Model')
+  continue
  k,name=info.get(i,('',tags.get('name',i)))
  if i==s120.center:name='Wayne Densch Center for Student-Athlete Leadership'
  if i==s121.lab:name='MMAE Laboratory'

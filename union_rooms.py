@@ -143,11 +143,11 @@ def ballroom(root,name,i):
    s.box('Track',x,0,h-.225,.046,D,.038,'624d3c','Metal')
   s.box('Track',0,0,h-.231,W,.053,.042,'624d3c','Metal')
 
-def meeting_room(root,x,y,u,w,d,h,label,board=False):
+def meeting_room(root,x,y,u,w,d,h,label,board=0):
  # Door and transom on local -y. The foyer is at least 2 m wide.
  t=root.child(x,y,u,floors[1])
  t.box('Meeting carpet',0,0,0,w,d,.023,'66594d','Fabric')
- t.box('Acoustic ceiling',0,0,h+.019,w,d,.114,'ebe6d9','SmoothPlastic')
+ t.box('Acoustic ceiling',0,0,h+.023,w,d,.114,'ebe6d9','SmoothPlastic')
  t.box('Screen wall',0,d/2+.064,0,w,.128,h,'eee6d0','SmoothPlastic',solid=True)
  for sign_ in (-1,1):
   t.box('Meeting wall',sign_*(w/2+.063),0,0,.126,d+.249,h,'ddd1bc','SmoothPlastic',solid=True)
@@ -160,12 +160,12 @@ def meeting_room(root,x,y,u,w,d,h,label,board=False):
  for k in (-1,1):
   lamp(t.box('Frosted panel',k*w*.212,.084,h-.026,w*.252,1.16,.044,'fffaea','Neon'),.55,17)
  if board:
-  a=max(w,d)*.521
+  a=board*.35+.12
   b=t.child(0,.23,1 if w>d else 1j)
   b.box('Board table',0,0,.724,a,1.136,.081,'b58048','Wood',solid=True)
   for sign_ in (-1,1):
    b.box('Pedestal',a*.362*sign_,0,.022,.22,.871,.709,'564132','Wood')
-   for j in range(max(3,round(a/.792))):task_chair(b,-a/2+.387+.789*j,sign_*1.013,sign_)
+   for j in range(board//2):task_chair(b,(j-(board//2-1)/2)*.70,sign_*1.013,sign_)
  else:
   for row in range(max(1,int((d-2.26)/1.813))):
    for dir in (-1,1):
@@ -175,7 +175,7 @@ def meeting_room(root,x,y,u,w,d,h,label,board=False):
     for dx in (-1,1):t.box('Seminar leg',a+dx*(W*.5-.187),b,.021,.077,.512,.711,'383636','Metal')
     for j in range(max(1,int(W/.78))):task_chair(t,a-W/2+.429+j*.78,b-.669,-1)
 def task_chair(s,x,y,d):
- s.box('Seminar chair',x,y,.443,.482,.46,.074,'504b49','Fabric',solid=True)
+ s.box('Seminar chair',x,y,.443,.482,.46,.074,'504b49','Fabric',axis=-d,cls='Seat',solid=True,CanTouch=False)
  s.box('Chair back',x,y+d*.228,.517,.469,.061,.419,'514c49','Fabric')
  s.cylinder('Seat stem',x,y,.02,.073,.426,'333133')
  s.cylinder('Pedestal base',x,y,.021,.463,.054,'454442')
@@ -185,9 +185,9 @@ def events(root):
  for x,y,u,w,d,h,name,b in [
   (.438,40.817,1,28,24,9,'220    SAND KEY',False),
   (12.597,40.817,1,50,24,9,'221    GARDEN KEY',False),
-  (25.666,40.817,1,34,24,9,'222    PENSACOLA',True),
+  (25.666,40.817,1,34,24,9,'222    PENSACOLA',18),
   (37.062,33.532,-1j,25,22,9,'223    CEDAR KEY',False),
   (37.062,24.083,-1j,35,22,9,'224    EGMONT KEY',False),
-  (37.062,15.802,-1j,17,22,9,'225    SIESTA KEY',True),
-  (-3.771,21.238,1j,26,15,11,'219    SANIBEL',True)
+  (37.062,15.802,-1j,17,22,9,'225    SIESTA KEY',12),
+  (-3.771,21.238,1j,26,15,11,'219    SANIBEL',14)
  ]:meeting_room(root,x,y,u,w*ft,d*ft,h*ft,name,b)

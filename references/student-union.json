@@ -112,8 +112,17 @@
   ],
   "limitations": [
     "The footprint and real entrance nodes are retained. Floor pitches, mezzanine footprints, roof heights, glazing, garden furnishing, dining counter dimensions and finishes are estimates from the references.",
-    "Event room origins and doors approximate the relationship to surrounding corridors. The public diagram does not provide surveyed coordinates. The Chamber has illustrative seating, not its full event capacity.",
+    "Event room origins and doors approximate the relationship to surrounding corridors. The public diagram does not provide surveyed coordinates. The Charge On Chamber has 107 modeled places matching the published head table, conference, classroom and theater breakdown; exact desk spacing and seating coordinates are inferred from completion photos.",
     "The medallion and signs are individually modeled. Aerial imagery, panoramas, UCF photographs, promotional artwork and institutional image files are not incorporated.",
     "Only selected interior areas can be visited. Staff-only areas, restrooms and preparation areas are represented by fronts or closed edges. No live data about building access is provided."
-  ]
+  ],
+  "interiorRevision": {
+    "date": "2026-12-21",
+    "evidence": [
+      "Cached July 2025 room schedule (SUrooms131.pdf) specifies 50 × 55 × 15 ft for the Chamber and 107 places: 5 head, 18 central conference, 58 classroom and 26 theater.",
+      "Cached public visitor diagram (references/union.pdf) identifies Launch Pad, community outreach 153 and volunteerism 154.",
+      "CPPI completion photographs show curved desk banks, rolling mesh chairs, gray wood-look flooring, elliptical ceiling, recessed downlighting, and warm wood and upholstered lounge seating at the coffee counter."
+    ],
+    "dimensions": "All three ballrooms and seven meeting rooms retain published whole-room dimensions; board-room counts are 14 Sanibel, 18 Pensacola, 12 Siesta Key. Room origin, exact partitions and finishes remain interpreted from schematic plans and photographs."
+  }
 }
