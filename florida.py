@@ -110,7 +110,11 @@ def tree(s,h,w,name,seed):
   s.cylinder('Cypress leader',0,0,h*.56,r*1.27,h*.366,'827568','Wood')
   for j in range(7):
    v=polar(2*pi*j/7+rng.uniform(-.13,.13))
-   s.rod('Cypress buttress',point(v*r*2.25,-.048),point(v*r*.55,rng.uniform(1.05,1.83)),r*.921,'7c6b5a','Wood')
+   level=rng.uniform(1.05,1.83)
+   toe=v*r*(2.65+.45*sin(j*4+seed))
+   middle=v*r*1.257
+   s.rod('Cypress spreading root',point(toe,-.128),point(middle,level*.335),r*.827,'736353','Wood',overlap=.085)
+   s.rod('Cypress buttress',point(middle,level*.297),point(v*r*.701,level),r*.571,'7c6b5a','Wood')
    p=v*rng.uniform(.81,1.83)
    if j%2:
     s.ball('Cypress knee',*xy(p),.108,.217,.267,rng.uniform(.46,.78),'68574a','Wood')

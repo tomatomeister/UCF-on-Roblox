@@ -67,8 +67,8 @@ def shade_table(t,color):
  t.cylinder('Rim',0,0,.786,1.269,.086,'353d36',solid=True)
  t.cylinder('Enamel top',0,0,.865,1.251,.031,'6b756b','Metal')
  t.cylinder('Collar',0,0,.878,.153,.045,'b6bdb3')
- t.cylinder('Parasol pole',0,0,.884,.053,2.174,'afa996')
- t.cylinder('Canopy hub',0,0,2.209,.13,.182,bronze)
+ if color:t.cylinder('Parasol pole',0,0,.884,.053,2.174,'afa996')
+ if color:t.cylinder('Canopy hub',0,0,2.209,.13,.182,bronze)
  for i in range(4):
   p=t.child(0,0,polar(i*pi*.5))
   p.rod('Pedestal leg',(0,0,.231),(0,-1.024,.231),.092,bronze,'Metal',False,.077)
@@ -80,6 +80,7 @@ def shade_table(t,color):
    p.box('Seat slot',j*.052,-1.018,.58,.023,.314,.016,'303a33','Metal',CastShadow=False)
   for k in (-1,1):
    p.box('Rim support',k*.203,-1.022,.438,.031,.348,.059,bronze,'Metal')
+ if not color:return
  for i in range(8):blade(t,0,0,2.367,i*pi/4,1.863,.601,color)
  t.cylinder('Finial socket',0,0,2.948,.189,.089,'405946')
  t.ball('Finial',0,0,3.067,.131,.131,.142,'626b57','Metal')

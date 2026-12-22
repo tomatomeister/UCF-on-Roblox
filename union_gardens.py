@@ -107,7 +107,7 @@ def entrance_steps(site):
  for side in (0,1):
   def point(t):
    f=(t-w)/(W-w)
-   return complex(-t,(landing-.069 if side else .04)-.267*f*f)
+   return complex(-t,(landing-.069 if side else .04)-.454*f*f)
   for j in range(8):
    a,b=(point(w+(W-w)*k/8) for k in (j,j+1))
    wall(s,'Terrace retaining wall',a,b,low-.13,high-low+.56,'817e75','Concrete',.229,True)
@@ -144,28 +144,40 @@ def cypress_gate(s,deck):
  t.box('Cypress parapet',0,.11,3.874,span,1.012,3.782,brick,'Brick',solid=True)
  for z,h,col in ((3.79,.15,'dec5a6'),(4.15,.059,'c49273'),(7.312,.085,'c89476'),(7.575,.183,'ddc9ad')):
   t.box('Cypress parapet trim',0,.11,z,span+.13,1.115,h,col,'Concrete')
- # A restrained metal relief in place of the unknown exact artwork.
+ # The crop resolves three pale squares along the top band, a deep
+ # rectangular recess, a stone surround and a turquoise circular form.
+ # Individual raised curves are an original interpretation of the relief.
  for d in (-1,1):
   y=.11+d*.54
-  t.box('Medallion inset',0,y,4.243,3.01,.119,2.954,'563f39','Brick')
+  t.box('Cypress high string course',0,y,7.216,span,.083,.067,'d2b7a0','Concrete')
+  for x in (-2.086,0,2.086):
+   t.box('Arch inset square',x,y+d*.062,7.051,.36,.054,.377,'dec8ae','Concrete')
+   t.box('Arch recessed center',x,y+d*.091,7.119,.232,.027,.239,'986654','Brick')
+  t.box('Medallion inset',0,y,4.235,3.04,.119,2.756,'342e2c','SmoothPlastic')
   for sign in (-1,1):
-   t.box('Medallion brick frame',sign*1.52,y,4.13,.133,.188,3.193,'bb7a5c','Brick')
-   t.box('Medallion cast ledge',0,y,5.723+sign*1.534,3.163,.199,.127,'ceb093')
-  for j,(diameter,tone) in enumerate(((2.54,'8a7661'),(2.358,'203e43'),(1.969,'34646b'))):
-   t.rod('Cypress roundel',(0,y+d*(.059+j*.04),5.725),(0,y+d*(.101+j*.04),5.725),diameter,tone)
-  for j in range(3):
-   for k in range(24):
-    def ring(i):
-     v=polar(2*pi*i/24)
-     q=polar(.23+pi*j/3)*complex(v.real*1.083,v.imag*.398)
-     return q.real,y+d*.218,5.725+q.imag
-    t.rod('Roundel metalwork',ring(k),ring(k+1),.061,'77a7a4')
+   t.box('Medallion cast jamb',sign*1.513,y,4.144,.189,.201,2.898,'d3bda5','Concrete')
+   t.box('Medallion cast ledge',0,y,5.53+sign*1.449,3.212,.221,.172,'dfc8aa','Concrete')
+   t.box('Medallion belt',sign*(span+3.2)/4,y,5.56,(span-3.2)/2,.13,.073,'d0a788','Concrete')
+  for j,(diameter,tone) in enumerate(((2.453,'ab9279'),(2.358,'325462'),(2.17,'144552'))):
+   t.rod('Cypress roundel',(0,y+d*(.059+j*.04),5.585),(0,y+d*(.101+j*.04),5.585),diameter,tone)
+  for j in range(6):
+   def curl(i):
+    v=i/18
+    q=polar(1.62+.092*j+3.861*v)*(.984-.136*j-.11*v)
+    return q.real,y+d*(.214+.012*j),5.585+q.imag
+   for i in range(18):
+    t.rod('Roundel bronze',curl(i),curl(i+1),.061+.079*sin(pi*(i+.5)/18),
+          ('437d80','538e91','38777e','449096','33757e','387b84')[j])
+ for side in (-1,1):
+  t.box('Arch light frame',side*(span+opening)/4,-.436,1.71,.204,.148,.264,'76523e','Metal')
+  t.box('Arch lantern',side*(span+opening)/4,-.531,1.754,.13,.086,.156,'ffe5b2','Neon')
 
 def bridge_rails(s,line,side,style):
  # Composite horizontal rails, squared posts and a continuous cap.
  # Short returns leave the two end plazas open at their path junctions.
  from shapely.ops import substring
- edge=substring(line,.95 if style=='West' else 1.49,line.length-1.37)
+ if style=='Terrace':edge=substring(line,.51,line.length-2.724)
+ else:edge=substring(line,.56 if style=='West' else 1.49,line.length-1.37)
  knots=[complex(*p) for p in edge.coords]
  timber='877462'
  for j,(a,b) in enumerate(zip(knots,knots[1:])):
@@ -181,7 +193,7 @@ def bridge_rails(s,line,side,style):
    t.box('Boardwalk rail',length/2,-side*.084,z,length+.052,.058,.113,timber,'Wood')
   t.box('Boardwalk handrail',length/2,0,1.159,length+.058,.189,.079,'b19d84','Wood',solid=True)
   t.box('Boardwalk fascia',length/2,0,-.043,length+.047,.184,.185,'605549','Wood')
-  if style=='West' or length<5.2 or (j+side)%4!=1:continue
+  if style in ('West','Terrace') or length<5.2 or (j+side)%4!=1:continue
   # A few rest positions on the long flights, inside the railing.
   seat=t.child(length/2,-side*.399,-side)
   for k in range(5):
@@ -218,6 +230,107 @@ def decking(s,fill,name,footprint,pairs):
    else:
     floor(t,fill,board,.16,.024,color,'Wood','Board end cut',False,.001)
 
+def terrace_deck(site,fill,areas):
+ # CPPI's photograph shows a pale stone strip between the brick landing
+ # and the boards. The mapped outside arc is also the edge of the woods.
+ # Keep all finishes directly on the two inclined collision faces.
+ s=site.child(*xy(edge_origin),edge_axis)
+ w,W=stair_width,terrace_width
+ depth=outer-landing
+ rng=Random(57124)
+ colors=('a4927f','a88f78','ac9883','998775','ae9c85','a4907c')
+ def z(d):return low+(high-low)*d
+ def skin(name,a,b,width,tone,mat):
+  s.rod(name,(*a[:2],a[2]+.005),(*b[:2],b[2]+.005),.023,tone,mat,False,width,overlap=0)
+ border=.415
+ for i in range(9):
+  x=-w*(i+.5)/9
+  skin('Landing stone band',(x,landing,low),(x,landing+border,z(border/depth)),w/9-.009,'e7dcc4','Concrete')
+ # The first few boards run with the landing, the main field across it.
+ for j in range(3):
+  a,b=border+j*.154,border+j*.154+.145
+  skin('Apron edge board',(-w/2,landing+a,z(a/depth)),(-w/2,landing+b,z(b/depth)),w,rng.choice(colors),'Wood')
+ start=border+3*.154
+ n=round(w/.159)
+ for j in range(n):
+  x=-w*(j+.5)/n
+  mid=min(depth-.73,max(start+.71,((j*1.117)%3.18)+1.27))
+  for a,b in ((start,mid-.005),(mid+.005,depth)):
+   skin('Apron board',(x,landing+a,z(a/depth)),(x,landing+b,z(b/depth)),w/n-.008,rng.choice(colors),'Wood')
+ # Two board fields with mitred ends at the diagonal of the ramp landing.
+ for j in range(40):
+  f=(j+.5)/40
+  x,y=-w-(W-w)*f,landing+depth*f
+  skin('Apron mitre',(x,y,z(f)),(x,outer,high),(W-w)/40-.008,rng.choice(colors),'Wood')
+  skin('Apron mitre',(x,y,z(f)),(-W,y,high),depth/40-.008,rng.choice(colors),'Wood')
+ s.rod('Mitre cover',(-w,landing,low+.017),(-W,outer,high+.017),.025,'877361','Wood',False,.165)
+ # Register the outer rim to the actual plaza and the two deck junctions.
+ plaza,=S.get_parts(local(areas['a669775858'][1]))
+ ring=[complex(*p) for p in list(plaza.exterior.coords)[:-1]]
+ first=min(range(len(ring)),key=lambda j:abs(ring[j]-(-53.823+24.402j)))
+ last=min(range(len(ring)),key=lambda j:abs(ring[j]-(-4.519+55.965j)))
+ step=1 if (last-first)%len(ring)<len(ring)/2 else -1
+ edge=[ring[(first+k*step)%len(ring)] for k in range((step*(last-first))%len(ring)+1)]
+ assert len(edge)==9,edge
+ def pt(t,d):return edge_origin+edge_axis*complex(-t,d)
+ inside=[-50.12+22.77j,-45.81+29.69j,-41.67+34.77j,-37.11+39.26j,pt(W,landing),
+         pt(W,outer),pt(9.58,outer),pt(2.68,outer),pt(0,outer)]
+ apron=S.Polygon([xy(q) for q in edge+inside[::-1]])
+ assert apron.is_valid and apron.intersection(terrace_recess).area<.002
+ # This end meets the recessed ramp and the upper pavers at grade.
+ decking(site.child(0,0,z=high-.141),fill,'Plaza',apron,list(zip(edge,inside)))
+ bridge_rails(site,S.LineString([xy(p) for p in edge[:-1]]),1,'Terrace')
+ for a,b in zip(inside[:4],inside[1:5]):
+  wall(site,'Plaza stone border',a,b,.109,.039,'e3d4bc','Concrete',.298,False)
+ return apron
+
+def cypress_understory(s,fill,woodland,plaza,decks,trees):
+ # Match the continuous woods shown in the landscape plan and overhead
+ # imagery. Clip the planting to the mapped scrub and woodland, and keep
+ # the boardwalks, patios and grass outside the Dome undisturbed.
+ rng=Random(522618)
+ boundary=plaza.union(S.union_all(decks))
+ ground=woodland.intersection(boundary.buffer(11.76,quad_segs=4)).difference(boundary)
+ ground=S.set_precision(ground,.012).simplify(.108)
+ assert all(abs(grades.z(s.loc(*p))-.245)<.002 for p in S.get_coordinates(ground))
+ floor(s,fill,ground,.032,.06,'665a44','Ground','Cypress duff',False,.058)
+ # On the inner wetland edge, clumps of low plants and a second tier
+ # of smaller trees break up the straight view through bare trunks.
+ margin=ground.buffer(-.16)
+ S.prepare(margin)
+ picks=[]
+ for ring in S.get_parts(boundary.boundary):
+  count=round(ring.length/2.035)
+  for j in range(count):
+   dist=(j+rng.uniform(.18,.82))*ring.length/count
+   p=complex(*ring.interpolate(dist).coords[0])
+   tangent=p-complex(*ring.interpolate(max(0,dist-.31)).coords[0])
+   if abs(tangent)<.001:continue
+   normal=1j*tangent/abs(tangent)
+   if not ground.contains(S.Point(*xy(p+normal*.92))):normal=-normal
+   for tier in range(3):
+    depth=rng.uniform(*((.78,1.87),(2.64,4.29),(5.24,10.51))[tier])
+    v=p+normal*depth+normal*1j*rng.uniform(-.38,.38)
+    q=S.Point(*xy(v))
+    if not margin.contains(q):continue
+    radius=rng.uniform(*((.64,1.32),(1.15,2.15),(1.8,3.55))[tier])
+    if boundary.distance(q)<radius*.63:continue
+    if any(abs(u-v)<.37*(radius+r) for u,r in picks[-28:]):continue
+    picks.append((v,radius))
+    if depth>3.3 and min(abs(v-u) for u in trees)>4 and rng.random()<.28:
+     seed=5291+len(trees)
+     trees.append(v)
+     t=s.child(*xy(v),polar(2.4*seed))
+     if rng.random()<.47:
+      florida.tree(t,rng.uniform(2.34,3.94),rng.uniform(2.37,3.93),'Fan'+str(1+seed%2),seed)
+     else:
+      florida.tree(t,rng.uniform(6.04,11.86),rng.uniform(5.84,8.77),'Magnolia'+str(1+seed%2),seed)
+    elif tier==0 and rng.random()<.58:
+     tuft(s,*xy(v),.032,rng,radius)
+    else:
+     shrub(s.child(0,0,z=-.092),*xy(v),rng,radius)
+ print('Cypress Dome understory',len(picks),'clumps',round(ground.area),'m2')
+
 def cypress_walks(s,fill,areas,paths):
  # Width is explicit for the west deck. The other two mapped centerlines
  # lack width tags. Register their estimated widths to the path bends.
@@ -225,6 +338,7 @@ def cypress_walks(s,fill,areas,paths):
  woods=woodland.buffer(-.7)
  rng=Random(520633)
  trees=[]
+ decks=[]
  for ident,style in bridges.items():
   path=local(paths[ident])
   if style=='West':
@@ -247,6 +361,7 @@ def cypress_walks(s,fill,areas,paths):
    deck=path.buffer(r,cap_style='flat',join_style='mitre')
   assert deck.is_valid
   assert all(abs(grades.z(s.loc(*q))-.245)<.002 for q in deck.exterior.coords)
+  decks.append(deck)
   decking(s,fill,style,deck,pairs)
   for side,line in zip((1,-1),sides):
    bridge_rails(s,line,side,style)
@@ -262,6 +377,7 @@ def cypress_walks(s,fill,areas,paths):
     tree=s.child(*xy(q),polar(seed*2.39996),z=grades.z(s.loc(*xy(q)))-.245)
     florida.tree(tree,rng.uniform(11.1,19.7),rng.uniform(6.6,10.4),'Cypress'+str(1+seed%2),seed)
  print('Cypress Dome boardwalks',len(paths),'cypress trees',len(trees))
+ cypress_understory(s,fill,woodland,local(areas['a669775858'][1]),decks,trees)
 
 def managed(p):
  x,y=xy(rel(p))
@@ -301,7 +417,7 @@ def bench(t):
   t.box('Bench support',dx,0,.476,.081,.568,.073,ink,'Metal')
  t.box('Terrace bench',0,0,.457,2.125,.527,.135,ink,'Metal',solid=True,cls='Seat',Transparency=1)
 
-def pave(s,fill,areas):
+def pave(s,fill,areas,timber):
  layer=Overlay(s)
  shell=local(areas[key][1])
  north=local(areas['a669775858'][1]).difference(shell.buffer(.044))
@@ -324,14 +440,15 @@ def pave(s,fill,areas):
   layer.add(name,r,z+.011,kind,scale,tone,axis)
  face('Union plaza',front,.119,'cbb7a0','Herringbone','ebdbc8',2.197,pi/4)
  face('Library walk border',band,.127,'ad8c75','Pavers','b0907d',1.803)
- face('North terrace',north,.122,'b9937e','Pavers','e1baa8',2.593,-.423)
+ face('North terrace',north.difference(timber),.122,'b9937e','Pavers','c78f77',2.593,-.423)
  for g in beds:floor(s,fill,g,.128,.101,'634c3c','Ground','Union planting bed',True,.052)
  layer.save('src/UnionGround.luau')
  return bl,apron,north
 
 def build(part,parts,fill,areas,paths):
  s=here(part,parts)
- bl,apron,north=pave(s,fill,areas)
+ timber=terrace_deck(s,fill,areas)
+ bl,apron,north=pave(s,fill,areas,timber)
  entrance_steps(s)
  cypress_walks(s,fill,areas,paths)
  rng=Random(5213208)
@@ -361,9 +478,9 @@ def build(part,parts,fill,areas,paths):
   walk_light(s.child(x,y,polar(pi*.107*i)),i in (2,4))
  for x,y,a in [(-24.39,-46.953,pi),(-13.16,-48.886,0),(-8.154,-42.694,pi/2),(9.532,-42.873,.313)]:
   bench(s.child(x,y,polar(a)))
- for i,(x,y) in enumerate([(2.526,-35.607),(4.073,-39.867),(-36.613,29.445),(-21.465,39.388),(-27.106,36.969),(-32.368,33.173)]):
+ for i,(x,y) in enumerate([(2.526,-35.607),(4.073,-39.867),(-36.613,29.445),(-42.78,26.18),(-27.106,36.969),(-32.368,33.173)]):
   if i>=2:assert north.buffer(-1.36).contains(S.Point(x,y))
-  shade_table(s.child(x,y,polar(.63*i)),['292c32','31353a','444345'][i%3])
+  shade_table(s.child(x,y,polar(.63*i)),['292c32','31353a'][i] if i<2 else None)
  # A small set of curving steps and handrails beside the elevated south patio.
  def rails(t,L):
   for side in (-1,1):

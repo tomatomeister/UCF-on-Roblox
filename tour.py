@@ -23,6 +23,17 @@ for node in (3420088118,3420036604,3420036356,3420036593,3420088131):
  offset=math.copysign(1.45 if v.real<1 else 1.81,v.imag)
  p=landing+towards*complex(along,offset)
  xy[node]=(p.real,p.imag)
+# The outer edge of the dining terrace has a timber rail. Retain the
+# inner pedestrian line and the north deck junction, and shift only the
+# six shared plaza outline vertices to the walkable side of that edge.
+outer_arc=(3420036604,3420036355,3420036389,3420036388,3420036387,3420036386,3420088125,3420088120)
+curve=[complex(*xy[n]) for n in outer_arc]
+for j,node in enumerate(outer_arc[1:-1],1):
+ tangent=curve[j+1]-curve[j-1]
+ # The final point turns away from the railing toward the deck centre.
+ offset=1.91 if node==3420088125 else .99
+ p=curve[j]-offset*1j*tangent/abs(tangent)
+ xy[node]=(p.real,p.imag)
 solid=s.union_all([g for i,(t,g) in B.items() if C.covers(g.centroid) and t["building"]!="roof"])
 s.prepare(solid)
 blocked=solid.buffer(-.2)
