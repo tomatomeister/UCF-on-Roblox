@@ -157,7 +157,7 @@ def analyze(out):
         heights = [lo-slab[2] for item,(n,lo,hi,p,c) in all_geometry if n=='Ceiling well' and center.covers(p.centroid) and 0<lo-slab[2]<height+1.5]
         assert len(heights)==(9 if name=='Pegasus' else 4) and np.allclose(heights,height,atol=.002), (name,heights)
     for f,z in enumerate(floors):
-        shell = local(outline) if f==0 else upper(outline).difference(opening(f).union(stair_hole()).union(stair_space() if f==1 else S.Polygon()))
+        shell = local(outline) if f==0 else upper(outline,f).difference(opening(f).union(stair_hole()).union(stair_space() if f==1 else S.Polygon()))
         surfaces = S.union_all([poly for n,lo,hi,poly,c in raw if n in ('Section','Union carpet') and abs(hi-z)<.015])
         coverage = surfaces.intersection(shell).area / shell.area
         obstacles = [g for g in raw if g[1]-z<2.12 and g[2]-z>.22 and g[0] not in ('Sliding entry','Tread','Half landing') and g[4]!='WedgePart']
