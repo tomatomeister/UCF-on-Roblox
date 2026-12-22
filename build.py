@@ -84,14 +84,16 @@ def edges(g):
    yield from zip(pts,pts[1:])
 if not selected:
  base=0
- grades.terrain(part,reflecting.basin().union(hitt.terrain_cut(areas[hitt.key][1])),fill)
+ grades.terrain(part,reflecting.basin().union(hitt.terrain_cut(areas[hitt.key][1])).union(union_gardens.terrace_cut()),fill)
  base=None
  part('Tower III • East walk',356+507j,.11,(2,.1,2),'FFFFFF',cls='SpawnLocation',Transparency=1,Duration=0,Neutral=True)
  write('Ground')
  for i,(t,g) in areas.items():
   if not C.intersects(g) or 'building' in t:continue
   if t.get('highway')=='pedestrian' and t.get('area')=='yes':
-   fill(g.intersection(C),.082,.1,'cbbda6','Concrete',.16)
+   if i=='a669775858':
+    fill(g.intersection(C).difference(union_gardens.terrace_cut()),.082,.1,'cbbda6','Concrete',.016)
+   else:fill(g.intersection(C),.082,.1,'cbbda6','Concrete',.16)
   elif i=='a545437624':continue
   elif t.get('natural')=='water':fill(g.intersection(C),.038,.14,'264755','Glass',.7)
 
@@ -144,6 +146,10 @@ if not selected:
   if g.is_empty:continue
   foot=h in ('footway','path','cycleway','steps','pedestrian','bridleway')
   width=parking.width(t)
+  if i in ('w208580236','w334887931'):
+   # The recessed stairs and approach supply the walking surface here.
+   # Clip the underlying path including its shoulder and end overrun.
+   g=g.difference(union_gardens.terrace_cut().buffer(width/2+.68))
   # Keep the full clear width across the sloping northern edge of the Mall.
   if i in ('w159918713','w159918716'):width=memory_mall.walks[int(i[1:])]
   if i in ('w1416801657','w1312695363','w1416801658'):width=5.64

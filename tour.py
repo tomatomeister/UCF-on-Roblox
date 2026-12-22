@@ -109,7 +109,11 @@ nodes=sorted(seen)
 ids={n:i+1 for i,n in enumerate(nodes)}
 import grades
 grades.load()
-net=['%s,%s,%s,'%(round(xy[n][0]*3.57,1),round(-xy[n][1]*3.57,1),round(grades.height(*xy[n])*3.57,3))+','.join(str(ids[m]) for m in sorted(adj[n])) for n in nodes]
+from union_gardens import terrace_level
+def walk_height(p):
+ # Only the recessed terrace drops below the main pedestrian pad here.
+ return grades.height(*p)+min(0.,terrace_level(complex(*p)))
+net=['%s,%s,%s,'%(round(xy[n][0]*3.57,1),round(-xy[n][1]*3.57,1),round(walk_height(xy[n])*3.57,3))+','.join(str(ids[m]) for m in sorted(adj[n])) for n in nodes]
 Path("src/Network.luau").write_text("return [=[\n"+"\n".join(net)+"\n]=]")
 stops=[]
 log=[]

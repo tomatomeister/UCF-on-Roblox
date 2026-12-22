@@ -156,7 +156,12 @@
     "source": "https://cppi.com/portfolio/student-union-expansion-and-renovation/",
     "cachedPhotoSHA256": "0e4a56f4d330127cd218ec87b377fb7b43dda0a0f8b29f4392102ecf4fa81e80",
     "evidence": "CPPI's completed-building exterior photo (SUphoto131-4.jpg) resolves the curved north dining elevation, cream stone two-storey entrance frame, tall glazing, light metal door framing, narrow vertical window groups, broad limestone spandrels, red brick return, blue-gray service door and smaller west entrance.",
-    "uncertainty": "Trim depth, pane dimensions and the closed service-door position are estimates. The mapped visitor entrance coordinates and sliding panel are retained. The photographed terrace steps and ramp need a separate grade correction because the existing DEM fit flattens the terrace and building pad to the same elevation."
+    "uncertainty": "Trim depth, pane dimensions and the closed service-door position are estimates. The mapped visitor entrance coordinates and sliding panels are retained."
+  },
+  "northTerrace": {
+    "source": "https://cppi.com/portfolio/student-union-expansion-and-renovation/",
+    "evidence": "The exterior view shows three risers, a broad brick-paved landing with repeated round metal rails, light concrete treads and a ramp between capped low walls. The approach aligns with the north door n2188622665, pedestrian area a669775858 and path w208580236 in the cached OSM data. The wider terrace intersects w334887931.",
+    "interpretation": "Local relief within a flat DEM pad. Three 0.14 m risers, 0.365 m tread depth, ten rail loops, the 16.68 m stair width, 6.14 m ramp run and 5.4 m outer transition have been fitted to this model. The handrail spacing, grading, retaining walls, apron and furniture positions are not survey measurements. Actual ramp dimensions and code compliance are unknown."
   },
   "architecturalOverhaul": {
     "atriumAndDining": {
