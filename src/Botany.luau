@@ -208,7 +208,7 @@ end
 -- Use only local copies of the generated geometry. Streamed-out anchors take
 -- their children with them. On stream-in the original visible leaves are a complete
 -- fallback until their shared template exists. No server-side mesh distribution.
-local tones={Holly=Color3.fromRGB(129,151,83),Oak=Color3.fromRGB(101,126,68),Myrtle=Color3.fromRGB(125,141,73),Magnolia=Color3.fromRGB(83,114,75)}
+local tones={Holly=Color3.fromRGB(129,151,83),Oak=Color3.fromRGB(101,126,68),Myrtle=Color3.fromRGB(125,141,73),Magnolia=Color3.fromRGB(83,114,75),Cypress=Color3.fromRGB(107,139,79)}
 local names={Crown=true,Woodland=true,Oak=true,Canopy=true,["Oak foliage"]=true}
 local function identify(anchor)
  if not anchor:IsA("BasePart") or anchor.CanCollide then return end

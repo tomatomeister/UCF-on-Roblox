@@ -10,6 +10,19 @@ for node,offset in (mensa_walk.walk | mensa_walk.outside).items():
  if node in xy:
   p=mensa_walk.E+mensa_walk.A*offset
   xy[node]=(p.real,p.imag)
+# The west Cypress Dome area polygon also appears as a pedestrian loop.
+# Its edge runs along the railing, with both plaza approaches meeting the
+# arch piers. Keep its five outside vertices on the usable part of the
+# deck. The two centreline endpoints and the through path remain mapped.
+landing=complex(*xy[3420088119])
+flight=complex(*xy[3136971993])-landing
+towards=flight/abs(flight)
+for node in (3420088118,3420036604,3420036356,3420036593,3420088131):
+ v=(complex(*xy[node])-landing)/towards
+ along=-1.57 if v.real<1 else min(v.real,abs(flight))
+ offset=math.copysign(1.45 if v.real<1 else 1.81,v.imag)
+ p=landing+towards*complex(along,offset)
+ xy[node]=(p.real,p.imag)
 solid=s.union_all([g for i,(t,g) in B.items() if C.covers(g.centroid) and t["building"]!="roof"])
 s.prepare(solid)
 blocked=solid.buffer(-.2)

@@ -93,7 +93,7 @@ The player ZIP contains the playable place and guide. UCF Source 1.31.zip includ
 
 podium.py splits Tower III's low retail roof from the residential levels. district.py generates the stadium bowl, arena exterior, Lake Claire elevations, RWC glazing and court markings. landscape.py handles planting, pool outlines and plaza details. Rebuild with build.py before running tour.py. Recreate the offline pages with campus_guide.py, parking_review.py and comparison.py after copying Views from the player archive. Run package.py and shasum -a 256 -c SHA256SUMS-1.31 to check the distribution.
 
-In Studio Play, tests/Streaming.luau records a 30-second sample in LocalPlayer.FrameReport. Run tests/VisitAll.luau separately from any movement test. Check LocalPlayer.AllTravelReport for the number of completed arrivals and any errors.
+In Studio Play, tests/Streaming.luau records a 30-second sample in LocalPlayer.FrameReport. Run tests/VisitAll.luau as one uninterrupted client command in a fresh Play session. Allow several minutes for all stops. Read the returned result or LocalPlayer.AllTravelReport after the command finishes. Avoid other Studio commands during this test because an inspector can restore the temporary camera mode used for an arrival. The test checks both target direction and return of the player camera.
 
 Run audit_scene.py to compare all generated models to the inventory and check the part dimensions and rotations. review_release.py checks the offline links, image inventory, data exports and release notes. Copy the CSV exports and flags.txt into the version folder before packaging. tests/CollisionSignature.luau produces a load-order-independent regression fingerprint of solid geometry in Studio Edit.
 

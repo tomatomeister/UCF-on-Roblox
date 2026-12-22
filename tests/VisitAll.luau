@@ -1,12 +1,17 @@
 -- Fresh Studio client. Visit all indexed stops over the actual RemoteEvent.
+-- Run as one client command. An MCP command that polls the camera while
+-- the guide holds it for one frame can restore Scriptable on completion.
 local player=game.Players.LocalPlayer
 local root=player.Character.HumanoidRootPart
 local rs=game.ReplicatedStorage
 local stops=require(rs.Tour).stops
 local buildingAt=require(rs.BuildingAt)
-local state=Instance.new("StringValue")
+local initial=workspace.CurrentCamera.CameraType
+assert(initial~=Enum.CameraType.Scriptable,"Start with the normal player camera")
+local state=player:FindFirstChild("AllTravelReport") or Instance.new("StringValue")
 state.Name="AllTravelReport"
 state.Parent=player
+state.Value="{}"
 local function walk()
  local errors={}
  local results={}
@@ -24,8 +29,10 @@ local function walk()
   local gap=(root.Position-v).Magnitude
   local dir=Vector3.new(st.target[1]-st.point[1],0,st.target[2]-st.point[2]).Unit
   local heading=workspace.CurrentCamera.CFrame.LookVector
-  local aligned=dir:Dot(Vector3.new(heading.X,0,heading.Z).Unit)
-  if aligned<.985 then table.insert(cameraErrors,{i,st.name,aligned}) end
+  local horizontal=Vector3.new(heading.X,0,heading.Z)
+  local aligned=if horizontal.Magnitude>.001 then dir:Dot(horizontal.Unit) else -1
+  local mode=workspace.CurrentCamera.CameraType
+  if aligned<.985 or mode~=initial then table.insert(cameraErrors,{i,st.name,aligned,mode.Name}) end
   worst=math.min(worst,aligned)
   if gap>=4 or buildingAt(root.Position) or player.Character.Humanoid.Health<=0 then
    table.insert(errors,{i,st.name,gap,tostring(buildingAt(root.Position))})
@@ -35,8 +42,5 @@ local function walk()
   task.wait(.35)
  end
 end
-task.spawn(function()
- local ok,err=pcall(walk)
- if not ok then state.Value=tostring(err) end
-end)
-return "started"
+walk()
+return state.Value

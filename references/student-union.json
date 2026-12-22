@@ -163,6 +163,17 @@
     "evidence": "The exterior view shows three risers, a broad brick-paved landing with repeated round metal rails, light concrete treads and a ramp between capped low walls. The approach aligns with the north door n2188622665, pedestrian area a669775858 and path w208580236 in the cached OSM data. The wider terrace intersects w334887931.",
     "interpretation": "Local relief within a flat DEM pad. Three 0.14 m risers, 0.365 m tread depth, ten rail loops, the 16.68 m stair width, 6.14 m ramp run and 5.4 m outer transition have been fitted to this model. The handrail spacing, grading, retaining walls, apron and furniture positions are not survey measurements. Actual ramp dimensions and code compliance are unknown."
   },
+  "cypressDome": {
+    "sources": [
+      "https://fp.ucf.edu/wp-content/uploads/resources/Standards%20and%20Requirements/UCF-LNR-Master-Plan.pdf#page=30",
+      "https://fp.ucf.edu/wp-content/uploads/resources/Standards%20and%20Requirements/UCF-LNR-Master-Plan.pdf#page=97",
+      "https://cppi.com/portfolio/student-union-expansion-and-renovation/",
+      "https://commons.wikimedia.org/wiki/File:UCF_Student_Union_Boardwalk.jpg"
+    ],
+    "cachedPlanSHA256": "3e8739ea0b68fb09cc9f02b7a42ec15d0e426480268d1b17c4bf54baaa7e8278",
+    "evidence": "The landscape plan shows a brick arch, horizontal rails and a wooded setting, and specifies timber framing with composite decking and handrails. CPPI shows the arch and blue-green circular detail beyond the two glazed portals. The historic boardwalk photograph shows integrated seating. The mapped wood crossings are w829543207, w334887933 and w208580235. West edges follow a1659877546.",
+    "interpretation": "The other two deck widths, rail profiles, board widths, seating, arch height and ornament are photo fits. The roundel is independent relief geometry. The individual trees, species distribution and heights within a669764884 and a669764888 are estimates. The walking surface is tied to the Union pad, with no survey of the wetland below."
+  },
   "architecturalOverhaul": {
     "atriumAndDining": {
       "evidence": [

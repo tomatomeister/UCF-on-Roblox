@@ -113,6 +113,156 @@ def entrance_steps(site):
    wall(s,'Terrace retaining wall',a,b,low-.13,high-low+.56,'817e75','Concrete',.229,True)
    wall(s,'Terrace stone cap',a,b,high+.43,.067,'d2cbba','Concrete',.263,False)
 
+bridges={'w829543207':'West','w334887933':'North','w208580235':'East'}
+
+def cypress_gate(s,deck):
+ # The master plan p. 30 looks out through the brick arch. CPPI shows
+ # its outer face and a circular blue-green relief over the clear span.
+ # Register it across the mapped short end of the timber deck. The two
+ # returns and decorative panel are photo fits, independent of the doors.
+ end=sorted((complex(*p) for p in list(deck.exterior.coords)[:-1] if p[0]>-56),key=lambda p:p.imag)
+ assert len(end)==3
+ a,b=end[0],end[-1]
+ axis=(b-a)/abs(b-a)
+ t=s.child(*xy((a+b)/2),axis)
+ span=abs(b-a)
+ opening=span-1.49
+ brick='a25d49'
+ for sign in (-1,1):
+  x=sign*(span+opening)/4
+  t.box('Boardwalk arch pier',x,.11,-.04,.745,1.012,2.59,brick,'Brick',solid=True)
+  t.box('Boardwalk plinth',x,.11,.005,.792,1.054,.338,'996153','Brick')
+  t.box('Boardwalk spring line',x,.11,2.455,.79,1.064,.115,'d4bf9d','Concrete')
+ t.arch('Boardwalk arch',0,.11,2.55,opening,1.012,.983,3.874,brick,'Brick',24)
+ for side in (-1,1):
+  t.box('Boardwalk arch shoulder',side*(opening+.745)/2,.11,2.55,.745,1.012,1.324,brick,'Brick')
+  for j in range(24):
+   def edge(k):
+    u=k/12-1
+    return u*opening/2,.11+side*.522,2.56+.983*(1-u*u)
+   t.rod('Arch soldier course',edge(j),edge(j+1),.166,'c18369','Brick',False,.054)
+ t.box('Cypress parapet',0,.11,3.874,span,1.012,3.782,brick,'Brick',solid=True)
+ for z,h,col in ((3.79,.15,'dec5a6'),(4.15,.059,'c49273'),(7.312,.085,'c89476'),(7.575,.183,'ddc9ad')):
+  t.box('Cypress parapet trim',0,.11,z,span+.13,1.115,h,col,'Concrete')
+ # A restrained metal relief in place of the unknown exact artwork.
+ for d in (-1,1):
+  y=.11+d*.54
+  t.box('Medallion inset',0,y,4.243,3.01,.119,2.954,'563f39','Brick')
+  for sign in (-1,1):
+   t.box('Medallion brick frame',sign*1.52,y,4.13,.133,.188,3.193,'bb7a5c','Brick')
+   t.box('Medallion cast ledge',0,y,5.723+sign*1.534,3.163,.199,.127,'ceb093')
+  for j,(diameter,tone) in enumerate(((2.54,'8a7661'),(2.358,'203e43'),(1.969,'34646b'))):
+   t.rod('Cypress roundel',(0,y+d*(.059+j*.04),5.725),(0,y+d*(.101+j*.04),5.725),diameter,tone)
+  for j in range(3):
+   for k in range(24):
+    def ring(i):
+     v=polar(2*pi*i/24)
+     q=polar(.23+pi*j/3)*complex(v.real*1.083,v.imag*.398)
+     return q.real,y+d*.218,5.725+q.imag
+    t.rod('Roundel metalwork',ring(k),ring(k+1),.061,'77a7a4')
+
+def bridge_rails(s,line,side,style):
+ # Composite horizontal rails, squared posts and a continuous cap.
+ # Short returns leave the two end plazas open at their path junctions.
+ from shapely.ops import substring
+ edge=substring(line,.95 if style=='West' else 1.49,line.length-1.37)
+ knots=[complex(*p) for p in edge.coords]
+ timber='877462'
+ for j,(a,b) in enumerate(zip(knots,knots[1:])):
+  length=abs(b-a)
+  if length<.06:continue
+  t=s.child(*xy(a),(b-a)/length)
+  count=max(1,round(length/2.022))
+  for k in range(count+int(j==len(knots)-2)):
+   x=k*length/count
+   t.box('Boardwalk upright',x,0,-.052,.151,.151,1.293,'786756','Wood',solid=True)
+   t.box('Boardwalk post cap',x,0,1.241,.174,.174,.052,'a59079','Wood')
+  for z in (.193,.445,.695,.945):
+   t.box('Boardwalk rail',length/2,-side*.084,z,length+.052,.058,.113,timber,'Wood')
+  t.box('Boardwalk handrail',length/2,0,1.159,length+.058,.189,.079,'b19d84','Wood',solid=True)
+  t.box('Boardwalk fascia',length/2,0,-.043,length+.047,.184,.185,'605549','Wood')
+  if style=='West' or length<5.2 or (j+side)%4!=1:continue
+  # A few rest positions on the long flights, inside the railing.
+  seat=t.child(length/2,-side*.399,-side)
+  for k in range(5):
+   seat.box('Boardwalk bench slat',0,(k-2)*.111,.54,2.129,.105,.059,'a4927d','Wood')
+  for x in (-.83,.83):
+   seat.box('Boardwalk seat bracket',x,0,.426,.103,.609,.116,timber,'Wood')
+   seat.box('Boardwalk seat leg',x,.159,.105,.102,.107,.36,timber,'Wood')
+  seat.box('Boardwalk bench',0,0,.469,2.11,.497,.131,'a4927d','Wood',cls='Seat',solid=True,Transparency=1)
+
+def decking(s,fill,name,footprint,pairs):
+ # Straight courses cut along the mitre where two deck runs meet. Fan-
+ # shaped runs of constant-width boards overlap on the inside of a bend.
+ floor(s,fill,footprint,.141,.168,'695b50','Wood',name+' timber deck',True,.006)
+ colors=('a4927f','a88f78','ac9883','998775','ae9c85','a4907c')
+ rng=Random(5231+len(name))
+ for (left,right),(L,R) in zip(pairs,pairs[1:]):
+  direction=L+R-left-right
+  if abs(direction)<.08:continue
+  axis=direction/abs(direction)
+  t=s.child(*xy(left),axis)
+  outline=S.Polygon([xy((q-left)/axis) for q in (left,right,R,L)])
+  start,y,end,Y=outline.bounds
+  n=max(1,round((end-start)/.157))
+  step=(end-start)/n
+  for k in range(n):
+   x=start+k*step+.004
+   span=step-.008
+   color=rng.choice(colors)
+   board=outline.intersection(S.box(x,y-.01,x+span,Y+.01))
+   if board.is_empty or board.area<.003:continue
+   lo,v,hi,V=board.bounds
+   if abs((V-v)*(hi-lo)-board.area)<.005:
+    t.box('Composite board',(lo+hi)/2,(v+V)/2,.136,hi-lo,V-v,.024,color,'Wood')
+   else:
+    floor(t,fill,board,.16,.024,color,'Wood','Board end cut',False,.001)
+
+def cypress_walks(s,fill,areas,paths):
+ # Width is explicit for the west deck. The other two mapped centerlines
+ # lack width tags. Register their estimated widths to the path bends.
+ woodland=local(areas['a669764884'][1].union(areas['a669764888'][1]))
+ woods=woodland.buffer(-.7)
+ rng=Random(520633)
+ trees=[]
+ for ident,style in bridges.items():
+  path=local(paths[ident])
+  if style=='West':
+   deck,=S.get_parts(local(areas['a1659877546'][1]))
+   cypress_gate(s,deck)
+   a,b=map(lambda p:complex(*p),path.coords)
+   axis=(b-a)/abs(b-a)
+   vertices=[complex(*p) for p in list(deck.exterior.coords)[:-1]]
+   sides=[]
+   for d in (1,-1):
+    bank=sorted((v for v in vertices if d*((v-a)/axis).imag>1),key=lambda v:((v-a)/axis).real)
+    sides.append(S.LineString([xy(v) for v in bank]))
+   fractions=sorted({line.project(S.Point(p),normalized=True) for line in sides for p in line.coords})
+   pairs=[tuple(complex(*line.interpolate(f,normalized=True).coords[0]) for line in sides) for f in fractions]
+  else:
+   r=2.31 if style=='North' else 2.03
+   sides=[path.offset_curve(d*r,join_style='mitre') for d in (1,-1)]
+   assert all(len(edge.coords)==len(path.coords) for edge in sides)
+   pairs=[(complex(*a),complex(*b)) for a,b in zip(sides[0].coords,sides[1].coords)]
+   deck=path.buffer(r,cap_style='flat',join_style='mitre')
+  assert deck.is_valid
+  assert all(abs(grades.z(s.loc(*q))-.245)<.002 for q in deck.exterior.coords)
+  decking(s,fill,style,deck,pairs)
+  for side,line in zip((1,-1),sides):
+   bridge_rails(s,line,side,style)
+   for k in range(int(line.length/6.9)):
+    dist=3.35+6.9*k+rng.uniform(-1.14,1.14)
+    p=complex(*line.interpolate(dist).coords[0])
+    v=p-complex(*line.interpolate(dist-.3).coords[0])
+    q=p+side*1j*v/abs(v)*rng.uniform(2.22,5.333)
+    if not woods.contains(S.Point(*xy(q))) or deck.distance(S.Point(*xy(q)))<2.05:continue
+    if any(abs(q-x)<3.8 for x in trees):continue
+    trees.append(q)
+    seed=52131+len(trees)
+    tree=s.child(*xy(q),polar(seed*2.39996),z=grades.z(s.loc(*xy(q)))-.245)
+    florida.tree(tree,rng.uniform(11.1,19.7),rng.uniform(6.6,10.4),'Cypress'+str(1+seed%2),seed)
+ print('Cypress Dome boardwalks',len(paths),'cypress trees',len(trees))
+
 def managed(p):
  x,y=xy(rel(p))
  return (-47<x<26 and -55.85<y< -18.5) or (-52.5<x< -6 and 18.1<y<43.44)
@@ -179,10 +329,11 @@ def pave(s,fill,areas):
  layer.save('src/UnionGround.luau')
  return bl,apron,north
 
-def build(part,parts,fill,areas):
+def build(part,parts,fill,areas,paths):
  s=here(part,parts)
  bl,apron,north=pave(s,fill,areas)
  entrance_steps(s)
+ cypress_walks(s,fill,areas,paths)
  rng=Random(5213208)
  trees=[(-9.62,-36.452,6.073,4.455,'Fan'),(-12.231,-37.63,5.111,4.139,'Fan'),
         (-10.007,-39.434,5.383,4.182,'Fan'),(-13.191,-42.728,6.705,4.182,'Date'),

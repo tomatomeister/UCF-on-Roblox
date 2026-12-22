@@ -125,7 +125,7 @@ if not selected:
  write('TowerCourt')
  base=grades.z(student_union.O)
  assert abs(base-.245)<.001
- union_gardens.build(part,parts,fill,areas)
+ union_gardens.build(part,parts,fill,areas,{i:local(s.from_wkt(g)) for i,t,g,*_ in data if i in union_gardens.bridges})
  write('UnionGrounds')
  base=0
  transit.paving(part,grades.road)
