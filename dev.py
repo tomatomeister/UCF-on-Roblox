@@ -1,4 +1,4 @@
-"""Build and validate offline in an isolated candidate directory on Linux."""
+"""Build and validate offline in an isolated candidate directory."""
 import argparse
 import os
 import shutil
@@ -9,7 +9,8 @@ from tempfile import mkdtemp, NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent
 PYTHON = Path(sys.executable).absolute()
-ROJO = ROOT / '.venv-linux/bin/rojo'
+ROJO = PYTHON.parent / 'rojo'
+PLATFORM = {'darwin': 'macOS', 'linux': 'Linux'}.get(sys.platform, sys.platform)
 EXPORTS = ('generated.csv', 'inventory.csv', 'walk.csv', 'parking.csv',
            'destinations.csv', 'flags.txt', 'evidence.csv', 'refinements.csv')
 
@@ -87,8 +88,8 @@ def package(folder):
     release = folder / 'release/1.31'
     for filename in EXPORTS:
         shutil.copy2(folder / filename, release / filename)
-    note = ('# Linux candidate — offline validation only\n\n'
-            'This candidate was generated or assembled on Linux. Studio Edit and Play '
+    note = (f'# {PLATFORM} candidate — offline validation only\n\n'
+            f'This candidate was generated or assembled on {PLATFORM}. Studio Edit and Play '
             'checks remain pending. Included Studio screenshots and the historical '
             'testing notes are from earlier Mac builds.\n\n')
     testing = release / 'Testing.md'
@@ -106,7 +107,7 @@ def package(folder):
         page = release / name
         html = page.read_text()
         header = '<header id="top">' if name == 'Explore.html' else '<header>'
-        page.write_text(html.replace(header, header+'<p><strong>Historical Studio captures. Linux candidate playtesting pending.</strong></p>', 1))
+        page.write_text(html.replace(header, header+f'<p><strong>Historical Studio captures. {PLATFORM} candidate playtesting pending.</strong></p>', 1))
     run(folder, 'node', 'tests/coverage.js')
     run(folder, ROJO, 'build', '-o', release / 'UCF-Explorer-1.31.rbxl')
     run(folder, PYTHON, 'package.py')

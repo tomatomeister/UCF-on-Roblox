@@ -49,7 +49,7 @@ scp ai-dev@grandpoptiplex:/home/ai-dev/projects/ucf/tmp/candidate-EXAMPLE/SHA256
 
 Compare the downloaded place's SHA-256 with its entry in the checksum file (`sha256sum` on Linux or `shasum -a 256` on macOS). Open a scratch copy in Studio, test locally, and record results in `PROGRESS.md` and the appropriate release testing notes. Return the numbered reviewed place via SCP if needed. Use `desktop_preview.py` only after Studio acceptance to promote a numbered preview. Source synchronization uses the existing Git remote; candidate artifacts are intentionally kept locally in `tmp/` and transferred over SSH.
 
-For Mac source builds, the original command remains `rojo build default.project.json -o Rebuilt.rbxl`. Rojo 7.7.1 was used on Apple Silicon. The original Python 3.13 workflow remains available there.
+For Mac source builds, the original command remains `rojo build default.project.json -o Rebuilt.rbxl`. Rojo 7.7.1 was used on Apple Silicon. If the Linux server is unavailable, the preserved Mac environment supports `.venv/bin/python dev.py package` and the same scoped validation commands. `dev.py` selects Rojo from the active environment and labels the package's build platform. The original Python 3.13 workflow remains available there.
 
 ## Layout
 

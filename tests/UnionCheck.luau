@@ -34,6 +34,8 @@ local chamberExpected={["Committee seat"]=5,["Conference seat"]=18,["Classroom s
 local chamberCounts={}
 local ceilings={}
 local emblemPieces,emblemExpected,terrazzo=0,0,0
+local northPiers,northLintels=0,0
+local westPiers,westLintels=0,0
 for _,p in building:GetChildren() do
  if p.Name=="Ceiling well" then table.insert(ceilings,p) end
 end
@@ -55,6 +57,10 @@ for _,p in building:GetChildren() do
   emblemPieces+=1
   local marker=p:FindFirstChild("EmblemPieceCount")
   if marker then emblemExpected=marker.Value end
+ elseif p.Name=="Food hall portal pier" then northPiers+=1
+ elseif p.Name=="Food hall portal lintel" then northLintels+=1
+ elseif p.Name=="North west portal pier" then westPiers+=1
+ elseif p.Name=="North west portal lintel" then westLintels+=1
  elseif p.Name=="Tread" then
   local a=p.Position+Vector3.yAxis*(p.Size.Y*.5+.27)
   local hit=cast(a,Vector3.yAxis*6.779)
@@ -97,8 +103,12 @@ expect(stats.doors==8 and stats.legs==4 and stats.treads==72,"Passage count")
 expect(stats.panels==16 and stats.columns==7 and stats.diameter>5.48,"Rotunda")
 expect(stats.chairs>250,"Seating inventory")
 expect(terrazzo>0 and emblemExpected>0 and emblemPieces==emblemExpected,"Photo finish and emblem inventory")
+expect(northPiers==2 and northLintels==1,"One north entrance portal")
+expect(westPiers==2 and westLintels==1,"One smaller west entrance portal")
 stats.terrazzo=terrazzo
 stats.emblemPieces=emblemPieces
+stats.northPortal={piers=northPiers,lintels=northLintels}
+stats.westPortal={piers=westPiers,lintels=westLintels}
 for name,count in chamberExpected do expect(chamberCounts[name]==count,name.." count") end
 stats.chamber=chamberCounts
 expect(stats.rooms["Pegasus floor"] and stats.rooms["Cape Florida floor"] and stats.rooms["Key West floor"],"All ballrooms")

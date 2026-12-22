@@ -125,11 +125,11 @@ def bay(s,start,end,z,H,level,arched,solid_wall,modern):
   return
  # Conventional facade runs use grouped red-metal ribbon windows. The
  # renovation wall on the curved dining side has taller full-height panes.
- count=1 if arched else max(1,round(L/(4.465 if modern else 11.286)))
+ count=1 if arched else max(1,round(L/((3.52 if level<2 else 4.38) if modern else 11.286)))
  module=L/count
  for j in range(count):
   x=module*(j+.5-count*.5)
-  width=module*(.714 if not modern else .643)
+  width=module*(.714 if not modern else .49 if level<2 else .68)
   if arched:width=min(3.879,module-.453)
   h=min(H-.338,2.979 if modern else 2.51 if arched else 1.944 if level else 2.327)
   sill=H-h-.624 if arched else (.439 if modern else .913 if not level else .893)
@@ -147,6 +147,47 @@ def bay(s,start,end,z,H,level,arched,solid_wall,modern):
     t.box('Soldier course',x,-.165,z+sill+a,width+.24,.071,.121,'b97e64','Brick')
    for d in (-1,1):
     t.box('Recess block',x+d*(width/2+.185),-.166,z+sill+h-.361,.293,.061,.284,'e2c39e')
+def north_portal(s,door,L,primary):
+ # The north food court entrance straddles two short mapped facade edges.
+ # CPPI's completed-building photograph shows a two-storey glazed portal,
+ # cream pilasters, a tall transom and a continuous glazed middle level.
+ # Keep the mapped sliding door seam and the building's existing floors.
+ a,b=-L/2,L/2
+ left,right=max(a,door-2.02),min(b,door+2.02)
+ for x0,x1 in ((a,left),(right,b)):
+  if x1-x0>.02:bay(s,x0,x1,0,floors[2],0,False,True,True)
+ # Lower sidelights share the panel datum but leave its full travel clear.
+ for x0,x1 in ((left,min(right,door-1.245)),(max(left,door+1.245),right)):
+  if x1-x0<.04:continue
+  w=x1-x0;x=(x0+x1)/2
+  s.box('North entry plinth',x,0,0,w,.288,.15,brick,'Brick',solid=True)
+  opening(s,x,w,.15,2.927,1,False)
+ panes=4 if L>3 else 2
+ opening(s,(left+right)/2,right-left,3.078,floors[1]-3.078,panes,False)
+ opening(s,(left+right)/2,right-left,floors[1]+.065,3.36,panes,False)
+ s.box('North entry glass head',(left+right)/2,0,floors[1]+3.425,right-left,.288,floors[2]-floors[1]-3.425,cream,'Brick',solid=True)
+ s.box('North entry intermediate rail',(left+right)/2,-.07,floors[1]-.07,right-left,.182,.138,'c6c9c5','Metal')
+ # The facade above the portal remains in red brick with a wide top window.
+ width=L*.73;x=(a+b)/2;z=floors[2]
+ s.box('North upper spandrel',x,0,z,L+.018,.288,.505,brick,'Brick',solid=True)
+ s.box('North upper head',x,0,z+3.05,L+.018,.288,top-z-3.05,brick,'Brick',solid=True)
+ for side in (-1,1):s.box('North upper brick pier',x+side*(L+width)/4,0,z+.505,(L-width)/2+.008,.288,2.545,brick,'Brick',solid=True)
+ opening(s,x,width,z+.505,2.545,2,False)
+ s.box('Dining cornice',x,-.139,top-.94,L+.1,.919,.894,'e1d1b5')
+ if primary:
+  # Use one continuous frame at the shared mapped vertex, not two subtly
+  # rotated copies from the short edge segments.
+  p=s.loc(door,0)
+  t=Site(s.put,s.parts,p,-U*polar(.061))
+  for side in (-1,1):
+   t.box('Food hall portal pier',side*2.284,-.46,.02,.574,1.014,8.371,'e4d8c4','SmoothPlastic',solid=True)
+   for j in range(1,12):
+    t.box('Food hall stone joint',side*2.284,-.979,j*.677,.576,.028,.016,'c2b8a7','SmoothPlastic')
+  t.box('Food hall portal lintel',0,-.46,7.84,5.142,1.079,.65,'e8ddc8','SmoothPlastic')
+  t.box('Food hall lintel coping',0,-.508,8.448,5.234,1.139,.097,'f0e6d6','SmoothPlastic')
+  t.box('Food hall portal soffit',0,-.471,7.817,4.02,1.002,.052,'e6dfd2','SmoothPlastic')
+  for x in (-1.17,1.17):disk(t,x,-.458,7.811,.103,False)
+
 def edge(part,parts,a,b,g,entry):
  p=(a+b)*.5
  length=abs(a-b)
@@ -158,6 +199,18 @@ def edge(part,parts,a,b,g,entry):
  doors=sorted(((complex(d.x,d.y)-p)/u).real for d in entry if d.distance(line)<.31)
  main=abs(mid-complex(-5.77,-19.38))<1.12
  modern=-41<mid.real< -4.51 and mid.imag>18.132
+ if modern and doors and length<6.1 and abs(mid-complex(-7.145,37.94))<2:
+  north_portal(s,doors[0],length,length>3 or mid.real>-7.145)
+  return
+ if abs(mid.real+4.42)<.19 and 38.03<mid.imag<45.7:
+  # Adjacent brick return and a narrow fixed service-door front in the
+  # contractor's completed exterior photo. It is not a visitor entrance.
+  s.box('North service brick return',0,0,0,length+.015,.296,top,brick,'Brick',solid=True)
+  s.box('North service inner lining',0,.163,0,length,.041,top,'efe5d3','SmoothPlastic')
+  s.box('North service frame',.61,-.175,.018,1.103,.12,2.228,'394a52','Metal')
+  s.box('North service door',.61,-.249,.043,1.011,.066,2.18,'3d646f','SmoothPlastic')
+  s.box('North service sight glass',.842,-.29,1.24,.138,.029,.448,'162b36','Glass')
+  return
  buried=(mid.real<-53.4 and (mid.imag>14 or mid.real< -85 or mid.imag< -19)) or (mid.real>24 and mid.imag>3)
  # Only the long east and south walls change height within a single run.
  cuts=[-length*.5,length*.5]
@@ -185,8 +238,12 @@ def edge(part,parts,a,b,g,entry):
    L=f1-f0
    c=(f0+f1)/2
    if level:
-    s.box('Belt course',c,-.089,start-.157,L+.018,.306,.211,buff)
-    s.box('Brick welt',c,-.151,start+.115,L+.024,.085,.082,'b27f68','Brick')
+    if modern:
+     s.box('Dining limestone spandrel',c,-.171,start-.54,L+.019,.107,.69,'dfc5a1','SmoothPlastic')
+     s.box('Dining limestone lower joint',c,-.23,start-.54,L+.019,.025,.026,'b8a48d','SmoothPlastic')
+    else:
+     s.box('Belt course',c,-.089,start-.157,L+.018,.306,.211,buff)
+     s.box('Brick welt',c,-.151,start+.115,L+.024,.085,.082,'b27f68','Brick')
    if level and not modern:
     for b in (.324,.657):
      s.box('Brick detail',c,-.151,start+b,L+.011,.04,.046,'ba866b','Brick')
@@ -208,13 +265,22 @@ def edge(part,parts,a,b,g,entry):
    for dx in (-2.24,2.24):
     t.box('Food hall portal',dx,-.38,0,.409,.873,8.371,'eadcbd')
    t.box('Food hall lintel',0,-.39,8.134,4.86,1.051,.514,stone)
+  if abs(mid-complex(-46.441,18.062))<.8 and abs(rel(t.o)-complex(-52.57,17.78))<.8:
+   # The smaller cream portal at the west end of the north facade is
+   # visible in the same completion photograph. Retain the mapped opening.
+   # Shallow returns at the boardwalk keep the mapped facade walk clear.
+   for dx in (-1.63,1.63):
+    t.box('North west portal pier',dx,-.082,.012,.382,.306,3.638,'e5dac5','SmoothPlastic',solid=True)
+   t.box('North west portal lintel',0,-.113,3.36,3.68,.394,.452,'e7ddc9','SmoothPlastic')
+   t.box('North west portal coping',0,-.143,3.79,3.77,.462,.092,'eee5d6','SmoothPlastic')
 def doors(part,parts,door,q,u):
  # All hardware is parented to the activated panel. The shared server
  # controller tweens these and the glass together.
  t=Site(part,parts,q,u)
  ix=len(parts)
- for x in (-1.136,0,1.136):t.box('Union entry stile',x,0,.079,.071,.172,2.955,bronze,'Metal')
- for z in (.079,1.012,2.939):t.box('Door rail',0,0,z,2.371,.171,.097,bronze,'Metal')
+ frame='c3c7c4' if abs(rel(q)-complex(-7.145,37.94))<.1 else bronze
+ for x in (-1.136,0,1.136):t.box('Union entry stile',x,0,.079,.071,.172,2.955,frame,'Metal')
+ for z in (.079,1.012,2.939):t.box('Door rail',0,0,z,2.371,.171,.097,frame,'Metal')
  for side in (-1,1):
   for dy in (-.132,.134):
    t.cylinder('Entry pull',side*.154,dy,.938,.039,.694,'c7c1b7')

@@ -2,7 +2,7 @@
   "name": "Student Union",
   "campusNumber": 52,
   "feature": "a308490528",
-  "reviewed": "2026-12-20",
+  "reviewed": "2026-12-22",
   "scope": "Everyday public spaces, with the documented occupied layout as baseline. Current temporary construction closures and unbuilt changes are not navigation instructions.",
   "registration": {
     "source": "Project OSM extract, campus directory and cached Esri World Imagery tiles for local alignment only",
@@ -151,6 +151,12 @@
     "cachedPDFSHA256": "dab8a3e56a1f9e5c232dd1757a02ed80bc3fd821d60faf08026057301aaaee0d",
     "evidence": "The public brochure shows the recessed ochre entrance, black double doors with vision panels, dark dado, pale gray room walls, striped dark carpet, mobile privacy partitions, dark armchair and cushions. It lists wash fixtures, shoe storage and a first-floor location opposite the Hub.",
     "uncertainty": "The visitor-map room registration and photo-based furnishings are approximate. Exact room dimensions, wash fixture positions, art, and partition configuration were not supplied."
+  },
+  "northFacadeRevision": {
+    "source": "https://cppi.com/portfolio/student-union-expansion-and-renovation/",
+    "cachedPhotoSHA256": "0e4a56f4d330127cd218ec87b377fb7b43dda0a0f8b29f4392102ecf4fa81e80",
+    "evidence": "CPPI's completed-building exterior photo (SUphoto131-4.jpg) resolves the curved north dining elevation, cream stone two-storey entrance frame, tall glazing, light metal door framing, narrow vertical window groups, broad limestone spandrels, red brick return, blue-gray service door and smaller west entrance.",
+    "uncertainty": "Trim depth, pane dimensions and the closed service-door position are estimates. The mapped visitor entrance coordinates and sliding panel are retained. The photographed terrace steps and ramp need a separate grade correction because the existing DEM fit flattens the terrace and building pad to the same elevation."
   },
   "architecturalOverhaul": {
     "atriumAndDining": {
