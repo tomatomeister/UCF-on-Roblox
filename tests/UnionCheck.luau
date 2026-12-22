@@ -33,6 +33,7 @@ end
 local chamberExpected={["Committee seat"]=5,["Conference seat"]=18,["Classroom seat"]=58,["Theater seat"]=26}
 local chamberCounts={}
 local ceilings={}
+local emblemPieces,emblemExpected,terrazzo=0,0,0
 for _,p in building:GetChildren() do
  if p.Name=="Ceiling well" then table.insert(ceilings,p) end
 end
@@ -47,6 +48,13 @@ for _,p in building:GetChildren() do
   stats.doors+=1
   expect(p:FindFirstChild("Open") and p:FindFirstChild("Union entry stile"),"Door hardware")
  elseif p.Name=="Round pier" then stats.columns+=1
+ elseif p.Name=="Food hall polished terrazzo" then
+  terrazzo+=1
+  expect(p.Material==Enum.Material.Concrete,"Dining floor finish")
+ elseif p.Name=="Pegasus feature emblem" then
+  emblemPieces+=1
+  local marker=p:FindFirstChild("EmblemPieceCount")
+  if marker then emblemExpected=marker.Value end
  elseif p.Name=="Tread" then
   local a=p.Position+Vector3.yAxis*(p.Size.Y*.5+.27)
   local hit=cast(a,Vector3.yAxis*6.779)
@@ -88,12 +96,15 @@ end
 expect(stats.doors==8 and stats.legs==4 and stats.treads==72,"Passage count")
 expect(stats.panels==16 and stats.columns==7 and stats.diameter>5.48,"Rotunda")
 expect(stats.chairs>250,"Seating inventory")
+expect(terrazzo>0 and emblemExpected>0 and emblemPieces==emblemExpected,"Photo finish and emblem inventory")
+stats.terrazzo=terrazzo
+stats.emblemPieces=emblemPieces
 for name,count in chamberExpected do expect(chamberCounts[name]==count,name.." count") end
 stats.chamber=chamberCounts
 expect(stats.rooms["Pegasus floor"] and stats.rooms["Cape Florida floor"] and stats.rooms["Key West floor"],"All ballrooms")
 for _,r in {
  {1,-72.5,-1.4,"Pegasus Ballroom"},{1,-6.833,-11.144,"Atrium"},{1,11,17,"Food court"},
- {1,-32,-31,"Knights Mall"},{1,-21.76,-10.53,"Elevators"},{1,7.631,-1.628,"Information desk"},
+ {1,-32,-31,"Knights Mall"},{1,-43.48,-24.1,"Reflection Room"},{1,-21.76,-10.53,"Elevators"},{1,7.631,-1.628,"Information desk"},
  {2,15.51,24.3,"Key West"},{2,-33.117,2.94,"Starbucks"},{2,-34.582,-33.71,"Ginsburg"},
  {2,-3.775,21.238,"Sanibel"},{2,.438,40.817,"Sand Key"},{2,12.597,40.817,"Garden Key"},
  {2,25.666,40.817,"Pensacola"},{2,37.06,33.532,"Cedar Key"},{2,37.06,24.083,"Egmont Key"},{2,37.06,15.802,"Siesta Key"},

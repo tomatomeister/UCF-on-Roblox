@@ -99,6 +99,107 @@ def retail_arcade_finish(t):
   for y in (-28.17,-24.72,-21.28):
    lamp(t.box('Retail ceiling light',x,y,3.306,.544,.574,.026,'fff9ed','Neon'),.62,16,'fff6e3')
 
+def reflection_room(root):
+ # UCF's public Reflection Room brochure shows a recessed gold entrance,
+ # gray privacy screens, striped gray carpet, a dark armchair and cushions.
+ # The visitor map registers the room; its exact depth and fixture positions
+ # are not measured, so fit the documented furnishings within that bay.
+ t=root.child(-43.48,-28.584)
+ first=len(t.parts)
+ width,depth,height=7.66,9.35,3.18
+ door_y=.73
+ for side in (-1,1):
+  outer=side*width/2
+  t.box('Reflection side wall',outer-.072*side,depth/2,.012,.144,depth,4.18,'bfc1c4','SmoothPlastic',solid=True)
+  # Short sloped walls form the recessed doorway seen in the brochure.
+  a=side*2.14+0j
+  b=side*1.06+door_y*1j
+  end=side*width/2+0j
+  for start,finish in [(end,a),(a,b)]:
+   wall(t,'Reflection entrance wall',start,finish,0,4.17,'dfd1b3','SmoothPlastic',.16,True)
+   d=finish-start
+   outward=d/abs(d)*(-1j if side<0 else 1j)
+   face=(start+finish)/2+outward*.091
+   v=t.child(*xy(face),d/abs(d))
+   v.box('Reflection ochre wall',0,0,.138,abs(d),.029,1.36,'c8a365','SmoothPlastic')
+   v.box('Reflection dark dado',0,0,1.487,abs(d),.035,.052,'28292b','Metal')
+   v.box('Reflection kick trim',0,0,.014,abs(d),.041,.136,'353338','Granite')
+  t.box('Reflection side skirting',outer-.17*side,depth/2,.01,.058,depth,.129,'39383a','SmoothPlastic')
+ t.box('Reflection doorway header',0,door_y,2.425,2.13,.174,1.745,'e2d2af','SmoothPlastic',solid=True)
+ open_pair(t,0,door_y,0,2.35,'252529',2.03,False)
+ sign(t,'REFLECTION ROOM',0,door_y-.119,2.54,1.963,.454,False,'c5a366','242326')
+ # Mount the display parallel to the left angled wall; the viewer sees the
+ # complete poster instead of a screen crossing the wall at an angle.
+ left_axis=complex(1.08,.73)/abs(complex(1.08,.73))
+ left_face=complex(-1.60,.365)-left_axis*1j*.114
+ v=t.child(*xy(left_face),left_axis)
+ v.box('Reflection information display',0,-.081,1.35,.677,.111,1.107,'27282b','Metal')
+ v.box('Reflection information screen',0,-.144,1.412,.55,.025,.973,'9cc8d0','SmoothPlastic')
+ v.label('Reflection display words','REFLECTION\nA SPACE FOR EVERYONE',0,-.167,1.759,.502,.399,'24363d',face='Back')
+ right_axis=complex(1.08,-.73)/abs(complex(1.08,-.73))
+ right_face=complex(1.60,.365)-right_axis*1j*.114
+ v=t.child(*xy(right_face),right_axis)
+ v.label('Reflection welcome','A SPACE FOR\nEVERYONE',0,-.023,1.95,.96,.445,'252528',face='Back')
+ v.label('Reflection quiet use','MEDITATION\nPRAYER · REFLECTION',0,-.023,.77,.91,.39,'252528',face='Back')
+ # Interior color, quiet-use seating and photographed mobile partitions.
+ t.box('Reflection ceiling',0,depth/2,height,width,depth,.13,'f1efeb','SmoothPlastic')
+ for j in range(1,13):t.box('Reflection ceiling grid',width*(j/13-.5),depth/2,height-.022,.018,depth,.018,'bdbfc1','Metal')
+ for j in range(1,16):t.box('Reflection ceiling grid',0,depth*j/16,height-.022,width,.018,.018,'bdbfc1','Metal')
+ for x in (-1.92,1.92):
+  for y in (2.2,5.6,8.2):
+   panel=t.box('Reflection ceiling light',x,y,height-.036,.605,.601,.031,'fff9ee','Neon')
+   lamp(panel,.46,14,'fff9ee')
+ for y in (3.0,7.1):wash(t,0,y,height-.047,width*.83,3.8,.72,23,'f7f7fb')
+ t.box('Reflection rear lining',0,depth-.091,0,width,.12,height,'bfc1c4','SmoothPlastic')
+ t.box('Reflection rear skirting',0,depth-.166,.012,width,.047,.135,'39383a','SmoothPlastic')
+ t.box('Reflection carpet',0,5.27,.006,width-.31,7.68,.021,'979499','Fabric')
+ for j in range(28):
+  y=1.44+j*.274
+  t.box('Reflection carpet stripe',0,y,.025,width-.34,.035,.016,('bab9bb','a7a5a8','a09da1')[j%3],'Fabric')
+ for j in range(3):
+  v=t.child(-2.39,3.84+j*1.52,1j)
+  v.box('Reflection privacy frame',0,0,.207,1.39,.082,1.68,'383a3c','Metal',solid=True)
+  for d in (-1,1):v.box('Reflection fabric screen',0,d*.046,.267,1.275,.024,1.56,'d1cfd1','Fabric')
+  for x in (-.53,.53):
+   v.box('Reflection screen foot',x,0,.074,.08,.54,.075,'48494a','Metal')
+   for y in (-.235,.235):v.ball('Reflection caster',x,y,.023,.078,.071,.081,'282a2a')
+ # The dark armchair, cushions and small kneeling benches are visible in
+ # the brochure photograph. Keep the main path from the doorway open.
+ arm=t.child(2.74,7.895,-1j)
+ arm.box('Reflection armchair',0,0,.425,.73,.71,.13,'323235','Fabric',cls='Seat',solid=True,CanTouch=False)
+ arm.box('Reflection upholstered base',0,0,.079,.75,.71,.35,'37373b','Fabric')
+ arm.box('Reflection chair back',0,.37,.42,.82,.164,.64,'303135','Fabric')
+ arm.rod('Reflection rounded chair back',(-.36,.37,1.025),(.36,.37,1.025),.13,'303135','Fabric')
+ for side in (-1,1):
+  arm.box('Reflection chair arm',side*.4,0,.43,.13,.71,.25,'34343a','Fabric')
+  arm.rod('Reflection rounded chair arm',(side*.4,-.29,.67),(side*.4,.29,.67),.12,'34343a','Fabric')
+ for x,y in [(1.47,8.25),(.54,8.23),(-.36,8.24)]:
+  t.box('Reflection floor cushion',x,y,.037,.861,.56,.101,'d7474b','Fabric')
+ for x,y in [(2.75,5.92),(2.75,6.65)]:
+  t.box('Reflection kneeling bench',x,y,.195,.54,.72,.059,'865742','Wood')
+  for side in (-1,1):t.box('Reflection bench foot',x,y+side*.252,.019,.47,.076,.177,'684c3b','Wood')
+ # Wash station and shoe storage are explicitly listed by UCF. Their
+ # positions in the entrance zone are inferred; no private fixture plan.
+ for j in range(4):
+  x=-3.13+j*.32
+  for h in (.12,.48,.84):t.box('Reflection shoe shelf',x,1.18,h,.298,.42,.045,'87786b','Wood')
+  t.box('Reflection shelf divider',x-.15,1.18,.11,.033,.42,.81,'87786b','Wood')
+ t.box('Reflection wash vanity',2.6,1.56,.12,1.36,.65,.685,'92897d','Wood',solid=True)
+ t.box('Reflection vanity top',2.6,1.56,.8,1.43,.72,.062,'e0ded5','SmoothPlastic')
+ for x in (2.26,2.94):
+  t.box('Reflection wash bowl bottom',x,1.47,.859,.42,.43,.026,'d6d6d0','SmoothPlastic')
+  for side in (-1,1):
+   t.box('Reflection wash bowl rim',x+side*.203,1.47,.884,.047,.443,.059,'f4f2e9','SmoothPlastic')
+   t.box('Reflection wash bowl rim',x,1.47+side*.2,.884,.407,.047,.059,'f4f2e9','SmoothPlastic')
+  t.cylinder('Reflection basin drain',x,1.47,.888,.075,.017,'a4a39b','Metal')
+  t.rod('Reflection faucet',(x,1.78,.862),(x,1.78,1.03),.037,steel)
+  t.rod('Reflection faucet spout',(x,1.78,1.03),(x,1.56,1.03),.033,steel)
+ for x in (-1.6,0,1.6):
+  t.box('Reflection framed artwork',x,depth-.179,1.77,.347,.052,.534,'3c3b3c','Wood')
+  t.box('Reflection artwork mat',x,depth-.211,1.821,.277,.017,.432,'e3ded4','SmoothPlastic')
+ for part in t.parts[first:]:
+  if not part['Name'].startswith('Reflection '):part['Name']='Reflection '+part['Name']
+
 def desk(s):
  # The map puts the information desk on the east edge of the open floor.
  t=s.child(7.93,-3.479,-1j)
@@ -142,7 +243,7 @@ def ground(root):
   sign(t,text,x,y,3.116,4.74,.46)
   t.label('Return direction',text,x,y+.041,3.187,4.376,.301,'ffeed6')
  frontage(t,-42.238,5.306,1,8.43,'RESTROOMS','',trim,False)
- frontage(t,-43.48,-28.584,1,7.834,'REFLECTION ROOM','',trim,False)
+ reflection_room(t)
  frontage(t,-35.731,-28.584,1,7.55,'FAMILY ROOM','',trim,False)
  frontage(t,-44.633,-34.653,-1,5.082,'COMMUNITY OUTREACH','153','555256',False)
  frontage(t,-39.551,-34.653,-1,5.082,'VOLUNTEER UCF','154','555256',False)

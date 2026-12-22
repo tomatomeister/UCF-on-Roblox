@@ -146,6 +146,12 @@
     ],
     "uncertainty": "The exact terrazzo aggregate, installed material specification, emblem dimensions and image details have not been surveyed."
   },
+  "reflectionRoom": {
+    "source": "https://studentunion.ucf.edu/wp-content/uploads/sites/39/2022/01/brochure_webfriendly_2020update-updated.pdf",
+    "cachedPDFSHA256": "dab8a3e56a1f9e5c232dd1757a02ed80bc3fd821d60faf08026057301aaaee0d",
+    "evidence": "The public brochure shows the recessed ochre entrance, black double doors with vision panels, dark dado, pale gray room walls, striped dark carpet, mobile privacy partitions, dark armchair and cushions. It lists wash fixtures, shoe storage and a first-floor location opposite the Hub.",
+    "uncertainty": "The visitor-map room registration and photo-based furnishings are approximate. Exact room dimensions, wash fixture positions, art, and partition configuration were not supplied."
+  },
   "architecturalOverhaul": {
     "atriumAndDining": {
       "evidence": [

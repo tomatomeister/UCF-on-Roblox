@@ -32,6 +32,8 @@ return function(position)
    return title,"Pegasus Ballroom · 140","Both open pairs of doors lead into Pegasus Hall. Follow the hall toward the atrium."
   elseif x>3.57 and y< -23.91 then
    return title,"South patio","Look for Smoothie King near the two patio doors. The atrium is beyond Local Bites."
+  elseif x> -47.31 and x< -39.65 and y> -28.58 and y< -19.2 then
+   return title,"Reflection Room","This quiet first-floor room is for reflection, prayer and meditation. Return through the double doors to Knights Mall."
   elseif y< -18.74 and x< -10.34 then
    return title,"Knights Mall","Find Launch Pad and Knightstop opposite Purple Ocean. The elevators are beside the curved stair near the seal."
   elseif x< -40 then

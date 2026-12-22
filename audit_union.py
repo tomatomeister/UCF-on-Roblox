@@ -25,6 +25,7 @@ LANDMARKS = (
     {'Main entrance': (-5.62, -17.11), 'Atrium': (-11.54, -3.06),
      'Elevators': (-21.79, -10.53), 'Pegasus Ballroom': (-76.68, -1.21),
      'Food court': (-12.14, 15.98), 'Knights Mall': (-32, -31),
+     'Reflection Room': (-43.48,-24.1),
      'Information desk': (5.5, -3.6), 'LaunchPad entry': (-18.5, -20.756),
      'Knight Stop entry': (-18.5, -28.108)},
     {'Elevators': (-21.79, -10.53), 'Key West': (15.51, 24.3),
@@ -166,7 +167,7 @@ def analyze(out):
         connected = regions[0]
         unreachable = {name: round(connected.distance(S.Point(*p)),2) for name,p in LANDMARKS[f].items() if connected.distance(S.Point(*p))>2.0}
         if f==0:
-            for label,p in {"LaunchPad interior":(-16.6,-20.756),"Knight Stop interior":(-16.6,-28.108)}.items():
+            for label,p in {"LaunchPad interior":(-16.6,-20.756),"Knight Stop interior":(-16.6,-28.108),"Reflection Room interior":(-43.48,-24.1)}.items():
                 gap=connected.distance(S.Point(*p))
                 if gap>.08:unreachable[label]=round(gap,2)
         if f==1:

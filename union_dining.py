@@ -185,7 +185,18 @@ def dining_finish(t,fill,main,i,ceiling):
    for line in S.get_parts(S.LineString(raw).intersection(grid)):
     if line.geom_type!='LineString' or line.length<.07:continue
     a,b=map(lambda p:complex(*p),(line.coords[0],line.coords[-1]))
-    v.box('Acoustic ceiling joint',*xy((a+b)/2),ceiling-.045,abs(b-a),.016,.015,'b6b7b3','Metal',axis=(b-a)/abs(b-a))
+    v.box('Acoustic ceiling joint',*xy((a+b)/2),ceiling-.045,abs(b-a),.016,.015,'bfc0ba','SmoothPlastic',axis=(b-a)/abs(b-a))
+ # Soft reflected light from the pale dining surfaces fills in the ceiling
+ # under Roblox's directional lighting. Local omnidirectional sources
+ # avoid sharp cones across the walls and the photographed dark slots.
+ spacing=6.71
+ interior=grid.buffer(-.36)
+ for ix in range(int(x/spacing)-1,int(X/spacing)+1):
+  for iy in range(int(y/spacing)-1,int(Y/spacing)+1):
+   a,b=(ix+.5)*spacing,(iy+.5)*spacing
+   if not interior.covers(S.Point(a,b)):continue
+   p=v.box('Dining ceiling reflected light',a,b,ceiling-1.74,2.19,2.19,.025,'ffffff','SmoothPlastic',Transparency=1,CastShadow=False)
+   p['Children']=[dict(ClassName='PointLight',Name='Ceiling reflection',Properties=dict(Brightness=.68,Range=19,Color=rgb('fffaf4'),Shadows=False))]
  for ix in range(int(x/(pitch*3))-1,int(X/(pitch*3))+1):
   for iy in range(int(y/(pitch*3))-1,int(Y/(pitch*3))+1):
    a,b=(ix*3+.5)*pitch,(iy*3+.5)*pitch
@@ -244,16 +255,6 @@ def dining(s,fill,main):
   for x,y in [(-32.77,16.334),(-25.374,24.52),(-18.481,14.097),(-9.857,28.355),(-15.792,6.166)]:
    t.box('Food hall pier',x,y,-.015,.644,.644,ceiling+.035,'ece9e0','SmoothPlastic',solid=True)
    t.box('Kick plate',x,y,-.01,.659,.659,.158,'aaa49d','Metal')
-  for idx,(x,y,l) in enumerate([(-25.42,12.34,24.17),(-22.94,18.71,20.27),(-23.82,23.78,10.62)]):
-   v=t.child(x,y,polar(-pi/4))
-   v.box('Shadow channel',0,0,ceiling-.063,l,.205,.055,'353337','Metal')
-   for k in range(round(l/2)):
-    X=l*(k+.5)/round(l/2)-l/2
-    disk(v,X,-.519,ceiling-.036,.091,k%4==2)
-    disk(v,X,.529,ceiling-.036,.091,False)
-   for k in range(round(l/.749)):
-    X=l*(k+.5)/round(l/.749)-l/2
-    v.box('Ceiling grid',X,0,ceiling-.009,.017,3.51,.021,'cdc9c3','Metal')
  # Starbucks serves the second-floor study tables, not the ground level.
  upper=s.child(0,0,z=floors[1])
  counter(upper,-31.36,4.76,1,10.37,'S T A R B U C K S','275446',('COFFEE','ESPRESSO','TEA'),'Wood')
