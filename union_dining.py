@@ -159,7 +159,9 @@ def dining_finish(t,fill,main,i,ceiling):
   area=area.intersection(S.box(-100,-100,-8.9,100)).union(S.box(-42,-4,-19,7.4))
  area=area.intersection(main).difference(S.Point(*xy(atrium)).buffer(11.34))
  floor_area=area.difference(stair_space(.045)) if i else area
- floor(t,fill,floor_area,.024,.018,'d9d7cf','Granite','Food hall polished terrazzo',False,.018)
+ # Roblox Granite renders as a very dark, coarse stone even with a pale
+ # tint. Concrete gives the photographed light, finely mottled finish.
+ floor(t,fill,floor_area,.024,.018,'dedbd2','Concrete','Food hall polished terrazzo',False,.018)
  # The photo shows white acoustic ceiling tiles with wide black service
  # cuts and round recessed fixtures. Align the grid with the seating banks.
  from union_atrium import opening,stair_hole

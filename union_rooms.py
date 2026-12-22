@@ -4,9 +4,8 @@ Door positions, furniture, wall details and operable divisions are illustrative.
 """
 from union_space import *
 from random import Random
-import numpy as np
 import union_inlay
-from tension import triangle
+from shapely.affinity import scale
 
 def coffer(s,w,d,h,style,lit):
  # Each bay has a recessed white center and a stepped border.
@@ -68,7 +67,7 @@ def screen(s,x,y,z,w,h):
  s.box('Screen surround',x,y,z,w,.106,h,'201f24')
  s.box('Projection surface',x,y-.066,z+.107,w-.183,.044,h-.204,'edecdf','SmoothPlastic')
  s.rod('Screen weight',(x-w*.52,y,z),(x+w*.52,y,z),.092,'211e1d')
-def room_wall(s,L,H,style,entries,main=False):
+def room_wall(s,L,H,style,entries,main=False,feature=False):
  # Origin on the interior wall face, viewer in local -y.
  low=1.411 if style!='Key West' else .841
  high=H-1.18
@@ -101,6 +100,7 @@ def room_wall(s,L,H,style,entries,main=False):
     count=max(1,round((b-a)/7.2))
     for j in range(count+1):
      xx=a+.16+(b-a-.32)*j/count
+     if feature and abs(xx)<L*.145:continue
      s.box('Pegasus dark pilaster',xx,-.095,0,.29,.179,H-.085,'2e2c2e','Fabric')
      for off in (-.135,.135):s.box('Pilaster gold reveal',xx+off,-.19,.039,.029,.033,H-.13,'b4a18a','Metal')
   elif style=='Key West' and b-a>4.0:
@@ -111,6 +111,7 @@ def room_wall(s,L,H,style,entries,main=False):
   if dark and b-a>3.7:
    for k in range(round((b-a)/6)):
     X=a+(k+.5)*(b-a)/round((b-a)/6)
+    if feature and abs(X)<L*.146:continue
     s.box('Sconce',X,-.169,3.61,.648,.224,1.154,'cfbd94','Metal')
     for shift in (-.19,0,.19):s.cylinder('Sconce prism',X+shift,-.35,3.78,.112,.862,'ffefca','Neon')
  last=-L/2
@@ -152,14 +153,19 @@ def plank_finish(s,fill,outline,z,width,colors,seed):
 
 def feature_emblem(s,y,z):
  # The empty Pegasus ballroom photo shows a gold Pegasus silhouette on
- # a charcoal feature panel. Reuse the hand-modelled terrazzo geometry as
- # a wall-mounted metal emblem, rather than importing a logo photograph.
- for tri in S.get_parts(S.constrained_delaunay_triangles(union_inlay.shapes().simplify(.018))):
-  pts=[]
-  for x,h in list(tri.exterior.coords)[:3]:
-   p=s.loc(x*.55,y)
-   pts.append(np.array([p.real,s.h+z+h*.55,-p.imag]))
-  triangle(s.put,*pts,'Pegasus feature emblem','d1a345','Metal',.035)
+ # a charcoal feature panel. Narrow horizontal bands preserve the curved
+ # silhouette at wall scale, including pieces too small for wedge parts.
+ # The matte gold finish follows the even color of the photographed relief.
+ shape=scale(union_inlay.shapes(),xfact=.55,yfact=.55,origin=(0,0))
+ xmin,ymin,xmax,ymax=shape.bounds
+ pitch=.022
+ bands=[]
+ for j in range(round(ymin/pitch),round(ymax/pitch)+1):
+  h=j*pitch
+  for segment in S.get_parts(shape.intersection(S.LineString([(xmin-.01,h),(xmax+.01,h)]))):
+   if segment.geom_type!='LineString' or segment.length<.015:continue
+   bands.append(s.box('Pegasus feature emblem',segment.centroid.x,y,z+h-pitch/2,segment.length,.027,pitch+.001,'d1a345','SmoothPlastic',Reflectance=.055))
+ bands[0]['Children']=[dict(ClassName='IntValue',Name='EmblemPieceCount',Properties=dict(Value=len(bands)))]
 
 
 def ballroom(root,name,i,fill):
@@ -172,7 +178,7 @@ def ballroom(root,name,i,fill):
  if i==1:plank_finish(s,fill,S.box(-W/2,-D/2,W/2,D/2),.002,.18,('d5b88c','d3b488','d9be94','c9ac80','cdb18a'),218)
  # The Pegasus room opens to the east concourse. Upstairs, guests
  # approach the two pairs of doors from the atrium side of the gallery.
- room_wall(s.child(0,D/2),W,h,name,[] if peg else [-.304*W,.304*W])
+ room_wall(s.child(0,D/2),W,h,name,[] if peg else [-.304*W,.304*W],feature=peg)
  room_wall(s.child(0,-D/2,-1),W,h,name,[] if peg else [-.28*W,.28*W],not peg)
  room_wall(s.child(W/2,0,-1j),D,h,name,[-7.88,7.88] if peg else [],peg)
  room_wall(s.child(-W/2,0,1j),D,h,name,[])
@@ -199,7 +205,7 @@ def ballroom(root,name,i,fill):
     for d in (-.382,0,.382):s.box('Partition band',W*.165*j+d,D*.487*side,.017,.042,.084,h-.101,'a7a190','Metal')
   s.box('Projection backdrop',0,D/2-.103,1.391,W*.292,.134,h-1.78,'282629','Fabric')
   for x in (-W*.146,W*.146):s.box('Feature wall gold border',x,D/2-.187,1.39,.073,.046,h-1.76,'b39b71','Metal')
-  feature_emblem(s,D/2-.202,3.68)
+  feature_emblem(s,D/2-.241,3.68)
   # Photos 57/58 show the empty room with the screens retracted and the
   # feature emblem visible; retain the housings from the alternate setup.
   for x in (-W/3,0,W/3):

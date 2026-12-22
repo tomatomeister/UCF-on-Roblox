@@ -10,13 +10,20 @@ bind(workspace.Campus:WaitForChild("KnightsPlaza"),require(storage:WaitForChild(
 local buildings=workspace.Campus:WaitForChild("Buildings")
 local courts=require(storage:WaitForChild("ArenaGround"))
 local chairs=require(storage:WaitForChild("ArenaChairs"))
+local emblem=require(storage:WaitForChild("UnionEmblem"))
 local seen=setmetatable({}, {__mode="k"})
-local function arena(obj)
+local function buildingDetails(obj)
+ if obj and obj.Name=="a308490528" and not seen[obj] then
+  seen[obj]=true
+  task.defer(emblem,obj,false)
+  return
+ end
  if obj and obj.Name=="a315876460" and not seen[obj] then
   seen[obj]=true
   bind(obj,courts,false)
   task.defer(chairs,obj,false)
  end
 end
-buildings.ChildAdded:Connect(arena)
-arena(buildings:FindFirstChild("a315876460"))
+buildings.ChildAdded:Connect(buildingDetails)
+buildingDetails(buildings:FindFirstChild("a315876460"))
+buildingDetails(buildings:FindFirstChild("a308490528"))

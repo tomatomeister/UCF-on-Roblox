@@ -137,6 +137,15 @@
     ],
     "dimensions": "All three ballrooms and seven meeting rooms retain published whole-room dimensions; board-room counts are 14 Sanibel, 18 Pensacola, 12 Siesta Key. Room origin, exact partitions and finishes remain interpreted from schematic plans and photographs."
   },
+  "studioVisualCorrections": {
+    "date": "2026-12-22",
+    "evidence": [
+      "Mac Studio MCP screenshots of the synchronized H candidate, compared with SUphoto131-1.jpg, SUroom57-131.jpg and SUroom58-131.jpg.",
+      "Studio rendered the dining Granite finish as coarse dark stone, whereas the completed-building photograph shows light terrazzo. Pale Concrete gives a closer visual approximation at avatar height.",
+      "Pegasus room photographs show an uninterrupted charcoal feature panel with gold relief; the H model placed a pilaster and a bright sconce across its center. The corrected central panel is kept clear, and narrow gold bands approximate the relief without tiny wedge gaps."
+    ],
+    "uncertainty": "The exact terrazzo aggregate, installed material specification, emblem dimensions and image details have not been surveyed."
+  },
   "architecturalOverhaul": {
     "atriumAndDining": {
       "evidence": [

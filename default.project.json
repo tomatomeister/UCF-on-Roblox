@@ -114,6 +114,9 @@
       "ArenaChairs": {
         "$path": "src/ArenaChairs.luau"
       },
+      "UnionEmblem": {
+        "$path": "src/UnionEmblem.luau"
+      },
       "Visit": {
         "$className": "RemoteEvent"
       },
