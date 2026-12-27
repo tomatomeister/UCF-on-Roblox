@@ -15,15 +15,15 @@ def garden(put,parts,fill,site,pond):
   flat=r<.25
   scene.ball('Stone',x,y,.107 if flat else z+r*.39,r*1.14,r*rng.uniform(.72,.95),
              .044 if flat else r*.64,c,'Slate',axis=polar(rng.random()*math.pi))
- def beam(a,h,b,k,w,d,c,mat='Wood'):
-  u=(b-a)/abs(b-a);L=math.hypot(abs(b-a),k-h);v=abs(b-a)/L;s=(k-h)/L
-  put('Stem',(a+b)/2,(k+h)/2,(L,w,d),c,mat,rot=[u.real*v,-u.real*s,u.imag,s,v,0,-u.imag*v,u.imag*s,u.real],CanCollide=False)
  def edge(a,b,z,w,h,c,mat):
   put('Garden edge',(a+b)/2,z+h/2,(abs(a-b)+.035,h,w),c,mat,(b-a)/abs(b-a),CanCollide=False)
  # bhc05: segmented yellow culms and open sprays above a dense lower border.
  scene=Site(put,parts,0j)
  def bed(q,r):
   tuft(scene,*xy(q),.056,rng,r*1.27)
+ def blade(a,b,d,w,c):
+  leaf=scene.rod('Leaf',a,b,d,c,'SmoothPlastic',False,w)
+  leaf['Children']=[dict(ClassName='SpecialMesh',Name='Form',Properties=dict(MeshType='Sphere'))]
  def bamboo(q):
   for j in range(8):
    u=polar(j*2.4+rng.uniform(-.29,.29))
@@ -46,8 +46,8 @@ def garden(put,parts,fill,site,pond):
      b=root+f*v
      tip=b+v*polar((1 if m%2 else -1)*(.92-.09*m))*rng.uniform(.32,.61)
      z=t*h+.31*f
-     scene.rod('Bamboo leaf',(*xy(b),z),(*xy(tip),z+rng.uniform(-.26,.11)),.023,
-               rng.choice(['839835','597c36','9da744','648439']),'LeafyGrass',False,.091)
+     blade((*xy(b),z),(*xy(tip),z+rng.uniform(-.26,.11)),.029,.109,
+               rng.choice(['98ab42','769137','b1b752','799a49']))
  def bench(x,y,s):
   for j in range(5):F('Slat',x,y+j*.12*s,.47,2.37,.105,.069,'42453d','Metal')
   for j in range(3):F('Back rail',x,y-.05*s,.66+.135*j,2.37,.075,.117,'393e39','Metal')
@@ -99,11 +99,37 @@ def garden(put,parts,fill,site,pond):
   x,y=rim.interpolate(i/54,normalized=True).coords[0]
   rock(x,y,-.11,rng.uniform(.32,.63),rng.choice(['887765','776e5e','afa798']))
   if i%5==0:bed(complex(x,y),.67)
+ # Densify the lower banks while keeping the crossing and path clear.
+ bank=random.Random(158)
+ for i in range(72):
+  q=complex(*creek.interpolate(bank.random(),normalized=True).coords[0])+bank.choice([-1,1])*bank.uniform(.68,1.74)
+  a=Point(*xy(q))
+  if not site.contains(a) or path.distance(a)<2.42 or creek.distance(a)<.63:continue
+  if i%3==0:shrub(scene,*xy(q),bank,bank.uniform(.53,1.13))
+  else:tuft(scene,*xy(q),.057,bank,bank.uniform(.46,.93))
+ for x,y in [(-193,17.3),(-189.2,19.43),(-191.4,24.67),(-184.9,19.35),(-170.8,19.6),(-166.1,18.9)]:
+  for j in range(5):
+   q=complex(x,y)+polar(j*2.4)*(.16*j)
+   if path.distance(Point(*xy(q)))<2.32:continue
+   for k in range(11):
+    u=polar(k*2.4)
+    blade((*xy(q+u*.035),.117),(*xy(q+u*bank.uniform(.22,.43)),bank.uniform(.21,.44)),
+          .043,.14,bank.choice(['bd5037','ca6944','a44837','e48550','893b31']))
  for j in range(11):
   x=-168.75+rng.uniform(-1.26,1.55);y=18.65+rng.uniform(-.81,.76)
   v=cmath.exp(j*1.8j);c=['f7a236','ed6327',white][j%3]
-  beam(complex(x,y),.068,complex(x,y)+v*.41,.068,.049,.11,c,'SmoothPlastic')
-  for k in [-1,1]:beam(complex(x,y),.07,complex(x,y)-v*(.14+k*.074j),.07,.032,.055,white,'SmoothPlastic')
+  fish=scene.child(x,y,v)
+  other=white if j%3!=2 else 'd75d27'
+  def koi(a,b,z,l,d,h,color,theta=0):
+   fish.ball('Koi',a,b,z,l,d,h,color,'SmoothPlastic',axis=polar(theta),CastShadow=False)
+  koi(.11,0,.059,.389,.119,.085,c)
+  koi(-.068,0,.055,.222,.061,.059,c)
+  koi(.197,.004,.087,.09,.084,.028,other)
+  koi(.072,-.012,.091,.073,.061,.025,other)
+  for side in (-1,1):
+   koi(-.183,side*.025,.056,.123,.043,.022,other,-side*.48)
+   koi(.127,side*.068,.059,.089,.044,.016,c,-side*.72)
+   koi(.239,side*.034,.077,.019,.016,.017,'342d23')
  for j in range(3):
   for i in range(4):rock(-169.83+.46*i,16.38+j*.17,.31*j,.65,'726657')
   F('Cascade',-169.1,16.97-.13*j,.08+.27*j,.74,.18,.33,'9abec2','Glass',Transparency=.23)
@@ -112,6 +138,24 @@ def garden(put,parts,fill,site,pond):
   F('Diffuser',x,26,.89,.17,.17,.19,'ffe9bb','Neon')
  sign('MEDITATION GARDEN',-210.73,23.31,.85,3.52,True)
  for x in [-212,-209.5]:F('Sign post',x,23.31,.04,.119,.119,.92,bronze,'Metal')
+
+def glazing(put,parts,q,u,width):
+ # Dark divided glazing uses 95.jpg as a palette reference. Garden bay
+ # subdivisions are estimates. Keep the original wall and collision plane.
+ pane=parts[-1]
+ assert pane['Name']=='Glazing'
+ pane['Properties'].update(Color=[.142,.211,.234],Reflectance=.089)
+ window=Site(put,parts,q,u)
+ bays=max(1,round(width/1.12))
+ for i in range(bays+1):
+  x=width*(i/bays-.5)
+  window.box('Bronze jamb',x,0,1.218,.069,.437,1.72,'393735','Metal')
+ for z in (1.237,2.418,2.877):
+  window.box('Bronze sash',0,0,z,width+.065,.423,.057,'403d39','Metal')
+ window.box('Head flashing',0,0,2.934,width+.137,.47,.053,'887b68','Metal')
+ for i in range(bays):
+  x=width*((i+.5)/bays-.5)
+  window.box('Transom glass',x,0,2.476,width/bays-.072,.352,.394,'425860','Glass',Reflectance=.108)
 
 def lobby(put,parts):
  p,F,frame,door,art,sofa,plant,sign,light=joinery(put,parts,-224+31.3j,1,0)

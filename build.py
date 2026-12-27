@@ -420,6 +420,7 @@ for i,(tags,g) in B.items():
     if f==0 and cut and any(abs(complex(d.x,d.y)-q)<width/2+1.46 for d in entry):continue
     if f==0 and k=='137':continue
     part('Glazing',q,2.05+3.7*f,(width,.85 if k=='40' else 1.65,.45 if k in ('91','132') else .33),'355b6b','Glass',u)
+    if k=='95' and width>.74:honors.glazing(part,parts,q,u,width)
     if not k and width>2:
      part('Window sill',q,1.175+3.7*f,(width+.17,.118,.5),'dfd5bc','Concrete',u,CanCollide=False)
      part('Center bar',q,2.05+3.7*f,(.092,1.67,.38),'8c8377','Metal',u,CanCollide=False)
