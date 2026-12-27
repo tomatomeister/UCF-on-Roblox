@@ -49,6 +49,69 @@ def court(put,parts):
   for j in range(4):
    f('Print line',-1.876,-.305,z+.033+j*.048,.301 if j<3 else .216,.017,.015,'93908a')
 
+ porch(put,parts)
+
+def porch(put,parts):
+ # TowerMove2 and TowerMove3: warm rendered returns, deep joints, dark
+ # metal trim and low clipped hedges. Spacing estimated from the pier bay.
+ from commons_geometry import Site,xy
+ from tower_court import shrub
+ from plaza_landscape import tuft
+ from random import Random
+ s=Site(put,parts,O,U)
+ rng=Random(13271)
+ dark='3d3732'
+ # Carry the sign on a recessed fascia and wrap it onto the two returns.
+ s.box('Sign backing',0,-3.462,3.104,6.746,.094,.743,'364547','Metal')
+ for z in (3.105,3.802):
+  s.box('Sign frame',0,-3.559,z,6.735,.105,.044,'a99a7d','Metal')
+ s.box('Canopy fascia',0,-3.486,3.263,10.947,.044,.333,'39726a','Metal')
+ s.box('Drip trim',0,-3.519,3.578,10.994,.082,.053,'90b2a3','Metal')
+ for side in (-1,1):
+  s.box('Sign frame',side*3.333,-3.549,3.121,.066,.081,.709,'a99a7d','Metal')
+  s.box('Soffit return',side*5.437,-1.727,3.263,.083,3.54,.35,'39726a','Metal')
+  for z in (.517,2.613):
+   s.box('Recess',side*3.119,-.248,z,3.412,.034,.036,'453d33')
+   s.box('Reveal lip',side*3.119,-.271,z+.036,3.412,.081,.025,'b8a591')
+  for x in (2.611,3.623):
+   s.box('Render joint',side*x,-.244,.56,.026,.026,2.056,'605244')
+  s.box('Lower reveal',side*3.068,-.256,.154,3.32,.068,.125,'584c3d')
+  for x in (3.884,4.116):
+   s.box('Lantern stile',side*x,-.583,2.302,.031,.036,.713,dark,'Metal')
+  for z in (2.369,2.939):
+   s.box('Lantern rail',side*4,-.582,z,.339,.046,.038,dark,'Metal')
+  x=side*4.62
+  for z,w,h,col in [(.608,1.015,.092,'caba9f'),(.698,.763,.049,'5d5143'),(3.06,.696,.057,'514638')]:
+   s.box('Cut stone course',x,-2.92,z,w,w,h,col)
+  for z in (1.473,2.265):
+   s.box('Pier shadow line',x,-2.92,z,.657,.657,.024,'4c443b')
+  # Layered foreground behind the low courtyard wall.
+  for i in range(10):
+   shrub(s,side*(5.24+.526*(i%2)),-.54-.487*(i//2),rng,rng.uniform(.81,1.17))
+  for i in range(15):
+   q=complex(side*(6.21+i*.239),-2.29+.41*i/14)
+   shrub(s,*xy(q),rng,.82+rng.uniform(-.09,.06))
+   if i%2==0:tuft(s,q.real,q.imag-.45,.1,rng,rng.uniform(.39,.71))
+  # Paired recessed fins and deeper returns around the six dark bands.
+  s.box('Bay shadow',side*2.325,-.503,3.69,.135,.189,20.658,'534537')
+  s.box('Bay return',side*2.51,-.516,3.69,.257,.294,20.678,'a49179')
+  s.box('Bay edge',side*2.412,-.653,3.68,.073,.068,20.71,'ddd1b8')
+  for i in range(6):
+   z=4.75+3.7*i
+   s.box('Panel joint',side*3.52,-.329,z-.258,1.772,.056,.028,'594c3d')
+   s.box('Canopy seam',side*(.21+i*.59),-1.891,7.264,.032,3.026,.022,'244e47','Metal')
+  s.box('Canopy side trim',side*4.773,-1.839,7.182,.124,3.281,.312,'285c52','Metal')
+  s.box('Lower clevis',side*3.3,-3.106,7.492,.182,.214,.226,'8c9385','Metal')
+ for i in range(6):
+  z=4.75+3.7*i
+  s.box('Shadow head',0,-.494,z+(1.293 if i==5 else 1.72),4.5,.17,.084,'534f44','Metal')
+  s.box('Sill flashing',0,-.586,z-.079,4.56,.095,.054,'b9b6a7','Metal')
+ # Ribbed entry mat sits above the existing pavers, outside the sliding track.
+ s.box('Threshold border',0,-1.003,.149,2.692,1.369,.021,'55554c','Metal')
+ s.box('Recessed mat',0,-1.003,.167,2.622,1.304,.019,'373a37','Fabric')
+ for i in range(17):
+  s.box('Mat rib',0,-.402-.075*i,.182,2.581,.019,.016,'52544c','Fabric')
+
 def selector(put,parts,h,f):
  # Functional destination controls are illustrative. No floor-specific residents.
  from details import kit

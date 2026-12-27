@@ -327,12 +327,12 @@ return function(campus,preview)
  end
  local buildings=campus:FindFirstChild("Buildings")
  if buildings then
+  local planted={a308490448=true,a308490548=true,a315870026=true}
   local function watch(model)
-   if model.Name=="a308490448" then bind(model,true) end
+   if planted[model.Name] then bind(model,true) end
   end
   if not preview then buildings.ChildAdded:Connect(watch) end
-  local honors=buildings:FindFirstChild("a308490448")
-  if honors then watch(honors) end
+  for _,model in buildings:GetChildren() do watch(model) end
  end
  if preview then apply() end
  return status

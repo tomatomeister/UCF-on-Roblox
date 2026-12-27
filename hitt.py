@@ -85,7 +85,12 @@ def shell(put,parts,a,b,g,entry):
    x=openings[0]
    s.box('Projecting portal',x,1.497,3.219,7.45,3.14,.285,'8c8b86','Metal')
    s.box('Portal lip',x,3.075,3.421,7.65,.131,.091,'c8cdc4','Metal')
-   s.label('Entrance letters','John C. Hitt Library',x,3.179,3.483,6.98,.596,'f2ede4')
+   s.box('Letter support',x,3.072,3.466,6.974,.066,.055,'798184','Metal')
+   s.label('Entrance letters','John C. Hitt Library',x,3.179,3.487,6.98,.596,'fffaf0')
+   for dx in (-3.58,-2.39,-1.19,0,1.19,2.39,3.58):
+    s.box('Aluminum soffit joint',x+dx,1.532,3.207,.025,2.971,.018,'565e5e','Metal')
+   for dx in (-3.69,3.69):
+    s.box('Canopy return',x+dx,1.532,3.226,.112,3.081,.277,'c4cbcb','Metal')
    for side in (-1,1):
     s.box('Portal post',x+side*2.1,.186,.11,.16,.216,3.13,'c4c8c3','Metal')
    for dx in [-2.865,0,2.865]:s.cylinder('Portal lamp',x+dx,2.34,3.169,.262,.052,'fff4d4','Neon')
@@ -244,6 +249,50 @@ def legacy(put,parts):
  for z in (.519,1.054):
   t.rod('Stainless rail',(-2.113,1.617,z),(-2.113,7.068,z),.064,'a8aeb0','Metal',solid=True)
  t.box('Return paving',-3.449,.358,.021,5.094,2.434,.11,'b39682','Pavement',solid=True)
+
+ north_border(t)
+
+def north_border(t):
+ # Local y follows w1366341835 outward. Planting is illustrative within
+ # the two grass wedges between the archive, approach and diagonal walk.
+ from tower_court import shrub
+ from plaza_landscape import tuft
+ from florida import tree
+ rng=Random(21311)
+ for side in (-1,1):
+  t.box('Soldier course',side*2.097,4.65,.118,.289,5.58,.018,'915e48','Brick')
+  t.box('Paver edge',side*1.932,4.65,.12,.046,5.58,.019,'cfb798','Concrete')
+  for j in range(21):
+   t.box('Mortar',side*2.097,1.948+j*.268,.123,.284,.016,.016,'bba087','Concrete')
+ # The seat of the sloped rail is carried by stainless base plates.
+ for j in range(5):
+  t.cylinder('Rail shoe',-2.113,1.825+j*1.247,.138,.156,.037,'858d90')
+ for y in (1.61,7.07):
+  t.rod('Rail return',(-2.113,y,.52),(-2.113,y,1.053),.063,'a8aeb0')
+ # Stagger the deep shrub layer, grasses, and small shade trees.
+ for x,y,h,w,name in [(-7.25,4.36,7.95,7.65,'Magnolia2'),(-4.29,7.14,5.65,4.41,'Myrtle2'),
+                       (5.59,5.62,6.77,4.48,'Myrtle1'),(4.83,11.1,5.72,3.71,'Myrtle2')]:
+  start=len(t.parts)
+  tree(t.child(x,y,polar(y)),h,w,name,round(y*103))
+  for obj in t.parts[start:]:
+   if obj['Properties'].get('CanCollide'):
+    obj['Properties'].update(CanCollide=False,CanQuery=False,CanTouch=False)
+ # Front and back splines leave more than half a metre to the pavement.
+ for a,b,c,d in [(3.04+2.71j,3.05+7.6j,7.42+2.29j,6.22+7.9j),
+                 (3.4+7.63j,4.32+12.3j,6.19+7.95j,5.26+12.62j),
+                 (-2.98+2.71j,-3.04+7.84j,-8.98+3.21j,-8.7+5.46j)]:
+  for i in range(5):
+   f=i/4
+   l=a+(b-a)*f
+   r=c+(d-c)*f
+   n=max(2,round(abs(l-r)/.87))
+   for j in range(n+1):
+    v=l+(r-l)*j/n+polar(rng.random()*6.28)*rng.uniform(.04,.28)
+    if j==0 or rng.random()<.24:tuft(t,*xy(v),.049,rng,rng.uniform(.47,.89))
+    else:shrub(t,*xy(v),rng,rng.uniform(.61,1.18))
+ # Keep a low arching border along the brick wing and clear the door.
+ for j in range(11):
+  shrub(t,7.65-.117*j,1.65+j*.862,rng,rng.uniform(.86,1.28))
 
 def skylight():
  v=polar(14*pi/180)
