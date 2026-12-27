@@ -2,30 +2,52 @@
 import math,random,cmath
 from shapely.geometry import Point,LineString
 from residence import joinery,oak,ivory,bronze,white,graphite
-from details import pair,palm,kit
+from details import pair,kit
+from commons_geometry import Site,xy,polar
+from tower_court import shrub
+from plaza_landscape import tuft
+import florida
 WEST=-229.754642+31.333678j
 def garden(put,parts,fill,site,pond):
  rng=random.Random(95)
  p,F,_,_,_,_,_,sign,_=joinery(put,parts,0j,1,0)
  def rock(x,y,z,r,c):
-  F('Stone',x,y,z,r,r,r,c,'Slate',Shape='Ball')
+  flat=r<.25
+  scene.ball('Stone',x,y,.107 if flat else z+r*.39,r*1.14,r*rng.uniform(.72,.95),
+             .044 if flat else r*.64,c,'Slate',axis=polar(rng.random()*math.pi))
  def beam(a,h,b,k,w,d,c,mat='Wood'):
   u=(b-a)/abs(b-a);L=math.hypot(abs(b-a),k-h);v=abs(b-a)/L;s=(k-h)/L
   put('Stem',(a+b)/2,(k+h)/2,(L,w,d),c,mat,rot=[u.real*v,-u.real*s,u.imag,s,v,0,-u.imag*v,u.imag*s,u.real],CanCollide=False)
  def edge(a,b,z,w,h,c,mat):
   put('Garden edge',(a+b)/2,z+h/2,(abs(a-b)+.035,h,w),c,mat,(b-a)/abs(b-a),CanCollide=False)
+ # bhc05: segmented yellow culms and open sprays above a dense lower border.
+ scene=Site(put,parts,0j)
  def bed(q,r):
-  for j in range(10):
-   u=cmath.exp(2.4j*j);a=q+u*r*.23
-   beam(a,.17,q+u*r,.32+rng.random()*r,.08,.185,rng.choice(['789447','919f46','446735','70843c']),'Grass')
+  tuft(scene,*xy(q),.056,rng,r*1.27)
  def bamboo(q):
-  for j in range(7):
-   t=cmath.exp(2.4j*j);a=q+.32*t;b=a+t*rng.uniform(.32,1.25);h=rng.uniform(3.4,6.6)
-   beam(a,0,b,h,.078,.083,rng.choice(['bfa34f','a99142','a9a158']))
-   for i in range(4):
-    c=b-(b-a)*.064*i
-    beam(c,h*(1-.064*i),c+cmath.exp(2.2j*i+j*1j)*.9,h*(1-.064*i)+.32,.11,.38,'698536','Grass')
-  F('Bamboo crown',q.real,q.imag,4.15,2.64,2.67,2.64,'577634','Grass',Shape='Ball',Transparency=.18)
+  for j in range(8):
+   u=polar(j*2.4+rng.uniform(-.29,.29))
+   a=q+u*rng.uniform(.13,.52)
+   lean=u*rng.uniform(.45,1.48)+.35j
+   h=rng.uniform(3.8,6.9)
+   d=rng.uniform(.054,.098)
+   def stem(t):return (*xy(a+lean*t),t*h)
+   scene.rod('Golden bamboo',stem(0),stem(1),d,rng.choice(['dbad4a','b89538','c38b34','a59a45']),'Wood')
+   for k in range(1,int(h/.46)):
+    f=k*.46/h
+    scene.rod('Node',stem(f),stem(f+.004),1.19*d,'947434','Wood')
+   for k in range(4):
+    t=1-.129*k
+    v=polar(2.4*k+1.63*j)*rng.uniform(.62,1.02)
+    root=a+lean*t
+    scene.rod('Spray',stem(t),(*xy(root+v),t*h+.31),.024,'808439','Wood')
+    for m in range(6):
+     f=.26+.144*m
+     b=root+f*v
+     tip=b+v*polar((1 if m%2 else -1)*(.92-.09*m))*rng.uniform(.32,.61)
+     z=t*h+.31*f
+     scene.rod('Bamboo leaf',(*xy(b),z),(*xy(tip),z+rng.uniform(-.26,.11)),.023,
+               rng.choice(['839835','597c36','9da744','648439']),'LeafyGrass',False,.091)
  def bench(x,y,s):
   for j in range(5):F('Slat',x,y+j*.12*s,.47,2.37,.105,.069,'42453d','Metal')
   for j in range(3):F('Back rail',x,y-.05*s,.66+.135*j,2.37,.075,.117,'393e39','Metal')
@@ -37,7 +59,15 @@ def garden(put,parts,fill,site,pond):
  curve=[(-212,26),(-208,24.6),(-205,22),(-201,20),(-196,19.6),(-191,21.8),(-187,23),(-183,22.5),(-178,20),(-175,20.5),(-173,22.3),(-169,23.6),(-164,25.8)]
  path=LineString(curve)
  paving=path.buffer(2.16,quad_segs=5).intersection(site).difference(pond.buffer(.58))
- fill(paving,.098,.068,'cbbca6','Pavement',.12)
+ fill(paving,.098,.068,'c8baa8','Concrete',.12)
+ for i in range(1,int(path.length/2.6)):
+  t=i*2.6
+  q=complex(*path.interpolate(t).coords[0])
+  n=complex(*path.interpolate(t+.2).coords[0])-complex(*path.interpolate(t-.2).coords[0])
+  n=2.14j*n/abs(n)
+  joint=LineString([xy(q-n),xy(q+n)]).intersection(paving)
+  if joint.geom_type=='LineString' and joint.length>.1:
+   edge(complex(*joint.coords[0]),complex(*joint.coords[-1]),.082,.022,.019,'857968','Concrete')
  fill(site.difference(paving.union(pond.buffer(.04))),.056,.056,'53673b','Grass',.17)
  for x in [-204,-199,-194,-189,-184,-179,-174,-169,-164]:
   q=complex(x,14.52)
@@ -46,17 +76,14 @@ def garden(put,parts,fill,site,pond):
   F('Brick pier',x,14.52,0,.49,.49,1.89,'794732','Brick')
   F('Cap',x,14.52,1.88,.61,.61,.14,'dbceaf','Concrete')
  for x in [-205,-198,-192,-188,-182,-175,-165]:bamboo(complex(x,15.45))
- for x,y in [(-204,25.5),(-197,24.36),(-185,18),(-174,25.4)]:palm(put,complex(x,y),5.8)
+ for i,(x,y) in enumerate([(-204,25.5),(-197,24.36),(-185,18),(-174,25.4)]):
+  florida.tree(scene.child(x,y,polar(i*1.73)),6.4+.44*i,4.7,'Fan'+str(i%2+1),950+i)
  for x,y,s in [(-203,23.48,-1),(-196,21.47,-1),(-187,21.13,1),(-179,22.53,-1),(-169,25.42,-1)]:bench(x,y,s)
- for i in range(130):
+ for i in range(225):
   q=complex(rng.uniform(-207,-164),rng.uniform(15.5,25.74))
   a=Point(*pair(q))
-  if path.distance(a)<2.55 or pond.distance(a)<.43:continue
-  bed(q,rng.uniform(.32,.86))
-  if i%3==0:
-   for j in range(4):
-    v=q+.21*cmath.exp(j*2.4j)
-    F('Bloom',v.real,v.imag,.55,.18,.18,.18,['c96750','f5af63','e2c883'][i%5%3],'SmoothPlastic',Shape='Ball')
+  if path.distance(a)<2.46 or pond.distance(a)<.39 or not site.contains(a):continue
+  bed(q,rng.uniform(.36,.89))
  # Broad pebble inlay crosses the walk, narrow dry creek through planting.
  creek=LineString([(-191,15),(-191.8,17),(-190.7,19),(-189.1,20.8),(-188.6,22.4),(-189.2,24),(-191,25.5),(-191.4,26.9)])
  fill(creek.buffer(.52),.115,.045,'77695c','Pebble',.09)
@@ -145,18 +172,24 @@ def court(put,parts,fill,g):
 
 def planting(put,parts):
  rng=random.Random(8095)
- _,F,*_=joinery(put,parts,0j,1,0)
+ scene=Site(put,parts,0j)
  for x,y,r in [(-204,17.3,1.9),(-199,16.7,1.4),(-196,24.6,1.17),(-186,17.5,2.03),(-181,16.5,1.6),(-176,16.8,1.12),(-173.7,24.8,1.15),(-165,23,1.1)]:
-  for i in range(17):
-   v=cmath.exp(i*2.4j)*r*math.sqrt(i/17)
-   w=rng.uniform(.48,.93)
-   F('Broadleaf',x+v.real,y+v.imag,.08,w,w,w,['455939','687b34','4d6834','809147'][i%4],'Grass',Shape='Ball')
-   if i%3==0:
-    for j in range(3):
-     F('Blossom',x+v.real+.17*math.sin(j*2),y+v.imag+.17*math.cos(j*2),w*.89,.168,.168,.168,['e09272','cc6a64','e6b35e'][j],'SmoothPlastic',Shape='Ball')
- for x,y in [(-202,16),(-187,16),(-172.8,16.4)]:
-  F('Bark',x,y,0,.35,.35,4.8,'705442','Wood')
-  for j in range(12):
-   u=cmath.exp(j*2.4j)
-   h=4.16+.18*j
-   F('Shade canopy',x+2*u.real,y+2*u.imag,h,3.25,3.25,3.25,['3e6032','547439','718d47'][j%3],'Grass',Shape='Ball')
+  for i in range(13):
+   q=complex(x,y)+polar(i*2.4)*r*math.sqrt(i/13)
+   w=rng.uniform(.63,1.05)*(1.48 if i<4 else .79)
+   shrub(scene,*xy(q),rng,w)
+   if i in (6,9,11):
+    # Low drifts of coral and russet leaves around the outer edge.
+    for j in range(13):
+     u=polar(j*2.4)
+     a=q+u*.14
+     scene.rod('Copperleaf',(*xy(a),.12),(*xy(a+u*rng.uniform(.17,.35)),rng.uniform(.37,.64)),
+               .034,rng.choice(['9f4337','c46943','d3835b','832f29']),'LeafyGrass',False,.098)
+ for i,(x,y,h,w,name) in enumerate([(-202,16,8.2,8,'Magnolia1'),(-194,16.1,6.2,5.6,'Myrtle1'),
+                                  (-187,16,9.4,8.6,'Magnolia2'),(-179,16,6.8,6.2,'Myrtle2'),
+                                  (-172.8,16.4,8.7,7.4,'Magnolia1')]):
+  start=len(parts)
+  florida.tree(scene.child(x,y,polar(i*2.1)),h,w,name,813+i)
+  for obj in parts[start:]:
+   if obj['Properties'].get('CanCollide'):
+    obj['Properties'].update(CanCollide=False,CanTouch=False,CanQuery=False)

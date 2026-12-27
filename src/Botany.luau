@@ -309,11 +309,10 @@ return function(campus,preview)
    if not busy and not preview then busy=true task.defer(apply) end
   end
  end
- for _,key in {"Botanical","Promenade","Landscape","KnightsPlaza","TowerCourt","UnionGrounds"} do
-  local folder=campus:WaitForChild(key)
+ local function bind(folder,detailed)
   if not preview then
    folder.ChildAdded:Connect(added)
-   if key=="Botanical" or key=="KnightsPlaza" or key=="TowerCourt" or key=="UnionGrounds" then
+   if detailed then
     folder.DescendantAdded:Connect(function(p)
      if p.Name=="Foliage detail" or not p:IsA("BasePart") then return end
      local a=p.Parent
@@ -322,6 +321,18 @@ return function(campus,preview)
    end
   end
   for _,v in folder:GetChildren() do added(v) end
+ end
+ for _,key in {"Botanical","Promenade","Landscape","KnightsPlaza","TowerCourt","UnionGrounds"} do
+  bind(campus:WaitForChild(key),key~="Promenade" and key~="Landscape")
+ end
+ local buildings=campus:FindFirstChild("Buildings")
+ if buildings then
+  local function watch(model)
+   if model.Name=="a308490448" then bind(model,true) end
+  end
+  if not preview then buildings.ChildAdded:Connect(watch) end
+  local honors=buildings:FindFirstChild("a308490448")
+  if honors then watch(honors) end
  end
  if preview then apply() end
  return status
