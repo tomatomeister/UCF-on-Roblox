@@ -497,9 +497,9 @@ def dining(s):
 
 def furnishings(s):
  from union_gardens import bench
- from union_space import planter
- for x in (10.8,31.4,52.36,67.43):
-  planter(s,x,17.961,.149,.686,1.857,'b17350')
+ from union_space import broadleaf
+ for j,x in enumerate((10.8,31.4,52.36,67.43)):
+  broadleaf(s,x,17.961,.149,.628,2.818+.269*(j%3),'ae7355',24+j,solid=True)
  for x,y,d in [(7.67,21.451,-1),(12.46,21.451,-1),(47.37,21.51,-1),(55.32,21.51,-1),(58.2,11.48,1),(62.43,11.48,1)]:
   t=s.child(x,y,d)
   bench(t)

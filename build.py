@@ -353,6 +353,7 @@ for i,(tags,g) in B.items():
    else:
     part('Upper atrium',p,(height+11.1)/2,(L,height-11.1,.34),'ead7ae','Concrete',u)
    continue
+  if k=='95' and honors.west_side(part,parts,a,b):continue
   if k=='132' and tower_shell.edge(part,parts,a,b,g,holes):continue
   if k=='132' and residence.wall_span(a,b):
    residence.frontage(part,parts,a,b)
@@ -446,11 +447,11 @@ for i,(tags,g) in B.items():
   if k=="137" and d in shops:landmarks.shop(part,parts,q,u,shops[d])
   part('Sliding entry',q,1.55,(2.43,2.99,.14),'315461','Glass',u,Transparency=.35)
   parts[-1]['Children']=[dict(ClassName='ProximityPrompt',Name='Open',Properties=dict(ActionText='Open',ObjectText=('BHC • Garden' if q.real>-220 else 'BHC • Main entrance') if k=='95' else shops.get(d,name),MaxActivationDistance=14,RequiresLineOfSight=False))]
-  if k=='132' and abs(q-residence.O)<.5:arrival122.glass(part,parts,parts[-1],q,u)
+  if (k=='132' and abs(q-residence.O)<.5) or (k=='95' and q.real<-220):arrival122.glass(part,parts,parts[-1],q,u)
   if k=='50':arena_shell.hardware(part,parts,parts[-1],q,u)
   if k=='52':student_union.doors(part,parts,parts[-1],q,u)
   for x in (-1.29,1.29):part('Jamb',q+u*x,1.53,(.11,3.05,.42),'28373c','Metal',u)
-  if k in ('1','2','50','52') or k=='132' and (d in shops or abs(tower_shell.loc(q).real)>40):continue
+  if (k=='95' and q.real<-220) or k in ('1','2','50','52') or k=='132' and (d in shops or abs(tower_shell.loc(q).real)>40):continue
   part('Transom',q-.78j*u,3.32,(4.6,.2,2.3),'508677','Metal',u)
   if k=='95':
    if q.real>-220:details.kit(part,parts,q,u)[1]('GARDEN',0,-1.96,3.12,2.64)

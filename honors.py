@@ -176,6 +176,117 @@ def lobby(put,parts):
   for y in [-3,2]:light(x,y,3.38)
  sign('GARDEN   →',7.45,-1.92,2.51,2.8,True)
 
+def west_side(put,parts,a,b):
+ # West court faces the long south wall of the projecting north wing.
+ # Leave the measured threshold and the wall ends on their original lines.
+ mid=(a+b)/2
+ length=abs(b-a)
+ if not (mid.real<-229 and 32.41<mid.imag<32.73 and length>12):return False
+ s=Site(put,parts,mid,(b-a)/length if b.real>a.real else (a-b)/length)
+ start=-length/2
+ # Brick display wall and a pair of full-height reading bays.
+ def wall(x,z,w,h):
+  s.box('West masonry',x,0,z,w,.283,h,'88503b','Brick',solid=True)
+ wall(0,3.23,length+.077,1.38)
+ wall(0,0,length+.077,.394)
+ wall(start+2.53,.394,5.06,2.836)
+ s.box('Stone cap',0,0,4.401,length+.153,.459,.308,'cac0a9')
+ s.box('Bronze fascia',0,-.193,4.324,length+.14,.177,.102,'554539','Metal')
+ for off in [5.335,9.169,length-.248]:
+  wall(start+off,.387,.514,2.849)
+ for l,r in [(5.57,8.924),(9.411,length-.461)]:
+  x=start+(l+r)/2
+  s.box('Library light',x,0,.391,r-l,.123,2.851,'415957','Glass',Transparency=.473,Reflectance=.109,solid=True)
+  for j in range(4):
+   s.box('Steel stile',start+l+(r-l)*j/3,0,.334,.068,.231,2.906,'302c26','Metal')
+  for z in (.379,1.125,2.668,3.16):
+   s.box('West crossbar',x,0,z,r-l,.243,.073,'353530','Metal')
+  s.box('Sill',x,-.061,.324,r-l+.143,.41,.087,'cfc3ab')
+  s.box('Window shade',x,.156,2.846,r-l,.053,.311,'d6c7b4','Fabric')
+ # Warm wall-mounted identification and bronze roundel on the solid panel.
+ x=start+2.513
+ s.rod('Cast roundel',(x,-.141,2.52),(x,-.202,2.52),1.261,'725632')
+ s.rod('Gold face',(x,-.202,2.52),(x,-.224,2.52),1.191,'b38a48')
+ s.rod('Patina',(x,-.224,2.52),(x,-.251,2.52),1.076,'604c35')
+ s.label('Initials','UCF',x,-.281,2.522,.916,.48,'efd48b',face='Back')
+ s.label('College lettering','BURNETT HONORS COLLEGE',x,-.197,1.509,4.477,.302,'ebd19c',face='Back')
+ s.box('Name rule',x,-.177,1.248,4.373,.047,.036,'b99352','Metal')
+ # Daylit seating beyond the windows. Existing door and interior remain usable.
+ from union_dining import cafe_table
+ for j in (6.84,11.12):
+  cafe_table(s.child(0,0,z=.149),start+j,2.414,polar(j))
+  lamp=s.cylinder('Reading lamp',start+j,2.414,3.969,.371,.185,'ffefce','Neon')
+  lamp['Children']=[dict(ClassName='PointLight',Name='Reading light',Properties=dict(Brightness=.55,Range=18,Color=[1,.902,.758]))]
+ s.box('North display wall',start+7.21,5.213,.159,12.12,.188,4.189,'dfd5be')
+ for i in range(4):
+  t=s.child(start+3.21+i*2.612,5.064)
+  t.box('Framed print',0,0,1.392,1.673,.071,1.417,'674634','Wood')
+  t.box('Gallery mount',0,-.039,1.437,1.591,.026,1.321,ivory)
+  for k,c in enumerate(('4d7264','a7ae81','d8ab65','9cb8b9')):
+   t.box('Study landscape',0,-.073,1.591+.249*k,1.264,.026,.246,c)
+ return True
+
+def west_canopy(put,parts,fill):
+ # Profile informed by the circular porch, battered timber outriggers and
+ # capped piers in references/95.jpg. Fit to the mapped vestibule opening.
+ s=Site(put,parts,WEST,-1j)
+ cx=1.62
+ def front(x):
+  return -2.86-math.sqrt(4.667**2-(x-cx)**2)
+ edge=[complex(cx+i*.219,front(cx+i*.219)) for i in range(-12,19)]
+ def patch(points,z,h,c,m):
+  from shapely.geometry import Polygon
+  start=len(parts)
+  fill(Polygon([xy(s.loc(*xy(v))) for v in points]),z,h,c,m,.012)
+  for obj in parts[start:]:
+   obj['Name']='Porch soffit'
+   obj['Properties'].update(CanCollide=False,CanTouch=False,CanQuery=False)
+ # Fill to the two actual wall lines. No solid cap across the door trigger.
+ patch([*edge,complex(edge[-1].real,-4.35),1.63-4.35j,1.63+.08j,complex(edge[0].real,.08)],4.297,.807,'ede0c2','Concrete')
+ for a,b in zip(edge,edge[1:]):
+  t=s.child(*xy((a+b)/2),(b-a)/abs(b-a))
+  w=abs(a-b)+.017
+  for z,y,d,h,c,m in [(3.461,0,.261,.127,'533d32','Wood'),(3.585,0,.196,.811,'855342','Brick'),
+                      (4.386,0,.265,.083,'beaa8a','Concrete'),(4.466,-.026,.302,.084,'54483a','Metal')]:
+   t.box('Curved entrance',0,y,z,w,d,h,c,m)
+ # Roof outriggers, tapered supports and stone plinths. Maintain wheelchair
+ # width about the main axis. The pergola ends remain clear of the path.
+ for i,x in enumerate([-.838,1.822,4.855]):
+  y=front(x)
+  s.box('Brick plinth',x,y,.137,.587,.59,.803,'834e38','Brick')
+  s.box('Cut cap',x,y,.923,.713,.719,.116,'d4c5a8')
+  s.box('Timber shoe',x,y,1.031,.354,.35,.204,'403831','Metal')
+  s.box('Porch column',x,y,1.183,.226,.246,2.285,'745336','Wood')
+  s.rod('Angled brace',(x,y,1.277),(x,y-1.084,3.705),.161,'775336','Wood',False,.247)
+  s.box('Rafter tail',x,y-.029,3.296,.226,2.915,.234,'906b45','Wood')
+  s.box('Wood end',x,y-1.497,3.274,.251,.051,.265,'66452c','Wood')
+  for z in (1.354,3.381):
+   s.rod('Bronze stud',(x-.135,y,z),(x+.135,y,z),.049,'735e40')
+ for j in range(3):
+  pts=[complex(x,front(x)-.37-.381*j) for x in (-.911,.476,1.821,3.071,4.974)]
+  for a,b in zip(pts,pts[1:]):
+   s.box('Pergola rail',*xy((a+b)/2),3.687,abs(a-b)+.125,.132,.161,'896543','Wood',axis=(b-a)/abs(b-a))
+ for y in (-.771,-2.239,-4.358,-6.388):
+  lamp=s.cylinder('Recessed porch light',.273,y,3.445,.202,.052,'fff4d8','Neon')
+  if y in (-.771,-4.358):lamp['Children']=[dict(ClassName='PointLight',Name='Downlight',Properties=dict(Brightness=.49,Range=14,Color=[1,.891,.727]))]
+ s.box('Door head',0,-.164,3.01,2.572,.237,.421,'3b3933','Metal')
+ s.label('Lobby name','BURNETT HONORS COLLEGE',0,-.304,3.214,2.381,.18,'eee4c9',face='Back')
+ s.box('Threshold mat',0,-.988,.15,2.471,1.395,.029,'41413b','Fabric')
+ # Continue the dark glazing at the folded corner beside the entrance.
+ for j in range(4):
+  x=2.112+j*.655
+  s.box('Bronze window',x,-4.477,.231,.641,.087,2.939,'263738','Glass',Reflectance=.109)
+  s.box('Bronze frame',x-.321,-4.556,.221,.059,.133,2.981,'292722','Metal')
+ for z in (.187,1.034,2.414,3.167):
+  s.box('Transom bar',3.101,-4.553,z,2.691,.127,.069,'282925','Metal')
+ # Layered shade planting along the low wall, outside the path.
+ rng=random.Random(95001)
+ for j in range(24):
+  x=5.963+rng.random()*.492
+  y=-5.961-.546*j
+  if j%3:shrub(s,x,y,rng,rng.uniform(.63,.954))
+  else:tuft(s,x,y,.037,rng,.815)
+
 def court(put,parts,fill,g):
  # Retain the tapered west extension as an exterior terrace rather than an enclosed floor.
  import shapely as s
@@ -186,30 +297,9 @@ def court(put,parts,fill,g):
  for j in range(1,9):F('Construction joint',1.71,-j*1.6,.124,5.8,.025,.018,'998b78')
  for off in [1.48,4.54]:
   F('Brick soldier course',off,-6.43,.125,.244,12.54,.018,'a16d50','Brick')
- for j in range(15):
-  theta=(j-7)*.125
-  x=1.33+3.38*math.sin(theta)
-  d=3.77*math.cos(theta)+3.22
-  F('Curved porch',x,-d/2,3.69,.47,d,.53,'946048','Brick')
-  F('Bronze coping',x,-d/2,4.22,.49,d+.17,.151,'504841','Metal')
-  F('Stone cornice',x,-d/2,3.59,.48,d+.11,.11,'d7bf99','Concrete')
- for x in [-1.02,3.63]:
-  F('Porch pier',x,-5.25,0,.45,.47,3.7,'85513e','Brick')
-  F('Brick base',x,-5.25,0,.64,.64,.86,'754531','Brick')
-  F('Pier cap',x,-5.25,.86,.76,.76,.132,'cebc9d','Concrete')
- for j in range(6):
-  x=1.69+.49*j
-  F('Sidelight',x,-.2,.18,.465,.107,2.78,'273640','Glass')
-  F('Frame',x-.23,-.26,.16,.055,.068,2.88,'514337','Metal')
- for y in [-.56,-1.85]:light(.33,y,3.49)
- sign('BURNETT HONORS COLLEGE',1.57,-7.13,3.56,4.9)
- sign('MAIN ENTRANCE',.04,-1.98,3.03,2.24)
- F('Honors roundel',4.12,-4.49,2.94,1.37,.105,1.37,'b88e48','Metal')
- sign('BHC',4.12,-4.57,3.34,1.23)
+ west_canopy(put,parts,fill)
  F('Terrace wall',5.44,-12.11,0,.36,14.21,.72,'83513c','Brick')
  F('Terrace cap',5.44,-12.11,.72,.47,14.32,.09,'c4b492','Concrete')
- for d in [6,10.5,15,18.6]:
-  plant(5.84,-d,.08,.52)
  shell=g.difference(s.box(-260,24,-234.0,30.1))
  assert shell.intersection(s.box(-254,25,-235,30)).is_empty
  return shell

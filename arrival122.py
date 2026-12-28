@@ -137,3 +137,110 @@ def selector(put,parts,h,f):
   label('L' if level==1 else str(level),[.1,.12,.14] if here else [.97,.97,.93])
   if not here:
    parts[-1]['Children'].append(dict(ClassName='ClickDetector',Name='Destination',Properties=dict(MaxActivationDistance=13)))
+
+def lake_print(s,evening):
+ # Original paired landscapes. View from positive Y, silhouettes sit off the mat.
+ import random
+ rng=random.Random(122+int(evening))
+ b=s.box
+ b('Shadow frame',0,0,1.013,2.966,.079,1.641,'513b31','Wood')
+ b('Cotton mat',0,.042,1.053,2.882,.027,1.557,'faeed4')
+ sky,water,grass,sun=('e2a174','956657','453f40','ffe2aa') if evening else ('a6c7c8','62838b','284849','fff4ce')
+ b('Sky',0,.059,1.717,2.65,.017,.781,sky)
+ b('Lake',0,.06,1.174,2.65,.017,.55,water)
+ x=.58 if evening else -.52
+ s.rod('Sun',(x,.068,2.021),(x,.088,2.021),.401,sun,'SmoothPlastic')
+ for j in range(7):
+  b('Reflection',x+rng.uniform(-.055,.055),.081,1.645-.064*j,rng.uniform(.117,.39),.018,.021,sun)
+ for j in range(18):
+  a=-1.251+j*.147
+  h=rng.uniform(.041,.207)*(.473+abs(a-x)*.51)
+  s.ball('Distant shore',a,.107,1.726,.181,.031,h*1.9,grass,'SmoothPlastic')
+ for pos,h,lean in [(-1.053,.685,.065),(-.812,.481,.151),(1.068,.362,-.049)]:
+  if not evening:pos,lean=-pos,-lean
+  a=pos+lean
+  z=1.663+h
+  s.rod('Palm silhouette',(pos,.123,1.659),(a,.123,z),.037,grass,'SmoothPlastic')
+  for j in (-3,-2,-1,1,2,3):
+   p=(a+j*.043,.124,z+.132-.038*abs(j))
+   s.rod('Fan',(a,.124,z),p,.032,grass,'SmoothPlastic')
+   s.rod('Fan',p,(a+.071*j,.124,z+.138-.072*abs(j)),.035,grass,'SmoothPlastic')
+
+def lobby_finish(s):
+ from commons_geometry import polar
+ from union_space import broadleaf
+ b=s.box
+ walnut='815537';bronze='504337';brass='ba955b';cream='f8eacf'
+ for side in (-1,1):
+  lake_print(s.child(side*10.274,7.55,side*1j),side==1)
+  for i,(x,y,r,h) in enumerate([(3.02,2.16,.357,1.569),(9.727,10.428,.316,1.84),(9.817,5.121,.29,1.396)]):
+   broadleaf(s,x*side,y,.15,r,h,'ada38e',i+side*7)
+  for y in (5.75,8.78):
+   x=4.7*side
+   for z,d,col in ((.369,.067,brass),(3.214,.079,bronze),(3.28,.139,walnut)):
+    b('Pier collar',x,y,z,.673,.673,d,col,'Metal')
+   for t in (-1,1):
+    b('Pier joint',x+t*.224,y-.299,.436,.024,.024,2.791,'62462f','Wood')
+   b('Sconce plate',x,y-.308,1.531,.21,.046,.614,bronze,'Metal')
+   b('Opal sconce',x,y-.366,1.592,.124,.106,.482,'ffebbb','Neon')
+   for z in (1.557,2.06):b('Brass shade',x,y-.37,z,.182,.154,.047,brass,'Metal')
+  # Stone joints stop at the recessed entrance runner.
+  for j in range(8):
+   b('Floor joint',side*6.18,1.177+j*1.483,.15,8.215,.018,.015,'bfb7a8')
+  for j in range(5):
+   b('Floor joint',side*(3.492+j*1.483),6.631,.149,.018,10.905,.015,'bfb7a8')
+  for y in (3.043,6.33,9.617,12.904):
+   b('Border key',side*1.952,y,.176,.151,.151,.016,bronze,'Marble',axis=polar(.7854))
+ for j in range(9):b('Runner joint',0,2.46+j*1.347,.168,3.89,.021,.015,'c5b7a6','Marble')
+ for j in range(14):b('Mat rib',0,.478+j*.121,.203,3.16,.03,.015,'50514d','Fabric')
+ # Light washed reception alcove, desk and brass reveals.
+ for side in (-1,1):
+  for i in range(5):
+   b('Wall slat',-6.86+side*(1.32+.107*i),10.459,1.128,.061,.078,2.24,walnut,'Wood')
+  x=-6.86+side*1.163
+  s.cylinder('Suspension',x,9.318,2.596,.023,.853,bronze)
+  s.cylinder('Lampholder',x,9.318,2.502,.082,.112,brass)
+  s.ball('Milk glass',x,9.318,2.37,.316,.316,.316,'ffe9b9','Neon')
+  s.cylinder('Cap',x,9.318,2.455,.273,.078,brass)
+ b('Stone upstand',-6.86,8.877,.157,4.467,.12,.123,'554e48','Marble')
+ b('Desk inlay',-6.86,8.842,1.109,4.464,.103,.052,brass,'Metal')
+ b('Concealed strip',-6.86,8.856,1.154,4.466,.047,.031,'ffe2a5','Neon')
+ b('Pen cup',-6.21,9.454,1.279,.11,.11,.129,bronze,'Metal')
+ for j in range(3):s.rod('Pen',(-6.241+.032*j,9.455,1.369),(-6.26+.047*j,9.457,1.491+.019*j),.016,'b89459')
+ broadleaf(s,-5.144,9.229,1.277,.154,.58,'786147')
+ # Pattern woven in fields, not overlaid decals. Elevations stay below seating.
+ b('Wool rug',7.45,8.71,.15,4.76,4.11,.029,'46595a','Fabric')
+ for j in range(15):
+  for k in range(4):
+   c=('777f76','647270','556c6e','817e6f','536467','8e9181')[(j*7+k*2+j*k)%6]
+   b('Weave',5.353+j*.299,7.309+k*.934,.172,.295,.927,.016,c,'Fabric')
+ for side in (-1,1):
+  for off,w,col in [(0,.045,'b69263'),(.081,.02,cream)]:
+   b('Selvedge',7.45+side*(2.25-off),8.71,.178,w,3.859,.017,col,'Fabric')
+   b('Selvedge',7.45,8.71+side*(1.908-off),.178,4.511,w,.017,col,'Fabric')
+  # Sofa and paired lounge chairs face each other across the low table.
+  x=7.71+side*.771
+  b('Throw pillow',x,7.551,.559,.356,.193,.342,'cba668' if side==1 else 'b0b7a4','Fabric',axis=polar(-side*.293))
+  b('Arm cap',7.71+side*1.016,7.46,.756,.144,.84,.037,walnut,'Wood')
+  t=s.child(7.599+side*.839,10.095,-polar(-side*.239))
+  for u in (-1,1):
+   for v in (-1,1):
+    t.rod('Tapered leg',(u*.381,v*.344,.186),(u*.308,v*.302,.476),.051,walnut,'Wood',False)
+   t.box('Chair arm',u*.363,0,.45,.112,.764,.293,'ab714d','Fabric')
+   t.box('Arm top',u*.363,0,.733,.116,.772,.045,walnut,'Wood')
+  t.box('Seat cushion',0,.027,.438,.62,.674,.159,'b98059','Fabric',cls='Seat',solid=True)
+  t.rod('Inclined back',(0,-.271,.421),(0,-.423,1.144),.145,'ae734f','Fabric',False,.725)
+  t.box('Cushion welt',0,.366,.529,.617,.026,.022,'dcad7a','Fabric')
+  for y in (8.571,9.109):b('Steel foot',7.636+side*.633,y,.182,.042,.044,.381,bronze,'Metal')
+  b('Sled rail',7.636+side*.633,8.84,.189,.042,.589,.032,bronze,'Metal')
+ b('Magazine shelf',7.636,8.84,.304,1.257,.53,.042,walnut,'Wood')
+ b('Walnut top',7.636,8.84,.551,1.463,.752,.066,'9b6742','Wood',solid=True)
+ for j,c in enumerate(('345159','f4e6c7','a95d41')):
+  b('Book',7.336,8.871,.618+.036*j,.317,.261,.035,c,axis=polar(.1*j))
+ broadleaf(s,7.981,8.838,.619,.132,.401,'ded0ba')
+ x,y=9.224,7.556
+ s.cylinder('Lamp base',x,y,.188,.441,.056,bronze)
+ s.cylinder('Floor standard',x,y,.237,.038,1.371,brass)
+ lamp=s.cylinder('Fabric shade',x,y,1.49,.514,.397,'ffedc9','Neon')
+ lamp['Children']=[dict(ClassName='PointLight',Name='Reading light',Properties=dict(Brightness=.61,Range=12,Color=[1,.861,.704]))]
+ for z in (1.487,1.874):s.cylinder('Shade binding',x,y,z,.522,.022,brass)

@@ -511,8 +511,6 @@ def interior(put,parts,fill,g,staircase):
   if side>0:
    F('Lounge plaque',6.69,15.55,1.59,1.41,.093,.337,'43413d','Metal')
    lobby.label('Lounge name','LOUNGE',6.69,15.484,1.692,1.057,.143,'f3e4bd',face='Back')
-  plant(side*3.02,2.16,.15,.39)
-  plant(side*9.7,10.28,.15,.38)
   for y in [5.75,8.78]:
    p('Timber pier',side*4.7,y,.14,.59,.59,3.33,'966441','Wood')
    p('Base trim',side*4.7,y,.14,.72,.72,.26,graphite)
@@ -520,7 +518,6 @@ def interior(put,parts,fill,g,staircase):
  for j in range(16):F('Oak batten',-8.9+j*.273,8.9,.23,.133,.097,.883,'cd9a63','Wood')
  p('Desk top',-6.86,9.33,1.18,4.66,.96,.094,cream,'Marble')
  F('Monitor',-7.98,9.32,1.41,.78,.1,.46,dark)
- plant(-5.16,9.24,1.29,.155)
  lobby.label('Lobby lettering','TOWER III',-6.86,10.486,2.178,2.413,.396,'f0dfb2',face='Back')
  lobby.label('Reception lettering','R E C E P T I O N',-6.86,10.486,1.929,1.839,.129,'eee6d3',face='Back')
  F('Brass inlay',-6.86,10.493,1.805,2.29,.027,.022,'bfa876','Metal')
@@ -529,10 +526,7 @@ def interior(put,parts,fill,g,staircase):
   p('Runner border',x,7,.157,.105,13.2,.027,'c49a52','Marble')
  p('Runner',0,7,.15,3.89,13.2,.026,'ece2d3','Marble')
  p('Mat',0,1.26,.18,3.22,1.86,.03,'383d3b','SmoothPlastic')
- p('Rug',7.45,8.71,.15,4.76,4.11,.047,'6a807a','SmoothPlastic')
  sofa(7.71,7.46,3,'374b50')
- p('Coffee',7.63,8.84,.213,1.47,.78,.43,oak,'Wood')
- plant(7.66,8.85,.651,.135)
  # The Towers' actual mail pickup is at West Plaza, separate from this desk.
  for x in (-8.89,-4.9):
   p('Reception casework',x,10.38,.15,.79,.32,2.05,oak,'Wood')
@@ -552,10 +546,7 @@ def interior(put,parts,fill,g,staircase):
  F('Desk pad',-6.73,9.21,1.28,.97,.51,.024,'356463')
  for j in range(3):
   F('Visitor guide',-6.83,9.19,1.306+.032*j,.323,.337,.031,['c7ad77',ivory,teal][j])
- for x in [-9.87,9.87]:
-  plant(x,5.12,.15,.32)
-  _,_,_,_,picture,*_=joinery(put,parts,location(x*1.045,7.2),U*(1j if x>0 else -1j),0)
-  picture(0,0,1.16,2.7,1.38,['5b8288','c4aa7d','995b46','253e48'])
+ arrival122.lobby_finish(lobby)
  for side in [-1,1]:
   for z in [.25,.38,2.83]:
    F('Wall reveal',side*10.309,8.44,z,.033,7.41,.038,'957654','Wood')

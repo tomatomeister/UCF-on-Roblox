@@ -112,3 +112,31 @@ def lamp_grid(s,area,ceiling,pitch=6.3):
   for j in range(1+int((Y-y)/pitch)):
    a,b=x+2.72+pitch*i,y+2.46+pitch*j
    if coords(area,a,b):disk(s,a,b,ceiling,.141,True)
+
+def broadleaf(s,x,y,z,r=.31,height=1.63,tone='9e876e',seed=7,solid=False):
+ """Branched indoor planting, with individual inclined leaf blades."""
+ import random
+ rng=random.Random(seed)
+ t=s.child(x,y,z=z)
+ base=r*1.38
+ t.cylinder('Pot foot',0,0,0,r*1.56,base*.18,'393b35',solid=solid)
+ t.cylinder('Stoneware',0,0,base*.13,r*1.91,base*.81,tone,'Concrete',solid=solid)
+ t.cylinder('Rolled lip',0,0,base*.91,2*r,base*.112,tone)
+ t.cylinder('Potting soil',0,0,base,.895*2*r,.029,'44382a','Ground')
+ for i in range(3):
+  turn=rng.uniform(0,1)+i*2*pi/3
+  v=polar(turn)
+  h=(height-base)*(1-.171*i)
+  a=v*r*.178
+  b=v*r*(.45+i*.199)
+  t.rod('Cane',(*xy(a),base),(*xy(b),base+h),max(.017,.075*r),'65513c','Wood')
+  for j in range(7):
+   u=polar(turn+j*2.4)
+   f=.975-j*.093
+   q=a+(b-a)*f
+   p=q+u*r*(.751+.058*j)
+   elev=base+h*f
+   lift=r*(.53-j*.115)
+   tone=('527341','48663d','395737','77924e','355536')[(2*j+i)%5]
+   obj=t.rod('Leaf',(*xy(q),elev),(*xy(p),elev+lift),max(.03,r*.139),tone,'Grass',False,r*.452)
+   obj['Children']=[dict(ClassName='SpecialMesh',Name='Leaf blade',Properties=dict(MeshType='Sphere'))]
