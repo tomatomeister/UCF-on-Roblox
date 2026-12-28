@@ -41,7 +41,7 @@ def upholstery(trim,parts,n,col):
 
 def lettering(put,parts,o,u,h):
  # Lettering occupies the wall above the end of the desk.
- p,*_=kit(put,parts,o+u*complex(3.89,4.806),-1j*u,h)
+ p,*_=kit(put,parts,o+u*complex(3.89,4.575),-1j*u,h)
  for label,z,w,ht in [('Tower 3 Lab',2.029,2.48,.345),('Open  24/7',1.809,1.028,.159)]:
   p('Wall lettering',0,0,z,w,.023,ht,'e8e2d7',Transparency=1,CanCollide=False)
   parts[-1]['Children']=[dict(ClassName='SurfaceGui',Name='Wall text',Properties=dict(Face='Back',CanvasSize=[round(200*w),round(200*ht)]),Children=[dict(ClassName='TextLabel',Name='Lettering',Properties=dict(Text=label,TextScaled=True,TextColor3=[.094,.097,.111],BackgroundTransparency=1,Size={'UDim2':[[1,0],[1,0]]},Font='GothamBold'))])]
@@ -53,11 +53,11 @@ def furnishings(F,parts):
    F('Caster',x,y,.052,.069,.072,.069,'4a4943','Metal',Shape='Ball')
  for j in range(4):
   F('Table rail',-2.749,6.056,.278+j*.106,.555,.033,.027,'f8f7f1','Metal')
- F('Hamper',3.48,3.765,.075,.634,.648,.829,'386477','Fabric')
+ F('Hamper',3.48,2.396,.075,.634,.648,.829,'386477','Fabric')
  for side in (-1,1):
-  F('Bin rim',3.48+side*.321,3.765,.894,.032,.689,.046,'252f31','Metal')
-  F('Bin rim',3.48,3.765+side*.326,.894,.687,.036,.046,'252f31','Metal')
-  for sy in (-1,1):F('Cart tube',3.48+side*.318,3.765+sy*.324,.064,.032,.032,.851,'2c383b','Metal')
+  F('Bin rim',3.48+side*.321,2.396,.894,.032,.689,.046,'252f31','Metal')
+  F('Bin rim',3.48,2.396+side*.326,.894,.687,.036,.046,'252f31','Metal')
+  for sy in (-1,1):F('Cart tube',3.48+side*.318,2.396+sy*.324,.064,.032,.032,.851,'2c383b','Metal')
  for k in range(10):
   a=k*math.tau/10
   F('Variegated leaf',-3.54+.136*math.cos(a),5.84+.136*math.sin(a),.31,.043,.029,.55+.226*math.sin(2.7*k),'8b9951')

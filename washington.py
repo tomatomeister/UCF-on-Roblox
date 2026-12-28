@@ -214,15 +214,21 @@ def storefronts(s):
  # Bank counters and card services south of the long concourse.
  services=[(4.55,8.81,'COMMUNITY OUTREACH','90663d'),(13.715,9.39,'FAIRWINDS','305b74'),
            (28.14,9.87,'ADDITION FINANCIAL','96413a'),(37.661,9.08,'REVAMP','4e4b43'),
-           (48.185,11.87,'UCF CARD SERVICES','b68638')]
+           (48.185,11.87,'CARD SERVICES MOVED','b68638')]
  for i,(x,w,title,color) in enumerate(services):
   t=s.child(x,10.72,-1)
-  shop(t,w,title,color,False,True)
+  shop(t,w,title,color,title=='REVAMP',i!=4)
   t.box('Back wall',0,4.993,.13,w,.193,3.61,'ded4bc',solid=True)
   t.box('Office ceiling',0,2.51,3.675,w,5.1,.207,cream)
+  for end in (-1,1):t.box('Lease wall',end*w/2,2.48,.12,.208,5.081,3.687,'d9d3c0',solid=True)
+  if title=='REVAMP':
+   revamp(t,w)
+   continue
+  if i==4:
+   former_cards(t,w)
+   continue
   t.box('Identity panel',0,4.815,.14,w*.66,.171,3.492,color)
   t.label('Office name',title,0,4.706,2.232,w*.509,.433,cream,face='Back')
-  for end in (-1,1):t.box('Lease wall',end*w/2,2.48,.12,.208,5.081,3.687,'d9d3c0',solid=True)
   for sign in (-1,1):
    v=t.child(sign*w*.239,2.63)
    v.box('Service desk',0,0,.149,2.53,.682,.953,oak,'Wood')
@@ -510,7 +516,7 @@ def furnishings(s):
   s.cylinder('Top',x,y,.979,.591,.107,'4e5354')
   s.cylinder('Slot',x,y,1.081,.361,.018,'1b1b1a')
  color_band(s.child(-4.941,19.514,z=3.503),17.289,.639)
- for x,y,d,words in [(8.867,20.96,1,'UCF CAMPUS STORE'),(50.61,12.574,-1,'CARD SERVICES'),(70.945,20.891,1,'PICKUP')]:
+ for x,y,d,words in [(8.867,20.96,1,'UCF CAMPUS STORE'),(50.61,12.574,-1,'MOVED TO VPI'),(70.945,20.891,1,'PICKUP')]:
   t=s.child(x,y,d)
   t.cylinder('Stanchion base',0,0,.149,.391,.035,'29292a')
   t.cylinder('Stanchion',0,0,.176,.04,1.061,'2d302e')
@@ -585,3 +591,67 @@ def library_plaza(s,g,fill):
  # Low wayfinding strips on the west edge, flush with the approach.
  for i in range(3):
   t.box('Entry band',-1.19,-.527-.106*i,.119,15.681,.042,.017,'947c65')
+
+def revamp(t,w):
+ # Existing mapped bay. Revamp's listing confirms a campus barbershop and
+ # the black-and-white typography. Number and spacing of stations estimated.
+ black='252527';white='efede3';steel='a2a19b'
+ t.box('Barber floor',0,2.524,.14,w-.167,4.725,.031,'988576','WoodPlanks')
+ t.box('Salon wall',0,4.85,.147,w-.124,.099,3.494,'dbd8ca')
+ t.box('Salon base',0,4.773,.161,w-.193,.083,.173,black)
+ for i,x in enumerate([-3.24,-1.09,1.09,3.24]):
+  u=t.child(x,4.558)
+  u.box('Station cabinet',0,0,.167,1.662,.428,.827,'343232','Wood')
+  u.box('Stone worktop',0,0,.974,1.713,.489,.059,'433d3d','Granite')
+  for k in range(3):
+   u.box('Drawer',0,-.229,.21+k*.237,1.541,.041,.215,'433e39','Wood')
+   u.box('Pull',0,-.261,.312+k*.237,.459,.037,.029,steel,'Metal')
+  u.box('Mirror frame',0,.166,1.053,1.528,.093,1.537,black,'Metal')
+  u.box('Mirror',0,.11,1.114,1.413,.035,1.412,'97a5a7','Glass',Reflectance=.32)
+  for side in (-1,1):
+   u.box('Mirror light',.711*side,.069,1.131,.033,.043,1.381,'fff6df','Neon')
+  for k in range(4):
+   a=-.577+.143*k
+   h=.133+.043*((k+i)%3)
+   u.cylinder('Bottle',a,-.018,1.035,.094,h,('555249','88614c','e3ddd1','36383b')[k])
+   u.cylinder('Cap',a,-.018,1.035+h,.046,.048,black)
+  for k in range(3):u.box('Folded towel',.487,-.016,1.038+.064*k,.418,.317,.06,white,'Fabric')
+  # Seats face their mirrors. Each has a separate hydraulic base, foot
+  # support and headrest. Leave the center approach free of waiting seats.
+  v=t.child(x,2.805,polar((i-1.5)*.133))
+  v.cylinder('Cutting mat',0,0,.171,1.731,.02,'363537','Fabric')
+  v.cylinder('Hydraulic foot',0,0,.191,.741,.047,steel)
+  v.cylinder('Foot ring',0,0,.235,.548,.064,'56595a')
+  v.cylinder('Hydraulic lift',0,0,.283,.135,.373,steel)
+  v.box('Barber chair',0,0,.617,.633,.598,.148,black,'SmoothPlastic',solid=True,cls='Seat')
+  v.rod('Padded back',(0,-.28,.675),(0,-.381,1.242),.13,black,'SmoothPlastic',False,.628)
+  v.box('Headrest rail',0,-.394,1.217,.086,.064,.207,steel,'Metal')
+  v.box('Headrest',0,-.396,1.354,.332,.152,.159,black)
+  for sign in (-1,1):
+   v.rod('Chromed arm',(sign*.351,.211,.655),(sign*.351,.196,.893),.048,steel)
+   v.box('Padded arm',sign*.351,0,.866,.113,.596,.079,'393536')
+   v.rod('Footrest strut',(sign*.247,.229,.642),(sign*.247,.593,.337),.034,steel)
+  v.box('Foot plate',0,.572,.297,.557,.308,.053,steel,'Metal')
+  light(t.box('Barber light',x,2.619,3.572,1.624,.274,.085,'fff6e4','Neon'),5,.661)
+ for side in (-1,1):
+  u=t.child(side*2.814,0)
+  u.box('Shop lettering field',0,-.064,1.521,2.237,.023,1.026,'edece5','SmoothPlastic',Transparency=.139)
+  u.label('Revamp name','R E V A M P',0,-.097,1.947,1.907,.355,black,face='Back')
+  u.label('Revamp service','B A R B E R S H O P',0,-.097,1.681,1.719,.153,black,face='Back')
+  u.box('Rule',0,-.086,1.876,1.841,.018,.017,black,'Metal')
+  for j in range(2):
+   z=u.child(.859*(j-.5),.72)
+   z.box('Waiting seat',0,0,.546,.723,.577,.118,'474543','Fabric',solid=True,cls='Seat')
+   z.box('Seat pad',0,-.266,.652,.736,.083,.466,'434140','Fabric')
+   for k in (-1,1):z.box('Waiting frame',k*.308,0,.173,.038,.504,.378,black,'Metal')
+
+def former_cards(t,w):
+ # UCF confirms relocation to VPI. Do not imply a replacement tenant.
+ t.box('Former bay',0,4.81,.16,w-.195,.156,3.472,'ebe6d9')
+ for x in (-3.318,3.318):
+  t.box('Window film',x,.092,.303,4.027,.029,2.137,'aaa99d','Glass',Transparency=.37)
+ t.box('Relocation panel',0,-.173,1.416,1.967,.041,.858,'f0efed')
+ t.box('Relocation header',0,-.201,2.008,1.954,.021,.263,'2e2f30')
+ t.label('Card Services move','CARD SERVICES HAS MOVED',0,-.231,2.057,1.843,.145,'ffda79',face='Back')
+ t.label('Card Services location','Visitor & Parking Information Center',0,-.214,1.777,1.771,.141,'343636',face='Back')
+ t.label('Address','4000 Central Florida Blvd',0,-.214,1.567,1.532,.133,'343636',face='Back')

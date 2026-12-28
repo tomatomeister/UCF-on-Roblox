@@ -97,11 +97,17 @@ def stacks(s):
    z=.104+.339*row
    t.box('Shelf',0,0,z,.673,length,.038,'bca687','Metal')
    # A shared solid through the opaque center gives both faces real depth.
-   for j in range(24):
-    h=rng.uniform(.195,.293)
-    y=((j+.5)/24-.5)*length
-    t.box('Volumes',0,y,z+.039,rng.uniform(.604,.649),length/24-.014,h,rng.choice(palette),'SmoothPlastic')
-    if j%3==i%3:t.box('Call numbers',0,y,z+.086,.654,length/24-.04,.036,'e5dcc2')
+   # Alternate narrow volumes with sets. Standalone volumes share a
+   # single deeper body across both faces of the opaque bookcase.
+   for j in range(36):
+    x=(j/36-.5)*length
+    pitch=length/36
+    w=rng.uniform(.072,.162)
+    for y,d in ((x+w/2,w),(x+w+(pitch-w)/2,pitch-w)):
+     h=rng.uniform(.207,.294)
+     t.box('Library spines',0,y,z+.039,rng.uniform(.618,.647),d-.009,h,rng.choice(palette),'SmoothPlastic')
+    if j%2==row%2:t.box('Call numbers',0,x+w/2,z+.081,.65,w-.022,.039,'e9e1cc')
+    if j%4==i%4:t.box('Spine title',0,x+w+(pitch-w)/2,z+.209,.651,pitch-w-.037,.017,'cbb57e')
   t.box('Top cap',0,0,1.782,.694,length+.123,.069,'c3a378','Wood')
  # Wall study counter and the south-facing carrel pairs.
  bench(place(s,235,365,pi/4),6,False,True)

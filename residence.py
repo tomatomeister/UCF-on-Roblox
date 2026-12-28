@@ -642,9 +642,19 @@ def amenities(put,parts,f,side):
    for k in [1.5,4.7]: light(j,k,3.18)
  if side==1:
   if not lab:
-   _,_,_,table,chair,_=kit(put,parts,location(x,y),U,h)
+   from commons_geometry import Site
+   from union_dining import chair as study_chair
+   study=Site(put,parts,location(x,y),U,h)
+   # Same two desk locations and central route. Keep table heights relative
+   # to the room's floor and use both sides for small study groups.
    for j in [-2.25,2.25]:
-    table(j,3.12,2.38)
+    study.box('Study table',j,3.12,.754,2.38,.871,.064,'c7a679','Wood',solid=True)
+    study.box('Study edge',j,3.12,.722,2.374,.868,.037,'544130','Wood')
+    for dx in (-1,1):
+     study.box('Study leg',j+.998*dx,3.12,.101,.081,.398,.629,'595b59','Metal')
+     study.box('Study glide',j+.998*dx,3.12,.051,.136,.807,.063,'414343','Metal')
+     for d in (-1,1):
+      study_chair(study,j+dx*.578,3.12+d*.867,-d,'495657','Study chair')
     F('Notebook',j,3.14,.82,.4,.29,.047,blue if j<0 else sage)
     F('Paper',j,3.14,.873,.36,.26,.021,white)
     F('Pen',j+.32,3.18,.826,.023,.186,.023,graphite)
@@ -683,15 +693,20 @@ def amenities(put,parts,f,side):
    # Original abstract star field in the palette of the photographed canvas.
    F('Lab canvas',-1.64,6.26,1.37,2.35,.064,1.18,'19243b')
    honors_lab124.stars(parts)
+   # IMG_2668 shows the computer row under the lettering, perpendicular
+   # to the canvas wall. Reuse the original fittings in the desk's frame.
+   desk_axis=-1j*U
+   desk_origin=location(x-2.383,y+6.564)
+   p,F,*_=joinery(put,parts,desk_origin,desk_axis,h)
    shared125.lamp(F)
    p('Lab bench',2.04,5.8,.739,3.51,.926,.073,'575653')
    for j in (.39,3.7):p('Support',j,5.8,.059,.073,.85,.68,graphite,'Metal')
    for j in (1.2,2.86):
-    p('Task chair',j,4.93,.422,.53,.515,.104,'26272b','Fabric')
+    p('Task chair',j,4.93,.422,.53,.515,.104,'26272b','Fabric',cls='Seat')
     F('Task back',j,4.694,.495,.506,.09,.562,'26272b','Fabric')
     F('Chair post',j,4.93,.107,.06,.06,.32,graphite,'Metal')
-    shared125.chair(F,parts,j,U)
-    _,F,*_=joinery(put,parts,location(x,y+2.68),U,h)
+    shared125.chair(F,parts,j,desk_axis)
+    _,F,*_=joinery(put,parts,desk_origin+desk_axis*2.68j,desk_axis,h)
     silver=j>2
     body='c6c9cb' if silver else graphite
     F('Lab foot',j,3.36,.815,.32,.18,.025,body,'Metal')
@@ -709,7 +724,8 @@ def amenities(put,parts,f,side):
     if not silver:
      F('Workstation',j-.57,3.22,.813,.195,.399,.406,graphite)
      F('Vent',j-.57,3.015,.89,.159,.015,.23,dark)
-    _,F,*_=joinery(put,parts,location(x,y),U,h)
+    _,F,*_=joinery(put,parts,desk_origin,desk_axis,h)
+   p,F,*_=joinery(put,parts,location(x,y),U,h)
    # Place the copier outside the clear central aisle.
    p('Lab copier',2.97,1.65,.036,.711,.737,1.062,'d8d8d2')
    for k in range(3):

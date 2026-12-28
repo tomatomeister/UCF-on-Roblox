@@ -2,11 +2,38 @@
  "building": "a308490434",
  "measured": "Cached building outline, footways w304987978 and w1559379727 and retail points. Coordinates in washington.py use a rotated local frame.",
  "observations": [
-  ["https://www.foxtailcoffee.com/locations/foxtail-coffee-ucf-bookstore","Store return, round columns, opal roof grid, silver cylinder fixtures, circular blade and light aluminum doors."],
-  ["https://www.rocchurch.org/about","View along the breezeway. Glass blocks in brick on the store side, open clerestory across, low terracotta planters, UCF Card Services."],
-  ["https://www.bizjournals.com/orlando/news/2024/07/29/university-central-florida-engineering-jobs.html","East plaza image. Low colorful Washington portrait facade opposite the library, pale plaza, curving brick inlay and raised beds."],
-  ["https://www.theodysseyonline.com/ucfs-serene-study-spots","West column line, gable, lettering and small square openings."],
-  ["https://stars.library.ucf.edu/buildings_washingtoncenter/","Historical public uses. Tenant collection combines dated references and mapped names."]
+  [
+   "https://www.foxtailcoffee.com/locations/foxtail-coffee-ucf-bookstore",
+   "Store return, round columns, opal roof grid, silver cylinder fixtures, circular blade and light aluminum doors."
+  ],
+  [
+   "https://www.rocchurch.org/about",
+   "View along the breezeway. Glass blocks in brick on the store side, open clerestory across, low terracotta planters, UCF Card Services."
+  ],
+  [
+   "https://www.bizjournals.com/orlando/news/2024/07/29/university-central-florida-engineering-jobs.html",
+   "East plaza image. Low colorful Washington portrait facade opposite the library, pale plaza, curving brick inlay and raised beds."
+  ],
+  [
+   "https://www.theodysseyonline.com/ucfs-serene-study-spots",
+   "West column line, gable, lettering and small square openings."
+  ],
+  [
+   "https://stars.library.ucf.edu/buildings_washingtoncenter/",
+   "Historical public uses. Tenant collection combines dated references and mapped names."
+  ],
+  [
+   "https://fs.ucf.edu/news/",
+   "UCF announced that Card Services and The Spot moved to the Visitor and Parking Information Center. Former unit has a relocation notice without a guessed replacement."
+  ],
+  [
+   "https://www.revampucf.com/",
+   "On-campus barbershop."
+  ],
+  [
+   "https://booksy.com/en-us/191134_revamp-ucf_barber-shop_134763_orlando",
+   "Black on white letter treatment. Interior stations, chair count and notice design are estimated."
+  ]
  ],
  "estimated": "All heights, tenant bays, interior layouts, furniture, planting and finishes. Original polygon portrait and ribbon are visual interpretations. No downloaded images, signs, current menus or operating information included."
 }
