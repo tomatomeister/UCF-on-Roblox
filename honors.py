@@ -157,25 +157,6 @@ def glazing(put,parts,q,u,width):
   x=width*((i+.5)/bays-.5)
   window.box('Transom glass',x,0,2.476,width/bays-.072,.352,.394,'425860','Glass',Reflectance=.108)
 
-def lobby(put,parts):
- p,F,frame,door,art,sofa,plant,sign,light=joinery(put,parts,-224+31.3j,1,0)
- for s in [-1,1]:
-  F('Inlay',0,1.12*s,.151,11.1,.088,.027,'9c6746','Marble')
-  plant(-4.65,1.89*s,.16,.32)
- p('Reception',1,4.16,.15,4.72,.81,1.02,oak,'Wood')
- p('Desk cap',1,4.16,1.17,4.88,.92,.094,'e8d6b4','Marble')
- for i in range(16):F('Desk slat',-1.17+.29*i,3.72,.21,.142,.062,.89,'865a39','Wood')
- p('Feature wall',1,6.5,.15,6,.22,3.6,'704233','Brick')
- sign('BURNETT HONORS COLLEGE',1,6.31,2.06,5.5)
- for i in [-1,1]:
-  F('Monitor',1+i,4.16,1.27,.67,.13,.39,graphite)
-  plant(1+i*2,4.16,1.28,.14)
- sofa(0,-3.4,3,'415760')
- art(1,6.72,1.21,2.2,1,['96745b','986846','c8af72','52695e'])
- for x in [-2,3,7]:
-  for y in [-3,2]:light(x,y,3.38)
- sign('GARDEN   →',7.45,-1.92,2.51,2.8,True)
-
 def west_side(put,parts,a,b):
  # West court faces the long south wall of the projecting north wing.
  # Leave the measured threshold and the wall ends on their original lines.
@@ -211,19 +192,6 @@ def west_side(put,parts,a,b):
  s.label('Initials','UCF',x,-.281,2.522,.916,.48,'efd48b',face='Back')
  s.label('College lettering','BURNETT HONORS COLLEGE',x,-.197,1.509,4.477,.302,'ebd19c',face='Back')
  s.box('Name rule',x,-.177,1.248,4.373,.047,.036,'b99352','Metal')
- # Daylit seating beyond the windows. Existing door and interior remain usable.
- from union_dining import cafe_table
- for j in (6.84,11.12):
-  cafe_table(s.child(0,0,z=.149),start+j,2.414,polar(j))
-  lamp=s.cylinder('Reading lamp',start+j,2.414,3.969,.371,.185,'ffefce','Neon')
-  lamp['Children']=[dict(ClassName='PointLight',Name='Reading light',Properties=dict(Brightness=.55,Range=18,Color=[1,.902,.758]))]
- s.box('North display wall',start+7.21,5.213,.159,12.12,.188,4.189,'dfd5be')
- for i in range(4):
-  t=s.child(start+3.21+i*2.612,5.064)
-  t.box('Framed print',0,0,1.392,1.673,.071,1.417,'674634','Wood')
-  t.box('Gallery mount',0,-.039,1.437,1.591,.026,1.321,ivory)
-  for k,c in enumerate(('4d7264','a7ae81','d8ab65','9cb8b9')):
-   t.box('Study landscape',0,-.073,1.591+.249*k,1.264,.026,.246,c)
  return True
 
 def west_canopy(put,parts,fill):

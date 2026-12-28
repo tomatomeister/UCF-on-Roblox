@@ -50,10 +50,10 @@ def tower(put,parts,fill,g):
 def pair(z):return (z.real,z.imag)
 def commons(put,parts,fill,g,k,name):
  from cmath import exp
- o,u={'88':(52-697j,.98+.20j),'95':(-190+35j,1),'1':(-223-320j,.866-.5j)}[k]
+ o,u={'88':(52-697j,.98+.20j),'1':(-223-320j,.866-.5j)}[k]
  u/=abs(u)
  p,sign,lamp,table,chair,lift=kit(put,parts,o,u,.15)
- ceiling={'88':8,'95':4,'1':5}[k]
+ ceiling={'88':8,'1':5}[k]
  fill(g,ceiling,.21,'ece9de','Concrete',.32)
  def fits(x,y,r):return g.contains(Point(*pair(o+u*complex(x,y))).buffer(r))
  for x in range(-80,81,10):
@@ -104,21 +104,6 @@ def commons(put,parts,fill,g,k,name):
       p('Console',x+i,y+.81,1.25,.84,.44,.16,dark)
       p('Readout',x+i,y+.58,1.31,.41,.04,.07,'7adcc7','Neon')
   sign('FREE WEIGHTS     /     COURT     /     CARDIO',0,17,3.7,8,True)
- elif k=='95':
-  sign('LEARNING LAB',7,1,2.7,4,True)
-  for x in (-12,-8,-4,4,8,12,16,20):
-   if not fits(x,2,2.8):continue
-   table(x,2,2.5)
-   if x>0:
-    for s in (-1,1):
-     p('Monitor',x+s*.53,2,.81,.77,.09,.55,dark)
-     p('Keyboard',x+s*.53,1.75,.82,.52,.18,.04,'71808d')
-   else:
-    for j in range(4):p('Book',x+.48,2,.82+j*.07,.32,.45,.07,[sage,blue,wood,gold][j])
-  p('Whiteboard',13,5.66,.86,5,.11,1.98,'faf8ef')
-  for x in (-36,-30):
-   for y in (-12,-7,1):
-    if fits(x,y,3):table(x,y,2.7)
  else:
   sign('MILLICAN HALL    /    INFORMATION',0,6,2.8,6)
   p('Reception',0,6,0,6,1,1.1,wood,'Wood')

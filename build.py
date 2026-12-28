@@ -475,11 +475,12 @@ for i,(tags,g) in B.items():
  if k in ['40','91']:public_spaces.engineering(part,parts,fill,g,k)
  if k=='95':
   honors.garden(part,parts,fill,areas['a1659067816'][1],areas['a2725354844'][1])
-  honors.lobby(part,parts)
+  import honors_rooms
+  honors_rooms.build(part,parts,fill,g)
   honors.planting(part,parts)
  if k=='50':arena.public(part,parts,fill)
- if k in ['95','88','1']:details.commons(part,parts,fill,g,k,name)
- inventory.append([i,name,k,height,len(parts),'reference-based sample interior' if k in ('132','2','52') else 'estimated common area' if entry else 'photo-informed exterior' if i in elevations.profiles or district.lake(name) or i in facades.towers or i in facades.brick else study.classify(i,tags)])
+ if k in ['88','1']:details.commons(part,parts,fill,g,k,name)
+ inventory.append([i,name,k,height,len(parts),'reference-based sample interior' if k in ('132','2','52','95') else 'estimated common area' if entry else 'photo-informed exterior' if i in elevations.profiles or district.lake(name) or i in facades.towers or i in facades.brick else study.classify(i,tags)])
  write('Buildings/'+i,'Model')
 base=None
 if selected:
