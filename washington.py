@@ -1,0 +1,530 @@
+"""John T. Washington Center. Metric footprint a308490434.
+Local x runs from the west portico to the angled east plaza.
+Y is positive into the campus store. See references/washington.json.
+"""
+from math import sin,cos,pi,sqrt
+from random import Random
+import shapely as S
+from commons_geometry import Site,xy,polar,site_polygon,rgb
+
+key='a308490434'
+O=-190.92704230538536-139.93141199020533j
+U=polar(.452)
+brick='985942'
+buff='e9debf'
+cream='f4efdb'
+sash='939993'
+charcoal='36383a'
+gold='edc468'
+oak='b98049'
+floor=.144
+def world(p):return O+U*p
+def local(p):return (p-O)/U
+def poly(pts):return site_polygon(O,U,pts)
+def rect(x,y,X,Y):return poly([(x,y),(X,y),(X,Y),(x,Y)])
+def passage():
+ # w304987978 turns at the east end. w1559379727 connects to the library.
+ return S.union_all([rect(-10,13.5,82,19.6),rect(18.51,-3,23.1,16.8),
+     S.LineString([xy(world(z)) for z in (81+16.5j,94+5.83j)]).buffer(2.85)])
+
+def light(obj,reach,power,color='ffeac5'):
+ obj.setdefault('Children',[]).append(dict(ClassName='PointLight',Name='Warm wash',
+  Properties=dict(Color=rgb(color),Range=reach*3.57,Brightness=power,Shadows=False)))
+
+def rail(t,a,b,z,w,h,c,m='Concrete',name='Trim',**kw):
+ t.box(name,*xy((a+b)/2),z,abs(b-a)+.01,w,h,c,m,axis=(b-a)/abs(b-a),**kw)
+
+def clerestory(t,x,y,z):
+ t.box('Brick reveal',x,y,z,.635,.082,.66,'553727','Brick')
+ t.box('Glass block',x,y-.046,z+.055,.526,.052,.53,'67807b','Glass',Reflectance=.21)
+ for d in (-.086,.086):
+  t.box('Block mortar',x+d,y-.078,z+.057,.019,.019,.53,'a09280')
+  t.box('Block mortar',x,y-.078,z+.315+d,.524,.022,.019,'a09280')
+ t.box('Drip sill',x,y-.014,z-.028,.671,.24,.069,'754234','Brick')
+
+def perimeter(s,g,fill):
+ # The lower west storefront sits behind an open colonnade. Cut three
+ # real openings in the exterior and a continuous slot in the flat roof.
+ cut=rect(-10,12.14,-4.3,52.55).union(rect(18.55,-2,23.09,2))
+ strip=poly([(74,-4),(97.3,19.3),(94.3,22.3),(71,-1)])
+ cut=cut.union(poly([(74.82,-2.08),(95.86,18.96),(96.12,17.78),(75.28,-2.92)]))
+ roof=g.difference(rect(-5.62,13.378,76.75,19.75))
+ fill(roof.intersection(strip),5.987,.184,"bcb9ae","Concrete",.044)
+ fill(roof.difference(strip),7.44,.257,'cac5b6','Concrete',.048)
+ fill(g,floor,.109,'c9ba9f','Concrete',.034)
+ for edge in S.get_parts(g.simplify(.22).boundary):
+  pts=[complex(*p) for p in edge.coords]
+  for a,b in zip(pts,pts[1:]):
+   for segment in S.get_parts(S.LineString([xy(a),xy(b)]).difference(cut)):
+    if segment.length<.11:continue
+    c,d=[local(complex(*p)) for p in segment.coords]
+    axis=(d-c)/abs(d-c)
+    mid=(c+d)/2
+    if g.covers(S.Point(*xy(world(mid-axis*.32j)))):axis=-axis
+    t=s.child(*xy(mid),axis)
+    w=segment.length
+    t.box('Washington masonry',0,0,0,w+.07,.292,7.29,brick,'Brick',solid=True)
+    t.box('Limestone coping',0,0,7.19,w+.12,.44,.254,buff)
+    t.box('Flashing',0,0,7.433,w+.17,.502,.062,'79786d','Metal')
+    t.box('Plinth',0,0,.045,w+.072,.344,.384,'7f4935','Brick')
+    if w<4:continue
+    n=max(1,round(w/5.12))
+    for j in range(n):
+     x=w*((j+.5)/n-.5)
+     clerestory(t,x,-.171,5.39)
+     if mid.imag>47 or mid.real>91:
+      t.box('Brick pier',x-w/n*.45,-.205,.09,.57,.36,7.073,'894c36','Brick')
+      continue
+     span=min(2.94,w/n*.68)
+     t.box('Punched opening',x,-.158,1.053,span+.19,.071,1.978,'58382e','Brick')
+     t.box('Tinted window',x,-.205,1.157,span,.06,1.76,'304449','Glass',Reflectance=.14)
+     for k in (-1,0,1):t.box('Sash',x+k*span/2,-.259,1.12,.062,.068,1.825,sash,'Metal')
+     for z in (1.117,2.514,2.911):t.box('Rail',x,-.249,z,span+.102,.076,.058,sash,'Metal')
+     t.box('Projected sill',x,-.198,1.021,span+.242,.341,.093,buff)
+ # Transverse opening aligned to the path to the south.
+ for x in (18.54,23.1):
+  s.box('South return',x,5.87,.065,.231,12.158,4.06,brick,'Brick',solid=True)
+  for i in range(3):
+   s.box('Reveal',x,1.24+i*4.31,.125,.38,.43,3.93,buff)
+ s.box('Passage soffit',20.825,5.694,3.922,4.73,12.41,.235,cream)
+ s.box('South lintel',20.825,-.135,3.663,4.84,.56,3.642,brick,'Brick')
+ s.box('South coping',20.825,-.194,7.192,4.728,.806,.245,buff)
+ s.box('Passage fascia',20.825,-.421,3.497,4.94,.154,.656,buff)
+ s.label('Passage name','WASHINGTON CENTER',20.825,-.522,3.815,4.342,.345,'443629',face='Back')
+ for y in (2.18,6.05,9.79):
+  fixture=s.cylinder('Downlight',20.825,y,3.857,.292,.075,'fff2d4','Neon')
+  light(fixture,5,.56)
+ for y in (1.15,3.83,6.51,9.19,11.87):
+  s.box('Control joint',20.818,y,.132,4.32,.021,.017,'8b7d69')
+
+def barrel(s):
+ # Continuous corrugated light roof, with its axial purlins below the
+ # translucent panels. The south clerestory is open above a brick parapet.
+ x0,x1=-5.55,76.75
+ length=x1-x0
+ mid=(x0+x1)/2
+ for side in (-1,1):
+  y=16.565+side*3.228
+  s.box('Arcade beam',mid,y,3.476,length,.432,.732,cream)
+  s.box('Crown beam',mid,y,7.017,length,.46,.431,cream)
+  s.box('Gutter',mid,y,7.424,length,.517,.113,'74736b','Metal')
+  s.box('Arcade band',mid,y,4.184,length,.31,2.84 if side==1 else 1.216,brick,'Brick')
+  s.box('Recessed soffit',mid,y+side*1.501,3.509,length,2.929,.21,'f2ebd8')
+  for k in range(16):
+   x=x0+length*(k+.5)/16
+   if side==1:
+    clerestory(s,x,y-.161,5.199)
+    clerestory(s,x+1.71,y-.161,5.199)
+   else:
+    s.box('Sky opening return',x,y,4.15,.262,.424,2.909,cream)
+   # Keep the path from the library open below these upper uprights.
+   if side==1 or (abs(x-20.82)>2.72 and x>-.2):
+    if side==1:s.cylinder('Round arcade column',x,y,.111,.49,3.39,cream,'Concrete',solid=True)
+    else:s.box('Square arcade column',x,y,.111,.458,.485,3.39,buff,solid=True)
+   if k%2==1 or side==1:
+    s.box('Sconce bracket',x,y-side*.415,3.809,.152,.571,.176,sash,'Metal')
+    s.cylinder('Silver sconce',x,y-side*.702,3.564,.34,.741,'898e8b','Metal')
+    s.cylinder('Sconce rim',x,y-side*.702,3.55,.348,.058,charcoal)
+    lamp=s.cylinder('Opal lens',x,y-side*.702,3.54,.278,.03,'fff1cd','Neon')
+    if k%3==1:light(lamp,5.4,.48)
+ def arc(i):
+  a=(i/12-.5)*1.74
+  return (16.565+sin(a)*4.222,4.666+4.222*cos(a))
+ for j in range(13):
+  y,z=arc(j)
+  s.box('Purlin',mid,y,z-.067,length,.052,.074,'575854','Metal')
+  if j==12:continue
+  yy,zz=arc(j+1)
+  s.rod('Vault glazing',(mid,y,z),(mid,yy,zz),.054,'c6e0e2','Glass',False,length,
+        Transparency=.38,CastShadow=False)
+  for k in range(33):
+   x=x0+k*length/32
+   s.rod('Vault rib',(x,y,z-.048),(x,yy,zz-.048),.106,'545750','Metal',False,.109 if k%2==0 else .061)
+ for j in range(32):
+  x=x0+(j+.5)*length/32
+  s.box('Slab joint',x,16.56,.13,.021,11.21,.021,'8f8373')
+ for y in (13.31,19.795):s.box('Soffit line',mid,y,.13,length,.024,.021,'918575')
+
+ for x in (-5.548,76.748):
+  for j in range(16):
+   y=(j-7.5)*.389
+   top=4.666+sqrt(4.222**2-y*y)
+   bottom=7.147 if x<0 else 6.87
+   s.box('Vault end light',x,16.565+y,bottom,.052,.389,top-bottom,'9dc1bf','Glass',Transparency=.36,CastShadow=False)
+   s.box('Vault end bar',x,16.565+y-.189,bottom,.079,.032,top-bottom,'686967','Metal')
+  if x>0:
+   s.box('Bridge glass',x,16.56,4.15,.122,6.334,2.747,'a4c9c8','Glass',Transparency=.29)
+   for j in range(22):
+    s.box('Bridge light stile',x-.073,13.487+j*.29,4.13,.038,.022,2.774,cream)
+   for j in range(10):s.box('Bridge light bar',x-.073,16.56,4.165+j*.296,.035,6.334,.023,cream)
+   s.box('Bridge capping',x,16.56,6.815,.51,6.451,.359,cream)
+   s.box('Bridge sill',x,16.56,3.64,.51,6.451,.576,buff)
+
+def glass(t,x,w,base=.18,h=3.29):
+ if w<.12:return
+ n=max(1,round(w/1.51))
+ t.box('Store window',x,0,base,w,.072,h,'759295','Glass',Transparency=.64,Reflectance=.06,solid=True,CastShadow=False)
+ for i in range(n+1):
+  t.box('Storefront stile',x+w*(i/n-.5),0,base,.074,.137,h,sash,'Metal')
+ for z,k in [(base,.109),(base+1.012,.044),(base+h-.076,.081)]:
+  t.box('Storefront rail',x,0,z,w,.142,k,'9daba8','Metal')
+
+def shop(t,w,title,accent,opened=False,blade=False):
+ # +y points into a retail unit. Leave a genuine 2.46 m pair of open leaves.
+ for side in (-1,1):
+  glass(t,side*(w*.25+.62),w*.5-1.24)
+  x=side*1.238
+  t.box('Entry jamb',x,0,.133,.101,.18,3.424,'a9b1ad','Metal')
+  d=t.child(x,.021,1j*side) if opened else t.child(0,0)
+  # Rotate the leaves into the shop about the two outside pivots.
+  dx=.588 if opened else .588*side
+  d.box('Entry lite',dx,0,.224,1.147,.052,2.25,'648489','Glass',Transparency=.62,Reflectance=.065,solid=True)
+  for off in (-.551,.551):
+   d.box('Door stile',dx+off,0,.183,.073,.105,2.328,'aeb4b0','Metal')
+  for z,h in [(.168,.194),(1.14,.074),(2.443,.097)]:
+   d.box('Push rail',dx,0,z,1.164,.107,h,'9ca8a9','Metal')
+  d.cylinder('Door pull',dx+(.405 if opened else -side*.41),-.123,.941,.037,.477,'737c77')
+  for z in (1.01,1.349):d.rod('Mount',(dx+(.405 if opened else -side*.41),-.122,z),(dx+(.405 if opened else -side*.41),0,z),.033,'747874')
+ t.box('Entry glass',0,0,2.53,2.435,.097,.914,'445458','Glass',Transparency=.46)
+ t.box('Transom',0,0,2.492,2.56,.203,.112,sash,'Metal')
+ t.box('Tenant plaque',0,-.113,2.712,2.507,.095,.473,'252725','Metal')
+ t.label('Tenant',title,0,-.176,2.95,2.253,.214,'f2d79f',face='Back')
+ t.box('Shop head',0,0,3.447,w+.05,.2,.55,cream)
+ t.box('Entry flooring',0,.965,.136,2.31,1.446,.021,'464747','Fabric')
+ for x in (-w/2,w/2):
+  t.box('Shop pier',x,0,.119,.288,.37,3.381,buff,solid=True)
+ if blade:
+  # Letter both sides for arrivals from either end.
+  q=t.child(-w*.33,-.75,1j)
+  q.box('Hanger',.617,0,2.97,.194,.135,.133,charcoal,'Metal')
+  q.box('Blade',0,0,2.772,1.241,.077,.398,'272825','Metal')
+  q.box('Brand line',0,0,2.77,1.243,.091,.036,accent,'Metal')
+  for side in (-1,1):
+   q.label('Blade name',title,0,.063*side,2.976,1.116,.142,cream,face='Front' if side==1 else 'Back')
+
+def storefronts(s):
+ # Public circulation follows mapped retail points, not inferred lease lines.
+ s.box('West porch floor',-3.917,33.989,.06,3.572,36.714,.08,'d1c5ae')
+ s.box('Store ceiling',19.894,37.366,4.28,44.21,29.94,.22,'56524d')
+ s.box('Bookstore end',41.94,37.318,.081,.233,29.956,4.42,'bdac91',solid=True)
+ s.box('Store back',19.904,45.316,.081,44.12,.255,4.48,'e3d8c3',solid=True)
+ s.box('Store bulkhead',19.964,22.494,3.501,44.284,.292,1.032,'d8c7b0')
+ for x,w,name in [(3.12,10.46,'UCF CAMPUS STORE'),(17.25,17.8,'UCF CAMPUS STORE'),(33.991,15.68,'UCF CAMPUS STORE')]:
+  shop(s.child(x,22.49),w,name,gold,True)
+ # Bank counters and card services south of the long concourse.
+ services=[(4.55,8.81,'COMMUNITY OUTREACH','90663d'),(13.715,9.39,'FAIRWINDS','305b74'),
+           (28.14,9.87,'ADDITION FINANCIAL','96413a'),(37.661,9.08,'REVAMP','4e4b43'),
+           (48.185,11.87,'UCF CARD SERVICES','b68638')]
+ for i,(x,w,title,color) in enumerate(services):
+  t=s.child(x,10.72,-1)
+  shop(t,w,title,color,False,True)
+  t.box('Back wall',0,4.993,.13,w,.193,3.61,'ded4bc',solid=True)
+  t.box('Office ceiling',0,2.51,3.675,w,5.1,.207,cream)
+  t.box('Identity panel',0,4.815,.14,w*.66,.171,3.492,color)
+  t.label('Office name',title,0,4.706,2.232,w*.509,.433,cream,face='Back')
+  for end in (-1,1):t.box('Lease wall',end*w/2,2.48,.12,.208,5.081,3.687,'d9d3c0',solid=True)
+  for sign in (-1,1):
+   v=t.child(sign*w*.239,2.63)
+   v.box('Service desk',0,0,.149,2.53,.682,.953,oak,'Wood')
+   v.box('Service top',0,0,1.076,2.64,.807,.08,'f1eee8','Marble')
+   v.box('Kick',0,-.347,.152,2.52,.026,.148,charcoal)
+   v.box('Display arm',0,0,1.156,.091,.084,.272,sash,'Metal')
+   v.box('Display',0,0,1.286,.604,.092,.371,charcoal)
+   light(v.box('Office strip',0,-.352,3.644,1.612,.186,.039,'fff9da','Neon'),4.61,.41)
+ # Card readers and private rooms remain display-only. No personal data.
+ s.box('Service return',11.992,10.72,3.437,24.052,.288,.31,buff)
+ s.box('Store arcade end',-2.115,21.116,.078,.217,2.87,3.5,buff,solid=True)
+ for a,b in [(42,60.64),(60.64,65.15)]:
+  s.box('Arcade brickwork',(a+b)/2,22.47,.053,b-a,.268,4.125,brick,'Brick',solid=True)
+  s.box('Arcade base',(a+b)/2,22.297,.145,b-a,.158,.224,'6d4534','Brick')
+ s.box('South masonry',59.625,10.72,.02,11.025,.286,3.868,brick,'Brick',solid=True)
+ # Folded storefront facing the elbow at the eastern end.
+ shop(s.child(71.91,10.72,-1),13.55,"Domino's",'0076aa',True,True)
+ shop(s.child(73.51,22.49),16.732,'Chick-fil-A','be2037',True,True)
+ for x in (65.19,78.652):
+  s.box('Pizza return',x,6.165,.128,.181,9.171,3.991,brick,'Brick',solid=True)
+ s.box('Pizzeria ceiling',71.88,6.225,3.911,13.546,9.125,.214,'e7d6bc')
+ s.box('Dining ceiling',80.35,30.08,3.948,30.172,16.917,.216,'dbceb9')
+ s.box('Dining room end',65.155,30.571,.129,.24,16.401,4.192,brick,'Brick',solid=True)
+ s.box('Dining room back',80.35,38.057,.118,30.328,.25,4.133,'c4a486',solid=True)
+ s.box('Dining side',81.81,21.268,.114,.231,2.453,4.07,brick,'Brick',solid=True)
+ rail(s,81.81+20.06j,93.72+14.62j,.15,.229,3.969,brick,'Brick','Dining corner',solid=True)
+ rail(s,78.652+10.72j,83.62+6.15j,.08,.221,3.956,brick,'Brick','Pizza corner',solid=True)
+ # Brick returns above the glazing close the space behind the upper bands.
+ for y in (10.722,22.494):s.box('Upper gallery',38.451,y,3.736,80.93,.246,3.565,brick,'Brick')
+
+def west(t):
+ # Frontage in west elevation coordinates. Open square bay and gable in
+ # front of the long west glass return. Round columns carry the entablature.
+ s=t.child(-5.411,16.64,-1j)
+ # The -y side faces outward (west). Negative local x runs toward the store.
+ glass(s.child(0,3.296),-19.98,31.148)
+ for z,h,d,c in [(3.438,.754,3.517,buff),(4.19,2.79,.282,brick),(6.958,.396,.443,buff),(7.322,.121,.59,'71665a')]:
+  s.box('West course',-19.992,1.631 if d>1 else .074,z,31.269,d,h,c,'Brick' if c==brick else 'Concrete')
+ for j in range(10):clerestory(s,-6.22-j*3.034,-.095,4.629)
+ for j in range(7):
+  x=-4.69-j*5.062
+  s.cylinder('Porch column',x,.069,.09,.626,3.461,cream,'Concrete',solid=True)
+  s.cylinder('Porch capital',x,.069,3.382,.677,.096,buff,'Concrete')
+ s.label('West lettering','John T. Washington Center',-19.533,-.144,6.119,15.618,1.038,'d6a353',font='Garamond',face='Back')
+ for x in (-4.062,4.062):
+  s.box('Gable pier',x,-.397,.13,.694,.64,3.791,buff,solid=True)
+  s.box('Porch trim',x,-.397,3.449,.801,.771,.297,cream)
+  s.box('Return beam',x,2.109,3.659,.671,5.564,.69,cream)
+ s.box('West header',0,-.394,3.67,8.859,.647,.743,cream)
+ s.box('Gable wall',0,-.389,4.39,8.169,.374,1.349,brick,'Brick')
+ # Infill below the sloping roof without a solid panel over the passage.
+ for i in range(42):
+  x=(i-20.5)*.195
+  h=2.102*(1-abs(x)/4.13)
+  s.box('Brick pediment',x,-.389,5.72,.197,.372,h,brick,'Brick')
+ for d in (-1,1):
+  s.rod('Gable apron',(4.48*d,-.404,5.616),(0,-.404,7.956),.307,cream,'Concrete',False,.695)
+  s.rod('Standing seam',(4.53*d,1.68,5.756),(0,1.68,8.087),.091,'807668','Metal',False,5.421)
+  for i in range(13):
+   y=-.941+i*.428
+   s.rod('Roof rib',(4.53*d,y,5.821),(0,y,8.156),.063,'ada089','Metal',False,.049)
+ s.label('University mark','UCF',0,-.618,5.536,1.693,.746,gold,face='Back')
+
+def painting(t,name,coords,color,layer):
+ # Flat polygonal paint in the plane of the wall. Wedges carry the native
+ # brick normal map, without downloaded textures or external image IDs.
+ surface=S.Polygon(coords)
+ if not surface.is_valid:surface=surface.buffer(0)
+ for tri in S.get_parts(S.constrained_delaunay_triangles(surface)):
+  a,b,c=[complex(*q) for q in list(tri.exterior.coords)[:3]]
+  if max(abs(c-a),abs(c-b))>abs(a-b):
+   a,b,c=(a,c,b) if abs(c-a)>abs(c-b) else (c,b,a)
+  v=(b-a)/abs(b-a)
+  foot=a+v*((c-a)/v).real
+  if abs(c-foot)<.016:continue
+  up=(c-foot)/abs(c-foot)
+  for end in (a,b):
+   if abs(foot-end)<.016:continue
+   back=(foot-end)/abs(foot-end)
+   sign=up.real*back.imag-up.imag*back.real
+   u=t.u
+   rot=[u.imag*sign,u.real*up.real,u.real*back.real,0,up.imag,back.imag,
+        u.real*sign,-u.imag*up.real,-u.imag*back.real]
+   p=(end+c)/2
+   t.add(name,p.real,-.011*layer,p.imag,(.019,abs(c-foot),abs(foot-end)),color,
+         'Brick',rot=rot,cls='WedgePart',CastShadow=False)
+
+def portrait(t):
+ # Original graphic study of Dr Washington, jacket and gold tie. Facets
+ # are laid out by hand, separate from the actual artwork on the plaza.
+ def shape(layer,c,*points):painting(t,'Portrait paint',points,c,layer)
+ ink='29272c'
+ shape(1,'333846',(0,.02),(.17,1.35),(1.83,2.28),(3.28,2.27),(5.19,1.28),(5.26,.02))
+ shape(2,'555d6a',(.08,.04),(.23,1.28),(1.85,2.15),(2.03,.04))
+ shape(2,'e3dacc',(1.39,1.96),(3.42,2.14),(3.79,1.66),(2.82,.02),(2.29,.02))
+ shape(3,'b27628',(2.09,1.41),(2.58,1.68),(2.95,1.47),(2.71,1.08),(2.92,.02),(2.25,.02),(2.41,1.1))
+ shape(4,'ebbb48',(2.19,1.39),(2.69,1.5),(2.54,1.09),(2.66,.02),(2.3,.02),(2.46,1.1))
+ shape(4,'fff6dd',(1.53,1.99),(1.86,2.28),(2.5,1.73),(1.98,1.08))
+ shape(4,'fffbeb',(2.57,1.74),(3.43,2.38),(3.56,1.75),(3.06,1.14))
+ shape(3,ink,(1.44,2.09),(.84,1.26),(1.32,1.17),(1.05,.9),(2.17,.05),(2.36,.05))
+ shape(3,'515465',(3.51,2.14),(4.14,1.25),(3.78,1.15),(4.06,.85),(2.91,.04),(2.77,.04))
+ shape(5,ink,(1.01,3.62),(.93,4.31),(1.17,4.9),(1.74,5.48),(2.51,5.71),(3.27,5.58),(3.85,5.07),(4.12,4.49),(3.96,3.18),(3.41,2.51),(1.64,2.46))
+ shape(6,'724435',(.97,3.17),(.88,3.63),(1.12,3.69),(1.31,4.37),(1.94,4.91),(2.92,4.9),(3.55,4.39),(3.79,3.59),(4.04,3.68),(3.97,3.04),(3.64,2.82),(3.39,2.24),(2.81,1.77),(2.23,1.75),(1.64,2.18),(1.25,2.97))
+ shape(7,'b8734d',(1.22,3.71),(1.45,4.45),(2.11,4.88),(2.85,4.84),(3.48,4.31),(3.29,3.66),(3.69,3.26),(3.03,2.12),(2.59,1.91),(2.03,2.03),(1.49,2.53))
+ shape(8,'d49b65',(1.38,4.12),(1.69,4.58),(2.21,4.76),(2.79,4.61),(2.58,4.05),(2.13,3.76),(1.82,3.99))
+ shape(8,'8d4d3c',(3,4.68),(3.53,4.3),(3.36,3.73),(2.47,3.64),(2.78,3.98))
+ for x in (1.79,2.955):
+  shape(9,'48302d',(x-.481,3.63),(x-.26,3.851),(x+.14,3.876),(x+.426,3.72),(x+.332,3.61),(x,3.71))
+  shape(9,'f1dcb7',(x-.302,3.495),(x-.09,3.613),(x+.12,3.61),(x+.307,3.516),(x+.03,3.424))
+  shape(10,ink,(x-.13,3.588),(x+.048,3.614),(x+.09,3.473),(x-.033,3.411),(x-.141,3.49))
+  shape(11,'fff3ca',(x-.075,3.574),(x-.017,3.576),(x-.036,3.526))
+ shape(10,'d9a473',(2.25,3.7),(2.416,3.49),(2.489,3.079),(2.177,3.016))
+ shape(11,'57332b',(1.976,3.013),(2.108,3.132),(2.39,3.011),(2.66,3.129),(2.813,3.004),(2.4,2.902))
+ shape(10,'e5a76e',(1.37,3.205),(1.707,3.301),(1.992,3.15),(1.573,2.79))
+ shape(10,'dc965e',(2.788,3.172),(3.33,3.367),(3.481,3.21),(3.176,2.79))
+ shape(11,ink,(1.532,2.46),(1.743,2.788),(2.207,2.936),(2.449,2.876),(2.658,2.922),(3.068,2.803),(3.335,2.494),(2.734,2.676),(2.238,2.677))
+ shape(12,'733727',(1.605,2.548),(2.391,2.609),(3.148,2.566),(2.811,2.251),(2.411,2.186),(1.984,2.298))
+ shape(13,'fff2cf',(1.78,2.552),(2.414,2.547),(3.03,2.556),(2.705,2.366),(2.18,2.372))
+ shape(13,'dc9266',(2.113,2.109),(2.617,2.149),(2.806,2.061),(2.489,1.926),(2.17,1.983))
+
+def color_band(t,length,h):
+ # Original abstract ribbon. Each continuous offset is in the wall plane.
+ t.box('Blue ground',length/2,.051,0,length,.093,h,'5397bc','Brick')
+ rng=Random(1979)
+ for j in range(13):
+  a=length*j/13
+  b=length*(j+1)/13
+  d=h*(.2+.53*rng.random())
+  painting(t,'Painted band',[(a,0),(b,0),(b,d),(a,h*.34)],
+           ['d98939','16717b','ddab36','54888e','477298','395279'][j%6],1)
+  painting(t,'Upper ribbon',[(a,h),(b,h),(b,h*.68),(a,h*.89)],
+           ['317095','1c4d69','62b5cb','da963c','1d334c'][j%5],2)
+ for i in range(6):
+  x=(i+.12)*length/6
+  painting(t,'Stroke',[(x,h*.12),(x+.039*length,h*.46),(x+.088*length,h*.2),(x+.057*length,h*.41)],
+           'ffca52' if i%2 else 'de6242',3)
+
+def east(s):
+ # The eastern face is diagonal, perpendicular to the exiting footway.
+ t=s.child(88.096,10.714,polar(pi/4))
+ t.box('East soffit',-3.811,2.576,3.414,27.79,5.197,.294,'e6dbbe')
+ t.box('Mural frieze',-4.121,.146,3.529,18.96,.486,2.454,brick,'Brick')
+ t.box('Portrait pier',7.981,.107,.066,5.297,.525,5.939,'f0ebe2','Brick',solid=True)
+ t.box('Return pier',-15.912,.116,.053,4.567,.521,5.952,brick,'Brick',solid=True)
+ portrait(t.child(5.348,-.17,z=.105))
+ color_band(t.child(-13.62,-.189,z=3.612),18.964,2.346)
+ t.box('Name ground',-4.206,-.254,3.971,16.819,.039,1.129,'4c7597','Brick')
+ t.label('Plaza inscription','DR. JOHN T. WASHINGTON CENTER',-4.206,-.304,4.536,16.202,.934,'fff8e7',face='Back')
+ t.box('Parapet cap',-3.831,.106,5.99,29.014,.671,.106,'e5e0cd')
+ for x in (-12.831,-7.956,-3.932,3.294):
+  t.cylinder('East column',x,1.17,.118,.493,3.341,buff,'Concrete',solid=True)
+  t.cylinder('Column drum',x,1.17,3.319,.546,.132,cream,'Concrete')
+ for dx in (-12,-5,1):
+  light(t.cylinder('Entrance can',dx,2.37,3.383,.243,.042,'ffefce','Neon'),5.1,.41)
+ # Slab returns to the second storey behind the low entrance.
+ t.box('Roof setback',-3.5,3.86,5.762,27.535,.321,1.716,brick,'Brick')
+ t.box('Setback coping',-3.5,3.862,7.444,27.642,.474,.087,buff)
+
+def bookcase(t,seed,rows=4):
+ rng=Random(seed+4789)
+ t.box('Shelf carcass',0,0,.034,3.626,.61,rows*.317+.094,'735337','Wood',solid=True)
+ palette=['d9c9aa','894b44','2c444b','bec2b4','b5843c','62848d','404656','a45d32','425a48']
+ for j in range(rows):
+  z=.123+j*.317
+  t.box('Maple shelf',0,0,z-.046,3.692,.901,.049,'bf9362','Wood')
+  # Group copies of a title with uneven heights, jacket bands and face-outs.
+  for side in (-1,1):
+   for k in range(9):
+    x=(k-4)*.397
+    h=rng.uniform(.205,.267)
+    c=rng.choice(palette)
+    t.box('Textbooks',x,.351*side,z,.384,.134,h,c,'SmoothPlastic',CastShadow=False)
+    if (k+j+seed)%3==1:
+     t.box('Jacket band',x,.423*side,z+h*.71,.382,.017,.027,'d9c390',CastShadow=False)
+    if (k+j)%5==3:
+     t.box('Face out',x,.437*side,z,.192,.061,.26,rng.choice(palette),CastShadow=False)
+     t.box('Title',x,.473*side,z+.142,.134,.017,.039,cream,CastShadow=False)
+ t.box('Shelf crown',0,0,.1+rows*.317,3.734,.926,.061,'b88758','Wood')
+
+def apparel(t,color):
+ t.box('Retail island',0,0,.029,2.451,1.173,.688,'613f2e','Wood',solid=True)
+ t.box('Oak island top',0,0,.701,2.56,1.228,.06,oak,'Wood')
+ for i in range(5):
+  for side in (-1,1):
+   count=2+(3*i+side)%4
+   for k in range(count):
+    t.box('Folded tees',(i-2)*.475,side*.289,.772+.052*k,.423,.483,.053,color if k%3 else 'eee8dc','Fabric')
+   t.box('College stripe',(i-2)*.475,side*.289,.77+.052*count,.327,.093,.017,'b79644','Fabric')
+
+def bookstore(s):
+ from union_dining import counter,cafe_table
+ from union_space import planter
+ t=s.child(0,0,z=floor)
+ counter(t,3.68,36.61,1,9.12,'FOXTAIL COFFEE CO.','402e26',['ESPRESSO','COLD BREW','BAKERY'],'Wood')
+ for x in (.05,2.55,5.06,7.6):
+  t.cylinder('Pendant cord',x,35.834,2.639,.019,1.61,charcoal)
+  t.cylinder('Lamp shade',x,35.834,2.442,.325,.21,'352b24')
+  t.cylinder('Pendant rim',x,35.834,2.429,.387,.034,'b88d4b')
+  light(t.ball('Edison bulb',x,35.834,2.383,.136,.136,.171,'fff0be','Neon'),3.4,.28)
+ for j,(x,y) in enumerate([(-.186,26.443),(-.132,29.865),(.12,33.37),(6.66,26.59),(6.55,30.52),(6.46,33.522),(10.471,32.12),(10.32,28.36)]):
+  cafe_table(t,x,y,polar(.719*j))
+ for x,y in [(1.31,23.54),(9.8,35.55),(14.638,24.21),(38.99,23.7)]:
+  planter(t,x,y,r=.396,tall=1.47)
+ for j in range(3):
+  for i in range(3):
+   bookcase(t.child(15.292+6.245*i,32.918+4.569*j,1j),i+4*j)
+ for j in range(3):
+  for i in range(3):
+   color=['2e3034','e4ae34','343431'][(j+i)%3]
+   apparel(t.child(22.126+4.107*i,25.48+j*2.428,polar(.105)),color)
+ for x,words in ((16.32,'COURSE MATERIALS'),(25.8,'GENERAL READING'),(35.7,'KNIGHTS GEAR')):
+  for dx in (-1.39,1.39):t.cylinder('Sign cable',x+dx,31,3.255,.022,.953,charcoal)
+  t.box('Wayfinding panel',x,31,2.636,3.929,.093,.633,'252525')
+  t.label('Store section',words,x,30.934,2.985,3.492,.263,'e8c067',face='Back')
+  t.box('Gold edge',x,31,2.636,3.933,.102,.052,'e4b245')
+ for x in (10.5,18.93,28.631,38.49):
+  for y in (28.54,37.231):
+   t.box('Timber post',x,y,0,.391,.391,4.164,'8a5938','Wood',solid=True)
+   t.box('Post shoe',x,y,0,.426,.426,.258,charcoal,'Metal')
+ for y in (25.78,30.128,35.326,40.433,44.05):
+  for x in (3,12,21,30,38):
+   light(t.box('Store luminaire',x,y,3.946,3.82,.213,.072,'fff5db','Neon'),7.4,.66)
+ for x in (13.584,19.476,25.392,31.28,37.3):
+  t.box('Display panel',x,45.054,0,5.801,.215,4.11,'3a3835')
+  for k in range(4):
+   t.box('Stock shelf',x,44.67,.452+k*.701,5.72,.556,.065,oak,'Wood')
+   for j in range(10):
+    t.box('Boxed merchandise',x+(j-4.5)*.541,44.704,.529+k*.701,.482,.412,.328,['dfd2b2','ac7a4b','70604d','38312a'][(j+k)%4])
+ # Circular blade on the round column nearest the bookstore café.
+ q=t.child(2.19,19.003,1j)
+ q.box('Sign arm',.453,0,3.064,.883,.078,.074,charcoal,'Metal')
+ for y,d,c in [(0,.866,'222725'),(.057,.817,cream),(-.057,.817,cream),(.078,.778,'292929'),(-.078,.778,'292929')]:
+  q.rod('Coffee blade',(0,y-.016,2.847),(0,y+.016,2.847),d,c)
+ for direction in (-1,1):
+  front='Front' if direction==1 else 'Back'
+  q.label('Coffee mark','Foxtail',0,direction*.109,2.909,.642,.197,cream,'Garamond',front)
+  q.label('Coffee mark','COFFEE CO.',0,direction*.109,2.732,.503,.069,cream,face=front)
+
+def dining(s):
+ from union_dining import counter,cafe_table,chair
+ from union_space import planter
+ t=s.child(0,0,z=floor)
+ counter(t,72.016,4.956,-1,9.127,"Domino's",'096698',['PIZZA','SIDES','DRINKS'])
+ counter(t,77.59,34.846,1,12.04,'Chick-fil-A','9c2334',['ENTRÉES','SALADS','BEVERAGES'])
+ for x,y in [(67.361,8.87),(76.446,8.841),(68.317,25.262),(68.317,28.386),(68.317,31.51),(68.317,34.634),(78.86,25.181),(78.86,28.57)]:
+  cafe_table(t,x,y,polar(y*.69),.437)
+ for j in range(6):
+  y=21.73+j*2.632
+  q=t.child(92.953,y,1j)
+  q.box('Banquette back',0,-1.099,.139,2.622,.231,1.014,'683732','Fabric',solid=True)
+  q.box('Banquette base',0,-.725,.016,2.616,.629,.363,'452e29','Wood',solid=True)
+  for dx in (-.632,.632):
+   q.box('Booth seat',dx,-.734,.371,1.249,.658,.113,'9e5744','Fabric',solid=True,cls='Seat',CanTouch=False)
+   q.cylinder('Table foot',dx*.56,0,.012,.399,.05,charcoal)
+   q.cylinder('Pedestal',dx*.56,0,.051,.069,.697,charcoal)
+   chair(q,dx*.68,.79,-1,'3a3832','Dining chair')
+  q.box('Dining surface',0,0,.74,1.677,.786,.064,'c59a72','Wood',solid=True)
+ for i in range(3):
+  for j in range(3):
+   q=t.child(82.19+j*3.195,23.85+i*4.268,1j)
+   q.cylinder('Pedestal',0,0,.028,.12,.731,'4b4a46')
+   q.box('Café top',0,0,.736,1.54,.832,.052,'d0ab82','Wood',solid=True)
+   for side in (-1,1):
+    for d in (-1,1):chair(q,d*.391,side*.806,-side,'9c3334' if j%2 else '423733','Dining chair')
+ for x,y in [(66.246,23.63),(80.628,23.65),(90.136,36.929),(86.72,19.94)]:planter(t,x,y,r=.481,tall=1.922)
+ for y in (24.679,29.428,34.252):
+  for x in (69.22,75.8,82.32,89.52):
+   light(t.cylinder('Dining disk',x,y,3.728,.435,.075,'ffefce','Neon'),6.42,.76)
+ for x in (68.285,72.342,76.56):
+  light(t.cylinder('Dining disk',x,8.468,3.667,.409,.112,'fff6e6','Neon'),5.67,.63)
+
+def furnishings(s):
+ from union_gardens import bench
+ from union_space import planter
+ for x in (10.8,31.4,52.36,67.43):
+  planter(s,x,17.961,.149,.686,1.857,'b17350')
+ for x,y,d in [(7.67,21.451,-1),(12.46,21.451,-1),(47.37,21.51,-1),(55.32,21.51,-1),(58.2,11.48,1),(62.43,11.48,1)]:
+  t=s.child(x,y,d)
+  bench(t)
+  for j in range(5):t.box('Bench back',0,-.286,.606+j*.09,2.153,.042,.073,'4a4239','Wood')
+  for a in (-.891,.891):t.box('Back strap',a,-.312,.434,.058,.076,.547,charcoal,'Metal')
+ for x,y in ((13.87,21.52),(46.13,11.61),(56.84,21.461),(77.2,11.74)):
+  s.cylinder('Bin',x,y,.146,.56,.852,'272a2c',solid=True)
+  s.cylinder('Top',x,y,.979,.591,.107,'4e5354')
+  s.cylinder('Slot',x,y,1.081,.361,.018,'1b1b1a')
+ color_band(s.child(-4.941,19.514,z=3.503),17.289,.639)
+ for x,y,d,words in [(8.867,20.96,1,'UCF CAMPUS STORE'),(50.61,12.574,-1,'CARD SERVICES'),(70.945,20.891,1,'PICKUP')]:
+  t=s.child(x,y,d)
+  t.cylinder('Stanchion base',0,0,.149,.391,.035,'29292a')
+  t.cylinder('Stanchion',0,0,.176,.04,1.061,'2d302e')
+  t.box('Notice frame',0,0,1.082,.574,.058,.681,'333639')
+  t.box('Notice',0,-.036,1.104,.529,.021,.622,'f6efdc')
+  t.label('Notice title',words,0,-.064,1.589,.482,.121,'343239',face='Back')
+  for i in range(5):t.box('Notice print',-.021,-.062,1.215+.054*i,.394-i%2*.05,.016,.019,'988e7a')
+
+def build(put,parts,fill,g):
+ s=Site(put,parts,O,U)
+ perimeter(s,g,fill)
+ barrel(s)
+ east(s)
+ west(s)
+ storefronts(s)
+ furnishings(s)
+ bookstore(s)
+ dining(s)

@@ -1,3 +1,4 @@
+import washington
 import tower_shell,tower_court,student_union,union_gardens
 import community127
 import memory_mall,knights_plaza,arena_shell,arena,plaza_crossings
@@ -242,6 +243,11 @@ for i,(tags,g) in B.items():
   height=11.1 if i==s120.center else 5.92
  if i==s119.house:col='e6dfca'
  if i in gp.colors:col=gp.colors[i]
+ if i==washington.key:
+  washington.build(part,parts,fill,g)
+  inventory.append([i,name,k,height,len(parts),'reference-based sample interior'])
+  write('Buildings/'+i,'Model')
+  continue
  if garage:
   col='bdb6a6'
   count=parking.levels(name,g)
