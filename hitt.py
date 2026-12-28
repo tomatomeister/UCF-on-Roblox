@@ -80,7 +80,16 @@ def shell(put,parts,a,b,g,entry):
    s.box('Connector mullion',x,.087,z,.073,.236,H-z,'aabac0','Metal')
   for h in (3.025,3.653,5.35,7.33,9.19,11.056):
    s.box('Connector transom',0,.099,h,w+.07,.194,.096,'b7bcb7','Metal')
-  s.box('Connector overhang',0,.686,H-.21,w+.42,1.814,.276,'c4c0ad','Metal')
+  # Dark aluminum pressure caps over the glass and graduated spandrels.
+  # Set the reveals just in front of each slab line, preserving sightlines.
+  for z in (3.676,7.337,10.993):
+   s.box('Spandrel frit',0,.102,z-.42,w,.052,.39,'5e7880','Glass',Transparency=.176)
+   s.box('Spandrel bead',0,.194,z-.43,w,.073,.048,'9aafb1','Metal')
+  for k in range(n+1):
+   x=w*(k/n-.5)
+   base=3.07 if any(abs(x-d)<1.344 for d in openings) else .11
+   s.box('Pressure cap',x,.208,base,.041,.042,H-base,'536566','Metal')
+  s.box('Slab closure',0,.114,H-.205,w+.071,.429,.198,'b6c1c2','Metal')
   if openings:
    x=openings[0]
    s.box('Projecting portal',x,1.497,3.219,7.45,3.14,.285,'8c8b86','Metal')
@@ -270,7 +279,7 @@ def north_border(t):
  for y in (1.61,7.07):
   t.rod('Rail return',(-2.113,y,.52),(-2.113,y,1.053),.063,'a8aeb0')
  # Stagger the deep shrub layer, grasses, and small shade trees.
- for x,y,h,w,name in [(-7.25,4.36,7.95,7.65,'Magnolia2'),(-4.29,7.14,5.65,4.41,'Myrtle2'),
+ for x,y,h,w,name in [(-7.25,4.36,6.95,4.86,'Fan2'),(-6.82,3.178,5.87,4.2,'Fan1'),(-8.17,4.86,6.14,4.41,'Fan2'),
                        (5.59,5.62,6.77,4.48,'Myrtle1'),(4.83,11.1,5.72,3.71,'Myrtle2')]:
   start=len(t.parts)
   tree(t.child(x,y,polar(y)),h,w,name,round(y*103))

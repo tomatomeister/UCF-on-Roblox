@@ -243,13 +243,14 @@ def storefronts(s):
  shop(s.child(73.51,22.49),16.732,'Chick-fil-A','be2037',True,True)
  for x in (65.19,78.652):
   s.box('Pizza return',x,6.165,.128,.181,9.171,3.991,brick,'Brick',solid=True)
+ rail(s,92.11+15.331j,95.595+18.831j,.065,.261,5.893,brick,'Brick','East return',solid=True)
  s.box('Pizzeria ceiling',71.88,6.225,3.911,13.546,9.125,.214,'e7d6bc')
  s.box('Dining ceiling',80.35,30.08,3.948,30.172,16.917,.216,'dbceb9')
  s.box('Dining room end',65.155,30.571,.129,.24,16.401,4.192,brick,'Brick',solid=True)
  s.box('Dining room back',80.35,38.057,.118,30.328,.25,4.133,'c4a486',solid=True)
  s.box('Dining side',81.81,21.268,.114,.231,2.453,4.07,brick,'Brick',solid=True)
- rail(s,81.81+20.06j,93.72+14.62j,.15,.229,3.969,brick,'Brick','Dining corner',solid=True)
- rail(s,78.652+10.72j,83.62+6.15j,.08,.221,3.956,brick,'Brick','Pizza corner',solid=True)
+ rail(s,81.81+20.06j,92.11+15.331j,.15,.229,3.969,brick,'Brick','Dining corner',solid=True)
+ rail(s,78.652+10.72j,83.292+6.427j,.08,.221,3.956,brick,'Brick','Pizza corner',solid=True)
  # Brick returns above the glazing close the space behind the upper bands.
  for y in (10.722,22.494):s.box('Upper gallery',38.451,y,3.736,80.93,.246,3.565,brick,'Brick')
 
@@ -521,6 +522,7 @@ def furnishings(s):
 def build(put,parts,fill,g):
  s=Site(put,parts,O,U)
  perimeter(s,g,fill)
+ library_plaza(s,g,fill)
  barrel(s)
  east(s)
  west(s)
@@ -528,3 +530,58 @@ def build(put,parts,fill,g):
  furnishings(s)
  bookstore(s)
  dining(s)
+
+def library_plaza(s,g,fill):
+ # The historic plan places both wings on one level pad. Follow the mapped
+ # curved pedestrian route and the two existing oak centers, keeping the
+ # accessible branch and all four exits unobstructed.
+ from tower_court import shrub
+ from plaza_landscape import tuft
+ rng=Random(8081)
+ centers=(96.91+2.59j,104.10+10.77j)
+ def circle(v,r):return S.Point(*xy(world(v))).buffer(r,quad_segs=11)
+ island,grove=[circle(q,r) for q,r in zip(centers,(2.306,1.909))]
+ # Separate exposed fields of paving rather than stacking coplanar faces.
+ plaza=poly([(74.94,-2.115),(95.63,18.618),(98.69,17.061),(106.9,19.38),
+             (111.72,15.16),(108.17,4.99),(105.81,1.38),(100.76,-2.81),
+             (96.63,-4.86),(94.32,-6.06),(89.42,-2.24),(87.08,-3.132),
+             (85.12,-6.91),(83.77,-6.43),(81.68,-4.98),(77.16,-5.511)]).difference(g)
+ arc=S.LineString([xy(world(q)) for q in (88.1+2.2j,92.9-.1j,97.4-.8j,102.3+1.4j,106.3+5.3j,109.2+15.7j)])
+ pavers=arc.buffer(1.49,quad_segs=6).intersection(plaza)
+ curb=arc.buffer(1.64,quad_segs=6).intersection(plaza)
+ # The native footways are 116 mm above the pad. Keep the finish beneath
+ # the door threshold but clear of pedestrian slabs at 1:1 scale.
+ fill(plaza.difference(curb.union(island).union(grove)),.13,.106,'d5cbb7','Concrete',.013)
+ fill(pavers,.131,.101,'ac745f','Pavement',.015)
+ fill(curb.difference(pavers),.132,.099,'ddd3bf','Concrete',.014)
+ t=s.child(88.096,10.714,polar(pi/4))
+ for j in range(9):
+  x=-13.17+2.756*j
+  depth=min(6.05,1.42+(x+13.17)*.615)
+  t.box('Plaza joint',x,-depth/2,.114,.022,depth,.02,'a0937e')
+ # Paving on the other side continues into the west arcade.
+ fill(poly([(-5.54,12.24),(-5.48,23.22),(-8.07,22.27),(-12.41,17.937),(-12.84,15.062),(-8.04,12.054)]).difference(g),.133,.118,'c9bfa9','Concrete',.042)
+ for idx,(q,r,shape) in enumerate([(centers[0],2.306,island),(centers[1],1.909,grove)]):
+  fill(shape,.157,.122,'584737','Ground',.013)
+  s.ring('Tree well',*xy(q),.044,r,.142,.162,'d8caae',n=44)
+  for j in range(29):
+   a=polar(j*2.399+.41*idx)
+   v=q+a*(r-.34-.414*(j%3))
+   if j%3:shrub(s,*xy(v),rng,rng.uniform(.491,.797))
+   else:tuft(s,*xy(v),.151,rng,rng.uniform(.537,1.035))
+ # Nested limestone seat ledges face the arc, outside the mapped diagonal
+ # and the library approach. The low segment terminates in solid end blocks.
+ q=centers[0]
+ for count,(radius,start,end,z) in enumerate([(5.34,-1.891,-.966,.371),(5.97,-1.866,-1.073,.624),(6.58,-1.842,-1.142,.878)]):
+  n=10
+  for j in range(n):
+   a=q+polar(start+(end-start)*j/n)*radius
+   b=q+polar(start+(end-start)*(j+1)/n)*radius
+   rail(s,a,b,.039,.621,z-.041,'b4a78f','Concrete','Terrace riser',solid=True)
+   rail(s,a,b,z-.004,.656,.074,'dfd4bf','Concrete','Limestone seat')
+   if j%3==0:
+    axis=(b-a)/abs(b-a)
+    rail(s,a-.31j*axis,a+.31j*axis,z+.055,.019,.019,'897e6f','Concrete','Cap seam')
+ # Low wayfinding strips on the west edge, flush with the approach.
+ for i in range(3):
+  t.box('Entry band',-1.19,-.527-.106*i,.119,15.681,.042,.017,'947c65')

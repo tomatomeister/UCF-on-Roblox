@@ -154,14 +154,42 @@ def solarium(s):
   kit.glow(s.cylinder('Solarium fill',2.024,y,3.06,.096,.084,'fff5e2','SmoothPlastic',Transparency=1),1.414,29)
 
 def raised(s):
- # Roof cut and upper room share the same four bounds as the connector.
- for axis,x,y,w,gl in [(1,.333,109.972,11.643,True),(1,.333,96.735,11.643,False),(1j,-5.463,103.35,13.392,True),(1j,6.126,103.35,13.392,False)]:
-  t=s.child(x,y,axis)
-  t.box('Solarium clerestory',0,0,11.257,w,.18,3.533,'87aec2' if gl else 'cfbea2','Glass' if gl else 'Concrete',solid=True,Transparency=.66 if gl else 0)
-  for j in range(7):t.box('Solarium mullion',w*(j/6-.5),0,11.259,.086,.301,3.586,'c5cacb','Metal')
-  t.box('Solarium head',0,0,14.135,w,.317,.113,'bcbdba','Metal')
- s.box('Solarium roof',.337,103.352,14.724,12.132,13.945,.341,'b8ab92',solid=True)
- s.box('Solarium ceiling',.337,103.352,14.636,11.596,13.254,.094,'e8e6de')
+ # At the glass corner the thin white roof climbs in both directions
+ # towards the plaza. Keep the four original opening coordinates.
+ import numpy as np
+ from tension import triangle
+ def top(x,y):return 17.943-.149*(x+5.463)-.105*(109.972-y)
+ def point(x,y,z):
+  q=s.loc(x,y)
+  return np.array([q.real,z,-q.imag])
+ corners=[(-6.92,111.48),(7.52,111.48),(7.52,95.47),(-6.92,95.47)]
+ for z,th,c in [(0,.212,'dfdfd9'),(-.124,.048,'f4f2e9')]:
+  a,b,c1,d=[point(x,y,top(x,y)+z) for x,y in corners]
+  triangle(s.put,a,b,c1,'Sloping canopy',c,'Metal',th)
+  triangle(s.put,c1,d,a,'Sloping canopy',c,'Metal',th)
+ for (x,y),(X,Y) in zip(corners,corners[1:]+corners[:1]):
+  for dz,h,c in [(.087,.074,'faf9f4'),(-.013,.135,'c1c4c4'),(-.127,.063,'ffffff')]:
+   s.rod('Folded eave',(x,y,top(x,y)+dz),(X,Y,top(X,Y)+dz),h,c,'Metal',False,.147)
+ # True sloped clerestory heads, continuous from the plaza corner to
+ # the opaque mechanical returns. No flat fascia across the view.
+ for x,y,X,Y,gl in [(-5.463,109.972,6.126,109.972,True),(-5.463,96.735,6.126,96.735,False),
+                    (-5.463,96.735,-5.463,109.972,True),(6.126,96.735,6.126,109.972,False)]:
+  v=complex(X-x,Y-y)
+  t=s.child(x,y,v)
+  n=round(abs(v)/1.385)
+  pitch=abs(v)/n
+  rise=top(X,Y)-top(x,y)
+  for j in range(n):
+   low=top(x,y)+min(rise*j/n,rise*(j+1)/n)-.143
+   col='749599' if gl else 'cfbea2'
+   t.box('Solarium clerestory',(j+.5)*pitch,0,11.242,pitch,.15,low-11.242,col,
+         'Glass' if gl else 'Concrete',solid=True,Transparency=.46 if gl else 0,Reflectance=.108 if gl else 0)
+   # The aluminium cap masks the glass expansion allowance.
+  for j in range(n+1):
+   t.box('Solarium mullion',j*pitch,0,11.144,.073,.257,top(x,y)+rise*j/n-11.243,'67767a','Metal')
+  t.rod('Solarium head',(0,0,top(x,y)-.228),(abs(v),0,top(X,Y)-.228),.219,'859093','Metal',False,.24)
+  t.box('Solarium tie',abs(v)/2,0,13.698,abs(v),.207,.074,'8d999a','Metal')
+  t.box('Lower tie',abs(v)/2,0,11.201,abs(v),.306,.169,'6e8082','Metal')
 
 def carrel(s,x,y,axis,task='Silent study seat',soft=False):
  t=s.child(x,y,axis)

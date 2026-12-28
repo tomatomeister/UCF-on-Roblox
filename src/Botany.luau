@@ -327,7 +327,7 @@ return function(campus,preview)
  end
  local buildings=campus:FindFirstChild("Buildings")
  if buildings then
-  local planted={a308490448=true,a308490548=true,a315870026=true}
+  local planted={a308490434=true,a308490448=true,a308490548=true,a315870026=true}
   local function watch(model)
    if planted[model.Name] then bind(model,true) end
   end

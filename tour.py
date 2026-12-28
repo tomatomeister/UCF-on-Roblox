@@ -36,7 +36,10 @@ for j,node in enumerate(outer_arc[1:-1],1):
  xy[node]=(p.real,p.imag)
 solid=s.union_all([g for i,(t,g) in B.items() if C.covers(g.centroid) and t["building"]!="roof"])
 s.prepare(solid)
-blocked=solid.buffer(-.2)
+# Retain the Washington Center envelope for plaza exclusions but let its
+# two mapped covered paths through. Clearance still checks the actual walls.
+import washington
+blocked=solid.buffer(-.2).difference(washington.passage())
 s.prepare(blocked)
 boundary=C.buffer(8)
 s.prepare(boundary)
@@ -217,6 +220,10 @@ for k in '132 137 50 135 memorymall 40 91 95 52 2 360 1 88'.split():
 for name,i,g in sorted((t['name'],i,g) for i,(t,g) in B.items() if t.get('name') and C.covers(g.centroid) and i not in [r[2] for r in audit] and g.area>220 and t.get('building')!='roof'):
  focus=[p for n,p,t in doors if g.boundary.distance(p)<1.2]
  goal=safe[(s.distance(s.MultiPoint(focus) if focus else g,safeCoords)+.04*s.distance(g.centroid,safeCoords)).argmin()]
+ if i==washington.key:
+  # Approach the mural from the paved plaza rather than the service side.
+  q=washington.world(92.3+7.4j)
+  goal=min(safe,key=lambda n:abs(complex(*xy[n])-q))
  if g.distance(Point(xy[goal]))<25 and g.centroid.y>-1100:stop(name,goal,g)
 from plaza import tenants
 tower=B['a315870026'][1]
