@@ -293,7 +293,7 @@ def study(root):
   for x in (-44.096,-38.562,-32.815,-26.763):
    for y in (-1.922,-9.453):
     if x>-28 and y< -6:continue
-    if x< -41:continue
+    if x< -41 or (f==1 and y== -1.922):continue
     table(t,x,y,1,int(x%3))
   for j in range(3):
    for k in range(3):

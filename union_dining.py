@@ -257,26 +257,133 @@ def dining(s,fill,main):
    t.box('Kick plate',x,y,-.01,.659,.659,.158,'aaa49d','Metal')
  # Starbucks serves the second-floor study tables, not the ground level.
  upper=s.child(0,0,z=floors[1])
- counter(upper,-31.36,4.76,1,10.37,'S T A R B U C K S','275446',('COFFEE','ESPRESSO','TEA'),'Wood')
- # The completion photograph shows gray lounge chairs in front of the coffee
- # counter and mustard accents around pale tables. Use one lounge group in
- # place of a cafe set while keeping the existing central aisle open.
- lounge=upper.child(-35.08,1.886)
- lounge.box('Lounge table',0,0,.462,.83,.69,.056,'c3a47b','Wood',solid=True)
- lounge.box('Lounge table base',0,0,.021,.242,.238,.431,'4c4945','Metal')
- for x in (-.87,.87):
-  t=lounge.child(x,0,1j if x<0 else -1j)
-  t.box('Coffee lounge seat',0,0,.408,.62,.585,.114,'777778','Fabric',cls='Seat',solid=True,CanTouch=False)
-  t.box('Lounge chair back',0,-.308,.437,.69,.18,.49,'737476','Fabric')
-  t.rod('Rounded lounge back top',(-.32,-.305,.915),(.32,-.305,.915),.118,'77797a','Fabric')
-  for side in (-1,1):
-   t.box('Lounge arm',side*.357,0,.405,.129,.67,.23,'797a7b','Fabric')
-   t.rod('Rounded lounge arm', (side*.357,-.28,.634),(side*.357,.282,.634),.124,'77797a','Fabric')
-  for dx in (-.27,.27):
-   for dy in (-.24,.24):t.box('Lounge chair leg',dx,dy,.023,.043,.043,.385,'434345','Metal')
- for j in (1,2):cafe_table(upper,-35.08+j*4.158,1.886,polar(.65*j))
+ coffee_gallery(upper)
  for x,y in [(-14.269,7.958),(-19.15,4.181),(-10.119,9.205),(-2.394,9.209),(3.711,4.594),(6.85,2.313)]:
   if min(abs(complex(x,y)-complex(p,q)) for p,q,*_ in stations)>3.03:
    cafe_table(g,x,y,polar(.22*x))
  for x,y in [(-13.775,7.496),(-17.574,5.888),(-1.179,9.293),(4.533,6.823),(6.184,2.814),(7.142,-2.732)]:
   cafe_table(upper,x,y,polar(.18*y))
+
+def coffee_gallery(upper):
+ # CPPI completion photo SUphoto131-0. Customer looking at the service
+ # wall: illuminated vertical timber, six dark menu frames, service door,
+ # drink urns, mural and square pier. Preserve outlet and accessible aisle.
+ t=upper.child(-31.36,4.76)
+ b=t.box
+ espresso='343232'; metal='8c8881'
+ b('Bar wall',0,2.576,0,10.37,.186,3.641,'ceae8f','SmoothPlastic',solid=True)
+ b('Back counter',-.21,2.22,.048,9.733,.683,.917,'70685d','Metal',solid=True)
+ b('Back counter top',-.21,2.192,.946,9.861,.734,.069,'47413c','Granite')
+ # Smaller format textured tiles, warm lit alcove, open front.
+ for j in range(16):
+  b('Backbar grout',-.011,2.472,.986+j*.159,10.251,.018,.017,'b9977b')
+ for j in range(41):
+  b('Vertical joint',-5.072+j*.251,2.469,.987,.015,.018,2.395,'bc9e82')
+ b('Wood canopy',0,1.174,3.367,10.537,2.948,.318,'d9bf9f')
+ for side in (-1,1):
+  b('Cafe reveal',5.091*side,1.179,0,.192,2.757,3.422,'ddd2c0',solid=True)
+ for k in range(8):
+  disk(t,-4.515+1.279*k,.212,3.369,.081,k in (1,5))
+ for k in range(6):
+  x=-3.723+.865*k
+  b('Menu rail',x,2.334,1.879,.863,.128,.919,espresso)
+  b('Menu frame',x,2.239,1.913,.814,.072,.854,'363231','Metal')
+  b('Menu panel',x,2.195,1.956,.723,.024,.762,'64615c')
+  for row in range(6):
+   b('Menu type',x-.056,2.173,2.044+row*.083,.454-.031*((k+row)%4),.017,.015,'ede5d7')
+   b('Menu price',x+.269,2.173,2.044+row*.083,.067,.017,.015,'eee2cb')
+  t.label('Drink family',('COFFEE','ESPRESSO','TEA','COLD BREW','BLENDED','BAKERY')[k],x,2.157,2.553,.661,.102,'fff7e6',face='Back')
+ b('Service frame',2.16,2.344,.014,1.094,.153,2.386,'766559')
+ b('Backbar door',2.16,2.248,.014,.961,.085,2.301,'635952','Wood')
+ b('Closure',2.188,2.191,2.178,.472,.077,.084,metal,'Metal')
+ # Counter ends before the lower side pickup ledge.
+ b('Toe recess',-.684,.027,.03,8.875,.746,.13,'714829','Wood')
+ b('Bar case',-.684,0,.157,8.884,.841,.808,'c38d52','Wood',solid=True)
+ for j in range(76):
+  b('Vertical oak',-5.058+j*.1166,-.434,.158,.107,.046,.785,('b87b42','c18a4c','c2894e','bd8042')[j%4],'Wood')
+ b('Stone counter',-.671,0,.938,8.967,1.041,.091,'52423a','Granite',solid=True)
+ b('Bar light',-.684,-.461,.887,8.854,.043,.043,'ffce74','Neon')
+ for x in (-4.1,-.48,2.587):
+  lamp(b('Warm strip',x,-.465,.178,1.953,.046,.028,'ffdb87','Neon'),.34,8.54,'ffc77f')
+ b('Pickup top',4.382,.029,.851,1.199,.962,.081,'4b433e','Granite',solid=True)
+ b('Pickup base',4.382,.041,.029,1.143,.825,.823,'a4784d','Wood',solid=True)
+ t.label('Pickup','PICK UP',4.382,-.394,.491,.779,.136,'fff2d6',face='Back')
+ for j in range(3):
+  x=3.324+j*.599
+  b('Beverage base',x,1.908,1.021,.521,.464,.088,espresso)
+  t.cylinder('Steel urn',x,1.94,1.114,.416,.536,metal)
+  t.cylinder('Urn lid',x,1.94,1.65,.427,.072,espresso)
+  t.rod('Tap',(x,1.768,1.243),(x,1.621,1.243),.042,espresso)
+  b('Lever',x,1.616,1.209,.066,.057,.146,espresso)
+ for x in (-3.88,-1.139):
+  b('Espresso base',x,1.994,1.015,1.129,.533,.084,'99948b','Metal')
+  b('Espresso back',x,2.176,1.093,1.072,.16,.461,espresso,'Metal')
+  b('Espresso case',x,1.986,1.382,1.103,.509,.225,'a5a298','Metal')
+  for k in (-1,0,1):
+   t.cylinder('Brew head',x+.323*k,1.801,1.307,.137,.081,espresso)
+   t.cylinder('Cup',x+.323*k,1.815,1.098,.114,.129,'ede9df')
+   b('Gauge',x+.323*k,1.721,1.458,.207,.025,.098,espresso)
+ for j in range(6):
+  x=-3.162+.162*j
+  t.cylinder('Nested cups',x,.086,1.033,.133,.268+.039*(j%3),'ebdfcf')
+  t.cylinder('Sleeve',x,.086,1.121,.139,.073,'a77a5a','Fabric')
+ for x in (.334,1.714):register(t,x,.061,1.032)
+ for x in (-4.736,-.73,2.874):
+  b('Condiment rack',x,.199,1.033,.484,.242,.11,espresso)
+  for j in range(3):
+   t.cylinder('Syrup',x-.154+.154*j,.198,1.132,.103,.204,('b69c73','855b3a','714f33')[j])
+   t.cylinder('Pump',x-.154+.154*j,.198,1.333,.026,.063,metal)
+ # Dark botanical coffee motif on the right-hand panel by the column.
+ q=t.child(5.841,.024,polar(-.143))
+ q.box('Coffee mural',0,0,.032,1.551,.112,3.322,'362b2c')
+ for i in range(4):
+  x=-.579+.348*i
+  for j in range(5):
+   z=.229+.629*j
+   a=x+.152*(-1)**j
+   q.rod('Vine',(x,-.074,z),(a,-.074,z+.309),.039,'c19b67')
+   q.rod('Vine',(a,-.074,z+.309),(x,-.074,z+.63),.036,'ab8f65')
+   q.ball('Coffee leaf',a,-.085,z+.22,.183,.032,.283,('9a754d','d1b073','836641')[(i+j)%3],'SmoothPlastic')
+ q.label('Coffee name','STARBUCKS',0,-.132,2.858,1.312,.201,'ffedce',face='Back')
+ t.box('Cafe pier',6.879,.105,.018,.483,.512,3.61,'e2dfd7',solid=True)
+ # Pairs of patterned lounge seats face the service bar in the photograph.
+ # Leave the route north of the first two pairs to the counter open.
+ def lounge(x,y,u,accent=False):
+  v=upper.child(x,y,u)
+  cloth='aea78d' if not accent else 'a69e85'
+  v.box('Coffee lounge seat',0,0,.374,.653,.604,.124,cloth,'Fabric',cls='Seat',solid=True,CanTouch=False)
+  v.rod('Lounge back',(0,-.253,.397),(0,-.354,.947),.142,cloth,'Fabric',False,.756)
+  v.rod('Rolled back',(-.328,-.347,.933),(.328,-.347,.933),.133,cloth,'Fabric')
+  for k in (-1,1):
+   v.box('Upholstered arm',k*.349,0,.111,.139,.616,.529,'dcad35' if accent and k==1 else cloth,'Fabric')
+   v.rod('Soft edge',(k*.349,-.295,.616),(k*.349,.226,.616),.149,cloth,'Fabric')
+   for h in (-1,1):v.box('Lounge foot',k*.276,h*.229,.03,.059,.071,.357,ink,'Metal')
+  for j in range(5):
+   v.box('Woven stripe',0,-.355-j*.014,.533+j*.072,.683,.019,.023,('c7a653','8e9c97','c2ad77')[j%3],'Fabric')
+ for x in (-34.648,-30.863):
+  for i in (-1,1):lounge(x+i*.418,1.729,polar(.235) if x< -33 else 1,i==1)
+  upper.cylinder('Side table',x+1.271,1.71,.536,.607,.053,'c6a275','Wood',solid=True)
+  upper.cylinder('Stem',x+1.271,1.71,.029,.084,.51,iron)
+  upper.cylinder('Pedestal',x+1.271,1.71,.028,.439,.046,iron)
+ lounge(-27.628,1.94,polar(.279),True)
+ lounge(-26.311,1.86,polar(-.37),False)
+ # White tabletops joined end to end with mustard and gray chairs.
+ for i in range(6):
+  u=upper.child(-35.003+i*1.546,-1.785)
+  u.box('Dining top',0,0,.744,1.529,.926,.058,'e6e2db','SmoothPlastic',solid=True)
+  for d in (-1,1):
+   for k in (-1,1):
+    u.rod('Dining leg',(k*.675,d*.367,.018),(k*.675,d*.326,.747),.044,iron)
+    chair(u,.376*k,.785*d,-d,mustard if (i+(d+k)//2)%3==0 else graphite)
+ # Raised communal bench and row of stools at the end of the table run.
+ u=upper.child(-24.153,-.648,1j)
+ u.box('Study bar',0,0,1.026,5.611,.826,.071,'a68563','Wood',solid=True)
+ for d in (-1,1):
+  u.box('Bar return',d*2.745,0,.027,.116,.812,1.02,'967555','Wood',solid=True)
+ for i in range(7):
+  v=u.child((i-3)*.764,-.696)
+  v.box('Bar stool',0,0,.701,.44,.424,.064,'8c908e','SmoothPlastic',solid=True,cls='Seat',CanTouch=False)
+  v.rod('Stool back',(0,-.179,.735),(0,-.235,1.089),.053,'969a9c','SmoothPlastic',False,.439)
+  for k in (-1,1):
+   for d in (-1,1):v.rod('Tubular leg',(d*.219,k*.213,.041),(d*.186,k*.16,.718),.029,iron)
+  v.rod('Footrest',(-.213,.181,.299),(.213,.181,.299),.031,iron)
