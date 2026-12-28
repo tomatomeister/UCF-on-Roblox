@@ -454,15 +454,6 @@ def arrivals(s):
  libtech(s)
  for x in (-21.486,-15.046,-8.144,4.968,16.812):
   table(s,x,28.329,3.39,1.226,wood,True)
- s.box('Print station',-10.817,48.675,.013,6.34,5.281,.036,'717880','SmoothPlastic')
- for i in range(3):
-  x=-12.543+i*1.69
-  s.box('Printer',x,49.533,.043,1.239,.893,1.069,'f1f0e7',solid=True)
-  s.box('Output tray',x,49.008,.773,1.031,.172,.155,ink)
-  s.box('Scanner lid',x,49.514,1.084,1.184,.88,.109,'43474b')
- sign(s,'PRINT ZONE',-10.82,49.579,2.402,4.22)
- for x in (9.83,15.927,22.353):
-  for y in (48.345,54.812):table(s,x,y)
 
 def collective(s,f):
  import hitt_program as program
@@ -481,10 +472,8 @@ def collective(s,f):
  if f==2:
   arrivals(s)
   circulation(s)
-  shelving(s,-15.15,65.852,6,pi*.25)
-  for y in [61.62,68.054,74.142,79.408]:
-   for x in [4.45,10.814,17.498,23.563]:table(s,x,y,2.906,1.226,ash,y<70)
-  for y in [57.046,74.162,80.064]:table(s,-10.97,y)
+  import hitt_knowledge
+  hitt_knowledge.commons(s)
  elif f==3:
   program.study_bays(s,3)
   program.commons360(s)

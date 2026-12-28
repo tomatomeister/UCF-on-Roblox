@@ -17,7 +17,13 @@ return function(position)
   elseif y<22 then
    return label,x< -10 and "Technology lending" or x>5 and "Barnie’s" or "Pond entrance","Exit toward the fountain or follow the center aisle north for circulation."
   end
-  return label,y<55 and "Print Zone and lifts" or "Open study","The south lifts serve all five floors. Take the north lifts for reading room 405."
+  if x< -3.5 and y>=55 and y<79 then
+   return label,"Curriculum Materials Collection","The diagonal stacks are between the Print Zone and the north stairs."
+  end
+  if x>12 and y>79 then
+   return label,"Graphic novels and new books","Follow the study tables north to the circulation desk."
+  end
+  return label,y<55 and "Print Zone and lifts" or "Knowledge Commons","The south lifts serve all five floors. Take the north lifts for reading room 405."
  elseif n==3 then
   local title=y<35 and "Study suites" or "Collaborative study"
   if x>4.87 and y>7.3 and y<36.62 then

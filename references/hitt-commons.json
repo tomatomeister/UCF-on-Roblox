@@ -1,0 +1,10 @@
+{
+ "building":"a308490548",
+ "level":2,
+ "evidence":[
+  ["references/lib2.png","UCF Libraries visitor map. Original 1440 x 3240. Study-area crop starts at (155,1220). Furniture anchors in hitt_knowledge.py are in crop pixels using a local scale and offset fitted to the playable aisle and floor."],
+  ["https://library.ucf.edu/about/john-c-hitt-library/","Current program and floor numbers."],
+  ["https://assets.ctfassets.net/7obzj0odnsj4/1OYYnH6MeNnm664IZczfji/588778b8c031221d279c4e6bc359f6a8/UCF_Library_Knowledge_Commons.pdf","Borrelli and Partners case study, pages 2 and 3. Warm yellow and gray carpet, contrasting molded seats, screens, desk groupings around a pier under a yellow halo, diagonal shelving and computing spaces. Design-era photography predates later renovations."]
+ ],
+ "limits":"Local registration, not surveyed. Some table groups offset for clearance. Paired group symbols interpreted as two banks. Monitor counts, colors, materials, printer island function and stock are illustrative. The public diagram simplifies interiors and omits some clearance."
+}
