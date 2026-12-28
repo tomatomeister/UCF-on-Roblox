@@ -246,7 +246,22 @@ def legacy(put,parts):
  for x in (-10.893,6.97):
   s.box('Canopy return',x,-2.866,3.471,.735,5.83,1.046,stone)
   s.box('Canopy pier',x,-4.41,.045,.679,.781,3.34,brick,'Brick',solid=True)
- for j in range(6):s.cylinder('Downlight',-9.558+j*3.09,-4.178,3.274,.346,.052,'fff9de','Neon')
+ for j in range(6):
+  x=-9.558+j*3.09
+  item=s.cylinder('Downlight',x,-4.178,3.274,.346,.052,'fff9de','Neon')
+  if j in (1,3,5):
+   item['Children']=[dict(ClassName='PointLight',Name='Entry light',Properties=dict(Brightness=.642,Range=16,Color=[1,.929,.806]))]
+  s.box('Soffit joint',x-1.504,-3.172,3.304,.027,4.71,.019,'817468','Metal')
+ s.box('Drip edge',-1.939,-5.836,3.43,18.741,.067,.061,'786755','Metal')
+ s.box('Cap flashing',-1.939,-5.704,4.49,18.785,.388,.071,'a7977e','Metal')
+ for x in (-10.893,6.97):
+  s.box('Pier base',x,-4.41,.127,.779,.86,.232,'98876e')
+  s.box('Pier capital',x,-4.41,3.146,.798,.902,.164,'ccbda2')
+ for j in range(6):
+  s.box('Fascia joint',-9.687+j*3.091,-5.843,3.499,.017,.018,.967,'ac9d87')
+ for a,b in [(-10.731,-1.676),(1.196,6.761)]:
+  s.box('Sill rail',(a+b)/2,-.548,.183,b-a,.176,.161,'685e53','Metal')
+  s.box('Muntin',(a+b)/2,-.548,1.011,b-a,.176,.047,'796e61','Metal')
  s.label('Library name','John C. Hitt Library',-1.939,-5.879,3.579,9.08,.753,'4f463e',face='Back')
  s.box('Entrance paving',-.703,-4.11,.021,18.97,8.19,.113,'ac8467','Pavement',solid=True)
  s.box('Exterior lobby',-.239,112.638,.009,11.995,4.794,.138,'ae8064','Brick',solid=True)
@@ -363,3 +378,29 @@ def interior(put,parts,fill,g):
      parts[-1]['Children'][0]['Properties'].update(Range=31.5,Brightness=1.026,Color=[1,.939,.863])
  legacy(put,parts)
  lantern(put,parts)
+
+def sliding_glass(put,parts,panel,q,u):
+ # Narrow aluminum stiles, automatic header, vision marks and lower kick.
+ # Attach only moving shapes to the same panel as the original prompt.
+ t=Site(put,parts,q,u)
+ front=local(q).imag<2
+ col='665e55' if front else '849395'
+ t.box('Door operator',0,0,3.021,2.659,.431,.207,col,'Metal')
+ t.box('Motion sensor',0,-.238,3.043,.226,.113,.104,'222526','Glass')
+ start=len(parts)
+ for x in (-1.176,0,1.176):
+  t.box('Aluminum door',x,0,.134,.074,.168,2.884,col,'Metal')
+ for z,h in ((.127,.173),(.975,.079),(2.39,.082),(2.922,.089)):
+  t.box('Door rail',0,0,z,2.423,.172,h,col,'Metal')
+ for side in [-1,1]:
+  for j in range(9):
+   t.box('Vision strip',.244*(j-4),side*.079,1.454,.141,.017,.045,'eee7d3','SmoothPlastic')
+  for x in (-.614,.614):
+   t.box('Decal backing',x,.081*side,1.541,.257,.024,.251,'353939')
+   t.label('Window mark','UCF',x,.106*side,1.596,.225,.115,'efc765',face='Front' if side==1 else 'Back')
+ panel['Children'].extend(parts[start:])
+ del parts[start:]
+ if front or local(q).imag>109:
+  t.box('Entry mat',0,1.465,.151,3.51,2.478,.024,'42413d','Fabric')
+  for x in [-1.746,1.746]:t.box('Mat binding',x,1.465,.163,.026,2.487,.021,'a59780','Metal')
+  for j in range(16):t.box('Mat rib',0,.32+j*.151,.167,3.472,.029,.016,'555554','Fabric')

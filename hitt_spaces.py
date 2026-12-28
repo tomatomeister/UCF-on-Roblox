@@ -206,42 +206,252 @@ def shelving(s,x,y,n=1,angle=0):
    t.box('Volumes',0,0,.191+j*.379,.701,4.88,.312,[blue,'89906d','9f5541','d3b384','5d4957'][j],'SmoothPlastic')
   for a in (-1,1):t.box('Shelf end',0,a*2.479,.021,.756,.072,2.104,'b9a276','Wood')
 
-def arrivals(s):
- # Cafe east of the pond entrance, technology lending west of the entry aisle.
- s.box('Bar wall',12.57,7.213,0,11.53,.245,3.433,'744932','Wood',solid=True)
- s.box('Cafe tile',12.57,10.116,.007,11.396,5.613,.023,'a6947e','Pavement')
+def unfiltered(s):
+ # Barnie's design rendering, not an as-built survey. Keep the service bar
+ # within the existing visitor-plan zone and the central walk unobstructed.
+ from union_space import broadleaf
+ from union_dining import register
+ b=s.box
+ maple='d9b68b'; brass='bc924e';porcelain='f9f3e7';steel='b8bbba'
+ b('Bar wall',12.57,7.213,0,11.53,.245,3.433,'ede6d6','Concrete',solid=True)
+ b('Cafe tile',12.57,10.116,.007,11.396,5.613,.023,'c4b9a4','Pavement')
+ b('Coffee wall',12.57,7.345,1.299,11.49,.033,2.131,'a4886c','Fabric')
+ rng=Random(225)
+ # Broad dark roast motifs, including a narrow curved split in each bean.
+ for j in range(3):
+  for k in range(13):
+   x=7.477+k*.851+.201*(j%2)
+   z=1.692+.645*j+rng.uniform(-.092,.082)
+   if j==0 and abs(x-12.575)<1.7:continue
+   v=polar(rng.uniform(-1.19,1.19))
+   def point(a,h,d):
+    p=complex(x,z)+v*complex(a,h)
+    return p.real,d,p.imag
+   o=s.rod('Coffee bean',point(-.359,0,7.375),point(.359,0,7.375),.421,'644d3d','SmoothPlastic',False,.041)
+   o['Children']=[dict(ClassName='SpecialMesh',Name='Bean',Properties=dict(MeshType='Sphere'))]
+   for a,h,c,H in ((-.316,0,-.052,.028),(-.052,.028,.149,-.031),(.149,-.031,.315,0)):
+    s.rod('Split',point(a,h,7.399),point(c,H,7.399),.035,'a4886c','SmoothPlastic')
+ for side,words in [(-1,('COLD BREW','ICED COFFEE','ICED LATTE','TEA')),(1,('COFFEE','ESPRESSO','LATTE','CAPPUCCINO'))]:
+  x=12.57+side*2.137
+  b('Menu frame',x,7.451,2.151,3.317,.076,1.021,brass,'Metal')
+  b('Menu',x,7.502,2.19,3.229,.036,.936,porcelain)
+  for j,word in enumerate(words):
+   z=2.88-.197*j
+   s.label('Drink',word,x+.754,7.543,z,1.332,.136,'574434')
+   b('Menu rule',x,7.531,z-.029,3.033,.017,.015,'baac93')
+   for k in range(2):b('Description',x-.7,7.541,z+.031+.055*k,1.331-.093*((j+k)%4),.018,.021,'817366')
+  for z in (1.419,1.972):
+   b('Cup shelf',12.57+side*4.828,7.609,z,1.627,.516,.042,maple,'Wood')
+   for j in range(7):
+    s.cylinder('Stoneware',12.57+side*(4.202+j*.209),7.723,z+.043,.131,.141,porcelain if j%3 else '57514d')
+ b('Lettering ground',12.57,7.401,1.396,3.583,.054,.727,'705344','Wood')
+ s.label('Coffee name','un-FILTERED',12.57,7.45,1.728,3.487,.371,'a6dbda')
+ s.label('Coffee roaster','FUELED BY   B A R N I E ’ S',12.57,7.45,1.481,2.69,.164,porcelain)
+ b('Prep cabinet',12.57,7.862,.031,11.205,.864,.879,maple,'Wood',solid=True)
+ b('Prep counter',12.57,7.864,.913,11.273,.913,.071,porcelain,'Marble')
+ b('Coffee bar',12.478,12.045,.037,10.753,.924,1.041,'997248','Wood',solid=True)
+ b('Stone top',12.478,12.045,1.072,10.979,1.022,.098,'eee9e1','Marble')
+ for i in range(15):b('Oak front',7.49+.712*i,12.533,.176,.702,.058,.887,maple,'Wood')
+ b('Counter glow',12.478,12.571,1.047,10.692,.038,.028,'ffe9b5','Neon')
+ # Two flat oval rafts, thin cables and spun brass dome lights.
+ for x in (9.777,15.178):
+  s.ball('Acoustic oval',x,10.811,3.426,6.343,4.731,.267,'ede9e2','SmoothPlastic')
+ for i,x in enumerate((7.858,10.146,12.478,14.81,17.098)):
+  s.cylinder('Pendant stem',x,11.738,2.533,.023,.889,brass)
+  s.ball('Spun brass',x,11.738,2.439,.491,.491,.324,'bc914c','Metal')
+  s.cylinder('Pendant lip',x,11.738,2.338,.501,.103,brass)
+  o=s.cylinder('Diffuser',x,11.738,2.329,.468,.027,'fff1c8','Neon')
+  if i%2==0:glow(o,1.965,20)
+ # Espresso hardware and paper cup stacks set against the back bar.
+ def espresso(x,y,z):
+  t=s.child(x,y,z=z)
+  t.box('Drip tray',0,0,0,1.282,.606,.064,steel,'Metal')
+  t.box('Backplate',0,-.213,.059,1.273,.197,.581,ink,'Metal')
+  for side in (-1,1):
+   t.box('Machine end',side*.614,0,.052,.072,.577,.557,steel,'Metal')
+   t.rod('Wand',(side*.51,.186,.377),(side*.54,.291,.14),.026,steel)
+  t.box('Machine fascia',0,0,.393,1.291,.611,.252,steel,'Metal')
+  for j in [-1,0,1]:
+   a=j*.329
+   t.cylinder('Group',a,.129,.315,.164,.088,ink)
+   t.rod('Filter handle',(a,.162,.341),(a+.081,.434,.314),.046,ink)
+   t.box('Controls',a,.311,.499,.19,.021,.083,'353d42')
+   for k in (-1,0,1):t.rod('Button',(a+k*.058,.321,.539),(a+k*.058,.34,.539),.027,'eeefdd','Neon')
+   t.cylinder('Cup',a,.133,.066,.122,.124,porcelain)
+  for j in range(6):t.cylinder('Demitasse',-.479+.193*j,.109,.648,.124,.105,porcelain)
+ espresso(13.591,8.01,.985)
+ espresso(16.714,11.929,1.171)
+ for i in range(5):
+  x=15.138+i*.189
+  h=.257+.042*(i%3)
+  s.cylinder('Stack',x,11.992,1.17,.131,h,porcelain)
+  for j in range(4):s.cylinder('Rolled rim',x,11.992,1.17+h-j*.041,.149,.019,'c3bcae')
+ register(s.child(0,0,-1),-13.93,-12.14,1.172)
+ for i,x in enumerate((7.371,17.627)):broadleaf(s,x,12.029,1.172,.174,.768,'e2ded7',22+i)
+ # Freestanding retail island facing the room. Narrow steel supports, coffee
+ # bags and ceramic mugs match the scale of the customer's counter.
+ t=s.child(10.861,13.031)
+ t.box('Recessed kick',0,0,.018,5.159,.47,.102,'8e6948','Wood')
+ t.box('Merchandise cabinet',0,0,.119,5.231,.549,.431,maple,'Wood',solid=True)
+ for j in range(7):
+  x=(j-3)*.743
+  for k in (0,1):
+   t.box('Birch drawer',x,.283,.128+.209*k,.734,.037,.199,'e2c19a','Wood')
+   t.box('Drawer pull',x,.312,.231+.209*k,.526,.033,.022,'80796d','Metal')
+ for x in (-2.131,0,2.131):t.box('Shelf upright',x,-.019,.54,.035,.032,.904,matte,'Metal')
+ for z in (.923,1.409):t.box('Display ledge',0,0,z,4.536,.401,.036,'c1a47c','Wood')
+ for j in range(23):
+  x=(j-11)*.218
+  c='272624' if abs(j-11)>6 else ('f3eee0' if 9<=j<=13 else 'dbbc83')
+  t.box('Coffee bag',x,.109,.551,.191,.157,.302,c,'Fabric')
+  t.box('Fold',x,.109,.852,.184,.049,.035,c,'Fabric')
+  t.rod('Bag seal',(x,.186,.676),(x,.205,.676),.098,'4a4238' if c!='272624' else 'd9b97c')
+ for j in range(5):
+  x=(j-2)*.209
+  t.box('Dark roast',x,0,1.447,.19,.156,.301,'262324','Fabric')
+  t.label('Blend','UCF',x,.099,1.543,.153,.084,'e5bd7b')
  for j in range(4):
-  x=8.567+2.674*j
-  s.box('Menu board',x,7.394,1.567,2.417,.102,1.016,'273133')
-  for t in range(4):s.box('Menu rules',x-.16,7.453,1.725+t*.172,1.673+.128*sin(j*t),.022,.028,'e9ddce')
- s.box('Coffee bar',12.478,12.045,.037,10.753,.924,1.041,'815a47','Wood',solid=True)
- s.box('Stone top',12.478,12.045,1.072,10.979,1.022,.098,'ded4be','Marble')
- for x in (8.712,15.228):
-  s.box('Espresso machine',x,11.971,1.18,1.154,.538,.602,'404041','Metal')
-  s.box('Espresso fascia',x,12.25,1.247,1.098,.036,.305,'b6ad96','Metal')
- for j in range(8):
-  x=9.591+j*.217
-  s.cylinder('Cup stack',x,12.021,1.181,.112,.22+.024*(j%3),'e8dfce','SmoothPlastic')
- sign(s,'BARNIE’S     /     COFFEE',12.63,12.579,2.639,7.973,True)
+  for k in range(4):
+   x=-2.089+j*1.181+.199*k
+   t.cylinder('Ceramic cup',x,.067,.96,.138,.156,porcelain)
+   t.cylinder('Cup interior',x,.067,1.111,.112,.016,'beb6a5')
+   t.rod('Handle',(x+.056,.067,1.063),(x+.109,.067,1.047),.032,porcelain)
+   t.rod('Handle',(x+.109,.067,1.047),(x+.054,.067,.991),.027,porcelain)
+ for j in (-1,1):broadleaf(t,1.834*j,0,1.447,.134,.494,'ebdfc8',31+j)
+ # Hexagonal-look inset band at the till and pale wood on the seating side.
+ for j in range(22):
+  x=13.694+j*.184
+  for off in [-1,1]:
+   s.rod('Tile edge',(x,12.617,.047),(x+.094,12.617+off*.156,.047),.019,'6e6761')
+   s.rod('Tile edge',(x+.094,12.617+off*.156,.047),(x+.184,12.617,.047),.019,'6e6761')
+ for i in range(12):
+  b('Maple boards',12.526,13.312+.624*i,.006,11.042,.622,.026,['cdaf87','cfb492','ccb394'][i%3],'Wood')
+
+def libtech(s):
+ # The UCF visitor plan fixes the service zone. WFU's 2023 visit shows three
+ # overhead LCDs, warm wall panels and four graphite device carts below.
+ t=s.child(-15.733,13.989,-1j)
+ b=t.box
+ s.box('Lending room',-20.757,13.28,.004,14.085,22.592,.025,'626873','Fabric')
+ b('Technology desk',0,0,.024,9.939,1.183,1.068,'a7825f','Wood',solid=True)
+ b('Service ledge',0,0,1.079,10.11,1.386,.112,white,'Marble')
+ b('Loan wall',0,-9.002,0,19.88,.29,3.481,'c5b499','Concrete',solid=True)
+ b('Kickplate',0,.605,.037,9.94,.051,.142,'4c413a','Metal')
+ b('Reveal',0,.623,1.023,9.951,.044,.058,'594e43','Metal')
+ for i in range(11):
+  x=(i-5)*.901
+  b('Oak face',x,.602,.181,.89,.048,.839,'bc9569','Wood')
+  for z in (.236,.944):
+   t.rod('Stand off',(x,.634,z),(x,.664,z),.033,'d6cbb7')
+ b('Service plate',0,.681,.273,3.399,.073,.654,'353435','Metal')
+ t.label('Desk name','TECHNOLOGY LENDING',0,.738,.47,3.099,.225,'f4dc9a')
+ b('Gold line',0,.727,.367,3.045,.019,.032,'f1b841','Metal')
+ for j in range(6):
+  x=5.938-j*2.294
+  b('Locker',x,-8.21,.056,2.192,.941,1.925,'545e69','Metal')
+  for k in range(6):
+   h=.143+.279*k
+   b('Equipment drawer',x,-7.736,h,2.025,.045,.237,'909392','Metal')
+   b('Inset pull',x,-7.695,h+.099,.366,.043,.047,ink,'Metal')
+ for j in (-1,0,1):
+  x=j*1.861
+  for k in (-1,1):t.cylinder('Mount',x+k*.683,-3.21,3.152,.041,.31,ink)
+  b('Lending display',x,-3.19,2.128,1.858,.088,1.069,'151a1e','Metal')
+  b('LCD panel',x,-3.133,2.164,1.786,.032,.992,'263845' if j==-1 else 'aad6de','SmoothPlastic')
+  if j==-1:
+   b('Name strip',x,-3.111,2.843,1.772,.023,.306,'bbe3ea')
+   t.label('Technology lending','LibTECH',x+.294,-3.08,2.865,1.067,.246,'203847')
+   t.label('Desk subtitle','Technology\nLending Desk',x-.571,-3.08,2.853,.493,.271,'23343a')
+   t.label('Welcome','Welcome!',x,-3.077,2.484,1.542,.293)
+   t.label('Assistance','How may we assist you?',x,-3.077,2.219,1.592,.167)
+   continue
+  for i in range(8):
+   a=x+(1.5-i%4)*.437
+   z=2.19+i//4*.476
+   b('Display card',a,-3.103,z,.423,.022,.457,'cfecf0')
+   col=('386792','467958')[j]
+   b('Equipment key',a,-3.079,z+.018,.384,.026,.087,col)
+   word=('Laptops','Tablets','Cameras','Audio','Chargers','Drives','Adapters','Cables')[i]
+   t.label('Catalog item',word,a,-3.052,z+.019,.365,.08)
+   if i<4:
+    b('Device',a,-3.078,z+.159,.287,.026,.208,ink)
+    b('Screen graphic',a,-3.059,z+.182,.239,.02,.162,('668baa','859ac6','525253','678992')[i])
+    b('Stand graphic',a,-3.078,z+.124,.342,.02,.029,matte)
+   else:
+    t.rod('Cord',(a-.049,-3.077,z+.161),(a+.079,-3.077,z+.364),.024,ink)
+    for end,h in [(-.049,.133),(.079,.327)]:b('Plug',a+end,-3.079,z+h,.081,.024,.071,matte)
+ # Four roll-away charge carts and the open bays between their doors.
+ for i in range(4):
+  x=(i-1.5)*1.314
+  for end in (-1,1):t.rod('Caster',(x+end*.491,-3.487,.12),(x+end*.491,-3.374,.12),.153,'303032')
+  b('Charging cart',x,-3.864,.178,1.243,.797,1.026,'333334','Metal')
+  b('Cart top',x,-3.857,1.189,1.285,.872,.061,'626162','Metal')
+  b('Charge slot',x+.218,-3.445,.298,.641,.055,.829,'191e1f')
+  b('Slide',x+.218,-3.374,.691,.644,.103,.029,'b7b5aa','Metal')
+  for j in range(6):
+   for z in (.341,.739):
+    b('Laptop edge',x-.036+j*.101,-3.394,z,.043,.077,.309,'65686a','Metal')
+  b('Cart handle',x-.297,-3.403,.566,.054,.175,.379,'a59f95','Metal')
+  b('Cart label',x,-3.396,1.195,.191,.03,.041,'6da28f')
+ for j in range(4):
+  x=3.414-j*2.256
+  b('Terminal base',x,0,1.192,.369,.304,.047,matte,'Metal')
+  b('Terminal arm',x,0,1.234,.091,.083,.257,matte,'Metal')
+  b('Loan terminal',x,0,1.375,.602,.11,.374,ink)
+  b('Rear cover',x,.055,1.433,.419,.058,.257,'44464a')
+  b('Monitor',x,-.059,1.407,.551,.017,.304,'477c89')
+  b('Keyboard',x,-.361,1.192,.46,.193,.038,ink)
+  b('Reader',x+.486,.084,1.192,.195,.23,.066,'383538')
+  t.rod('Scanner grip',(x+.488,.092,1.241),(x+.458,.19,1.394),.053,ink)
+  b('Scanner',x+.458,.179,1.372,.123,.137,.088,ink)
+  b('Lens',x+.458,.25,1.391,.087,.019,.049,'8a4642','Glass')
+  # Small staff chairs set behind the counter.
+  u=t.child(x,-1.357)
+  u.cylinder('Pedestal',0,0,.071,.073,.567,matte)
+  u.ball('Task chair',0,0,.634,.617,.559,.148,'394558','Fabric')
+  u.ball('Chair back',0,-.234,.954,.581,.155,.666,'455570','Fabric')
+  for k in range(5):
+   v=polar(k*2*pi/5)*.304
+   u.rod('Foot',(0,0,.146),(*xy(v),.081),.036,ink)
+   u.ball('Wheel',*xy(v),.069,.089,.072,.087,ink,'SmoothPlastic')
+ for x in (-3.619,0,3.619):
+  b('Task rail',x,-.127,3.296,3.254,.363,.117,'827e76','Metal')
+  glow(b('Desk light',x,-.127,3.283,3.198,.271,.024,'fff8df','Neon'),1.441,19)
+ for x in (-3.021,3.021):
+  glow(b('Storage light',x,-5.641,3.336,3.642,.527,.064,'fff6e6','Neon'),1.49,21)
+
+def study_table(s,x,y):
+ from union_dining import chair as shell_chair
+ t=s.child(x,y)
+ t.box('Oak top',0,0,.735,3.225,1.154,.066,'c5a57c','Wood',solid=True)
+ for a in [-1,1]:
+  for d in [-1,1]:
+   t.rod('Trestle foot',(a*1.387,d*.471,.033),(a*1.387,d*.293,.751),.057,ink,'Metal',False)
+   shell_chair(t,a*.829,d*.856,-d,'436270' if a==d else '725244','Café chair')
+  t.box('Power socket',a*.78,0,.797,.348,.11,.037,matte,'Metal')
+  for j in [-1,1]:t.box('Outlet',a*.78+j*.083,0,.828,.069,.066,.016,ink)
+ u=t.child(.725,-.28,polar(.183))
+ u.box('Laptop base',0,0,.804,.393,.237,.022,'bfc1bd','Metal')
+ u.box('Laptop keys',0,.021,.822,.346,.131,.017,'424442')
+ u.rod('Laptop lid',(0,.117,.818),(0,.173,1.061),.024,'9d9f9d','Metal',False,.396)
+ u.rod('Laptop glass',(0,.097,.832),(0,.154,1.045),.017,'345168','Glass',False,.374)
+ for i,col in enumerate(('314355','e2d3b8','a66a47')):
+  t.box('Notebook',-1.032,.236,.803+i*.041,.301,.227,.04,col,axis=polar(i*.231))
+ t.cylinder('Paper cup',-.616,.238,.805,.102,.161,'e0cdaf')
+ t.cylinder('Sip lid',-.616,.238,.963,.115,.022,ink)
+
+def arrivals(s):
+ from union_dining import chair as shell_chair
+ unfiltered(s)
  for y in (4.138,11.51,17.924):
   for x in (4.178,21.512,26.457):
    bistro(s,x,y,.447)
    for a in range(3):
     v=polar(2*pi*a/3)
-    chair(s,x+v.real*.892,y+v.imag*.892,1j*v,'946249',False)
+    shell_chair(s,x+v.real*.892,y+v.imag*.892,1j*v,('805544','425b63','bb8957')[a],'Café chair')
  for x in (9.278,15.021):
-  table(s,x,17.85,3.225,1.154,ash)
- s.box('Lending room',-20.757,13.28,.004,14.085,22.592,.025,'626873','SmoothPlastic')
- s.box('Technology desk',-15.733,13.989,.024,1.183,9.939,1.068,'9a7149','Wood',solid=True)
- s.box('Service ledge',-15.733,13.989,1.079,1.386,10.11,.112,white,'Marble')
- s.box('Loan wall',-24.735,14.018,0,.29,19.88,3.481,'414754','Concrete',solid=True)
- s.label('Technology lending','Technology Lending',-24.562,14.016,2.279,8.582,.674,'f2cb72',axis=-1j)
- for j in range(6):
-  y=8.051+j*2.294
-  s.box('Locker',-23.943,y,.056,.941,2.192,1.925,'545e69','Metal')
-  for k in range(6):s.box('Equipment drawer',-23.469,y,.143+.279*k,.045,2.025,.237,'909392','Metal')
- for j in range(4):
-  s.box('Loan terminal',-15.666,10.575+j*2.256,1.185,.139,.602,.374,ink)
+  study_table(s,x,17.85)
+ libtech(s)
  for x in (-21.486,-15.046,-8.144,4.968,16.812):
   table(s,x,28.329,3.39,1.226,wood,True)
  s.box('Print station',-10.817,48.675,.013,6.34,5.281,.036,'717880','SmoothPlastic')

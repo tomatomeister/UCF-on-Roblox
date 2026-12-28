@@ -461,6 +461,7 @@ def build(part,parts,fill,areas,paths):
  for i,(x,y,h,w,k) in enumerate(trees):
   assert bl.buffer(.084).covers(S.Point(x,y)),(x,y)
   florida.plant(s,x,y,h,w,k,521+i)
+ library_walk_palms(s,bl)
  for p in S.get_parts(bl):
   if p.area<1:continue
   shape=p.buffer(-.277)
@@ -475,7 +476,7 @@ def build(part,parts,fill,areas,paths):
     if abs(complex(*a)-complex(*b))>.25:
      wall(s,'Edging',complex(*a),complex(*b),.098,.124,'aa7961','Brick',.179,False)
  for i,(x,y) in enumerate([(-8.717,-43.936),(-2.152,-31.413),(-13.451,-51.937),(4.238,-42.995),(-21.812,-48.394),(11.426,-40.268)]):
-  walk_light(s.child(x,y,polar(pi*.107*i)),i in (2,4))
+  walk_light(s.child(x,y,polar(pi*.107*i)),i in (1,2,4))
  for x,y,a in [(-24.39,-46.953,pi),(-13.16,-48.886,0),(-8.154,-42.694,pi/2),(9.532,-42.873,.313)]:
   bench(s.child(x,y,polar(a)))
  for i,(x,y) in enumerate([(2.526,-35.607),(4.073,-39.867),(-36.613,29.445),(-42.78,26.18),(-27.106,36.969),(-32.368,33.173)]):
@@ -499,3 +500,29 @@ def build(part,parts,fill,areas,paths):
   t=s.child(x,y,polar(a+pi/2))
   t.box('Seat wall',0,0,.117,4.578,.501,.388,'b68570','Brick',solid=True)
   t.box('Seat wall cap',0,0,.505,4.645,.583,.088,'d7c5af','Concrete')
+
+def library_walk_palms(s,beds):
+ # SUout131-6: short fan palms growing together under the taller crowns.
+ # Use the actual planting islands. Leave the paving, rail and seating alone.
+ rng=Random(520312)
+ inner=beds.buffer(-.268)
+ for i,(x,y,h,w) in enumerate([
+  (-8.994,-37.972,3.318,3.288),(-10.576,-35.775,4.491,3.226),
+  (-11.152,-40.579,3.578,3.381),(-13.776,-36.818,4.242,3.443),
+  (-1.188,-33.491,3.444,3.524),(-.636,-37.733,4.001,3.634),
+  (.644,-41.299,3.677,3.261),(2.23,-43.01,3.575,3.728)]):
+  assert inner.covers(S.Point(x,y)),(x,y)
+  florida.tree(s.child(x,y,polar(i*2.41),.126),h,w,'Fan'+str(1+i%2),52560+i)
+ # Close gaps below the palm trunks using staggered foliage instead of
+ # a second row of equally sized shrubs. Keep the hardscape boundary visible.
+ for i in range(198):
+  x=rng.uniform(-15.9,-8.017) if i%2 else rng.uniform(-2.12,2.38)
+  y=rng.uniform(-44.331,-29.947)
+  if not inner.covers(S.Point(x,y)):continue
+  if i%4==1:tuft(s,x,y,.126,rng,rng.uniform(.492,.829))
+  else:shrub(s,x,y,rng,rng.uniform(.756,1.338))
+ # A low edge of strap leaves along the walk between the two beds.
+ for i in range(44):
+  x,y=(-7.934,-35.253-.274*(i//2)) if i%2 else (-2.121+.047*(i//2),-30.573-.331*(i//2))
+  if beds.buffer(-.137).covers(S.Point(x,y)):
+   tuft(s,x,y,.126,rng,rng.uniform(.352,.553))

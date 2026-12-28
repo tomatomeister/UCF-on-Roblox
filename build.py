@@ -448,6 +448,7 @@ for i,(tags,g) in B.items():
   part('Sliding entry',q,1.55,(2.43,2.99,.14),'315461','Glass',u,Transparency=.35)
   parts[-1]['Children']=[dict(ClassName='ProximityPrompt',Name='Open',Properties=dict(ActionText='Open',ObjectText=('BHC • Garden' if q.real>-220 else 'BHC • Main entrance') if k=='95' else shops.get(d,name),MaxActivationDistance=14,RequiresLineOfSight=False))]
   if (k=='132' and abs(q-residence.O)<.5) or (k=='95' and q.real<-220):arrival122.glass(part,parts,parts[-1],q,u)
+  if k=='2':hitt.sliding_glass(part,parts,parts[-1],q,u)
   if k=='50':arena_shell.hardware(part,parts,parts[-1],q,u)
   if k=='52':student_union.doors(part,parts,parts[-1],q,u)
   for x in (-1.29,1.29):part('Jamb',q+u*x,1.53,(.11,3.05,.42),'28373c','Metal',u)
