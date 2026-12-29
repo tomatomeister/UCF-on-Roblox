@@ -52,7 +52,7 @@ def club(s,x,y,axis,tone,name='Lounge seat',seat=False):
  t=s.child(x,y,axis)
  t.cylinder('Chair pedestal',0,0,.015,.238,.355,'55463c')
  t.cylinder('Chair foot',0,0,.014,.542,.038,'615242')
- t.box('Reading seat' if seat else name,0,.014,.327,.704,.638,.144,tone,'SmoothPlastic',solid=True,cls='Seat' if seat else 'Part')
+ t.box('Reading seat' if seat and name=='Lounge seat' else name,0,.014,.327,.704,.638,.144,tone,'SmoothPlastic',solid=True,cls='Seat' if seat else 'Part')
  t.ball('Soft front',0,.275,.396,.723,.315,.149,tone,'SmoothPlastic')
  t.box('Back cushion',0,-.283,.425,.737,.179,.552,tone,'SmoothPlastic')
  t.ball('Back welt',0,-.274,.947,.736,.183,.184,tone,'SmoothPlastic')
@@ -495,4 +495,7 @@ def collective(s,f):
   program.gallery(s)
   library405(s)
  elif f==5:
+  first_new=len(s.parts)
   program.fifth(s)
+  for seat in s.parts[first_new:]:
+   if seat['ClassName']=='Seat':seat['Properties']['CanTouch']=False

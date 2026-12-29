@@ -77,8 +77,9 @@ return function(position)
  end
  local title="Quiet study · 520"
  if x>=-10.75 and x<4 and y>16.94 and y<37.39 then title="Special Collections · 501"
+ elseif x>=2.35 and x<9.1 and y>=14 and y<16.93 then title="Quiet booths · 520"
  elseif x>5.68 and y<10.99 then title="Administration · 510"
  elseif x>=-2.52 and x<5.68 and y<10.99 then title="Conference room · 511"
- elseif x>-10.75 then title="South lifts" end
+ elseif x>-10.75 and y>37.39 then title="South lifts" end
  return label,title,"Quiet study overlooks the pond. Use the south lift to reach the entrances on floor 2."
 end

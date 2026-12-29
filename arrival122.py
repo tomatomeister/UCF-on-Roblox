@@ -38,14 +38,31 @@ def court(put,parts):
   for j in range(3):
    f('Paving cut',side*(1.49+j*1.537),-2,.133,.018,3.923,.016,'988c78','Concrete')
  f('Door track',0,-.218,3.054,2.753,.162,.155,'373d3d','Metal')
- f('Recessed call plate',1.89,-.267,1.024,.266,.066,.558,'aaa79c','Metal')
- f('Call legend',1.89,-.309,1.401,.176,.022,.128,'e3e7de','Glass')
- for z in (1.154,1.206,1.258,1.31):
-  f('Speaker slot',1.89,-.311,z,.123,.021,.017,'5d605b','Metal')
- f('Call button',1.89,-.322,1.056,.071,.042,.068,'dedfd9','Metal')
- f('Entry notice',-1.866,-.258,1.289,.514,.045,.625,'443e39','Metal')
+ # TowerMove2 shows a separate round access reader beside the tall
+ # stainless intercom. Keep the hardware clear of the door travel.
+ from commons_geometry import Site
+ entry=Site(put,parts,O,U)
+ f('Intercom surround',1.962,-.284,.902,.326,.079,.774,'66645b','Metal')
+ f('Intercom plate',1.962,-.329,.917,.296,.064,.74,'bdbeb3','Metal')
+ f('Intercom screen',1.962,-.368,1.395,.188,.028,.192,'47514a','Glass')
+ f('Intercom display',1.962,-.384,1.419,.154,.015,.144,'ced9bd','SmoothPlastic')
+ for i in range(5):
+  f('Speaker slot',1.962,-.375,1.31+i*.016,.175,.019,.015,'6a6b64','Metal')
+ for row in range(4):
+  for col in range(3):
+   f('Intercom key',1.962+(col-1)*.059,-.393,1.044+row*.06,.047,.034,.043,'e3e1d6','SmoothPlastic')
+ f('Call button',1.962,-.385,.954,.154,.036,.056,'4b6454','Metal')
+ f('Reader mount',1.561,-.275,1.235,.217,.108,.307,'303332','Metal')
+ for y,r,col in [(-.34,.119,'2e302b'),(-.379,.104,'646961'),(-.415,.094,'dad9c9')]:
+  entry.rod('Access reader',(1.561,y,1.388),(1.561,y-.042,1.388),r*2,col)
+ f('Reader light',1.561,-.467,1.409,.079,.019,.021,'a7cb86','Neon')
+ f('Entry notice',-1.866,-.281,1.289,.514,.025,.625,'b2aa9c','Metal')
  for z in (1.332,1.612):
   f('Notice sheet',-1.866,-.289,z,.414,.017,.242,'f3f1e4')
+  for dx in (-.193,.193):
+   for dz in (.012,.231):
+    entry.rod('Blue tape',(-1.866+dx-.042,-.322,z+dz-.034),
+              (-1.866+dx+.042,-.322,z+dz+.034),.023,'2567ad','SmoothPlastic',False,.038)
   for j in range(4):
    f('Print line',-1.876,-.305,z+.033+j*.048,.301 if j<3 else .216,.017,.015,'93908a')
 
@@ -85,6 +102,11 @@ def porch(put,parts):
    s.box('Cut stone course',x,-2.92,z,w,w,h,col)
   for z in (1.473,2.265):
    s.box('Pier shadow line',x,-2.92,z,.657,.657,.024,'4c443b')
+  # The planted return is visible through the open bay behind the pier.
+  s.box('Sill shadow',side*4.618,-1.398,.558,.443,2.391,.037,'645748')
+  s.box('Pale sill edge',side*4.617,-1.398,.635,.432,2.39,.031,'dfd3bd')
+  for j in range(3):
+   s.box('Stone joint',side*4.617,-.829-j*.571,.637,.436,.021,.032,'8f8270')
   # Layered foreground behind the low courtyard wall.
   for i in range(10):
    shrub(s,side*(5.24+.526*(i%2)),-.54-.487*(i//2),rng,rng.uniform(.81,1.17))

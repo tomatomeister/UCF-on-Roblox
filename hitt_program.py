@@ -251,15 +251,70 @@ def conference(s,x,y,axis,title):
  line_lights(t,0,0,8.15,4.808,3.267)
  kit.glow(t.cylinder('Conference lighting',0,0,3.165,.21,.081,'fffcf1','Neon'),1.17,21)
 
+def quiet_desk(s,x,y,axis=1,pc=False):
+ # Individual work surfaces meet at an angle, with no shared tabletop.
+ from hitt_knowledge import computer
+ t=s.child(x,y,axis)
+ t.box('Maple study top',0,0,.724,1.261,.781,.052,'d6b98c','Wood',solid=True)
+ t.box('Front edge',0,-.387,.726,1.222,.031,.045,'af875e','Wood')
+ for side in (-1,1):
+  t.box('Desk leg',.55*side,0,.022,.042,.632,.705,'626767','Metal')
+ t.box('Cable trough',0,.29,.618,1.035,.117,.109,'595954','Metal')
+ t.box('Outlet',.427,.26,.778,.224,.084,.017,'444647','Metal')
+ chair(t,0,-.712,1,'4a7776' if pc else '4b5260','Study 520 seat')
+ if pc:computer(t,0,.034)
+
+def quiet_floor(s):
+ # lib5.png. The west tables form two broken chains around the columns.
+ # Offset the north ends to leave the existing stair and lift approaches clear.
+ for x,y,angle in [
+  (-20.9,36.4,.36),(-20.1,34.1,-.28),
+  (-18.6,31.5,.54),(-21.1,30.1,.54),(-22.6,27.6,-.51),
+  (-17.6,26.2,.69),(-19.7,23.4,.69),(-22.5,21.1,.69),
+  (-15.26,20.23,-.62),(-16.96,17.2,-.35),(-19.8,16.2,.17),
+  (-16.1,14.1,-.48),(-15.4,11.4,-.52)]:
+  t=s.child(x,y,polar(angle))
+  for d in (-1,1):
+   quiet_desk(t,0,.447*d,-d)
+  t.box('Felt screen',0,0,.779,1.19,.038,.295,'747f81','Fabric')
+ # West perimeter. Alternate the facing of the chairs at the windows.
+ for i,(x,y) in enumerate([(-26.7,31.4),(-25.3,33.1),(-26.4,27.4),(-26.6,23.2),
+                            (-25.2,24.4),(-26.8,19.1),(-25.5,17.6),(-26.8,14.8),
+                            (-26.7,11.4),(-25,12.6),(-23.5,11.4),(-22,12.6)]):
+  kit.club(s,x,y,polar((.75 if i%2 else -.73)+.18),'485862',name='Window chair',seat=True)
+  if i in (0,2,3,5,7,8,10):kit.bistro(s,x+.91,y+.48,.297,.512)
+ # Four individual workstations in each of the two northern computer islands.
+ for x in (-12.7,-20.4):
+  for d in (-1,1):
+   for a in (-1,1):quiet_desk(s,x+.689*a,41.21+.48*d,-d,True)
+ for x,y in [(-25,8.35),(-20,8.35),(-24.7,2.55),(-19.92,2.55),(-8.07,2.58),(-10.34,12.68)]:
+  for d in (-1,1):
+   for a in (-1,1):quiet_desk(s,x+.679*a,y+.447*d,-d,y<4)
+ for x,y,a in [(-12.2,7.89,.12),(-9.87,7.89,-.15),(-11.48,5.49,-.32),(-8.71,5.52,.32)]:
+  quiet_desk(s,x,y,polar(a),True)
+ for x in (-6.29,-4.44):
+  for y in (3.21,5.16,7.11,9.06):
+   kit.club(s,x,y,1 if x<-5 else -1,'4b5868',name='Quiet lounge seat',seat=True)
+   if x<-5:kit.bistro(s,x+.92,y,.313,.545)
+ for x in (-23.41,-10.74):
+  for y in (4.92,17.55,28.72):
+   s.box('Floor column',x,y,.023,.496,.573,4.285,'c8c5b0',solid=True)
+ for x in (3.34,5.64,7.94):booth(s,x,15.967,-1)
+ line_lights(s,-19.226,17.092,17.182,30.278,4.176)
+
 def fifth(s):
- # The visitor map puts 520 on the west, administration on the southeast,
- # archives near the center, and a corridor running south from lift bank 3–5.
+ # A public exhibit inside the glass entrance, with closed archive storage.
  wall(s,(-10.743,16.933),(-10.743,37.391),h=4.311,finish='b88d60',material='Wood')
- wall(s,(-10.743,16.933),(3.993,16.933),h=4.311)
- wall(s,(3.993,16.933),(3.993,37.391),h=4.311)
+ wall(s,(-10.743,16.933),(-1.6,16.933),h=4.311)
+ wall(s,(-1.6,16.933),(-1.6,25.559),h=4.311)
+ wall(s,(-1.6,25.559),(9.46,25.559),h=4.311)
  wall(s,(-10.743,37.391),(-4.64,37.391),h=4.311,glass=True)
  wall(s,(-2.166,37.391),(3.993,37.391),h=4.311,glass=True)
  wall(s,(-4.64,37.391),(-2.166,37.391),z=2.627,h=1.664)
+ wall(s,(3.993,37.391),(3.993,27.854),h=4.311)
+ wall(s,(3.993,27.854),(9.46,27.854),h=4.311)
+ wall(s,(9.46,16.933),(9.46,27.854),h=4.311)
+ wall(s,(9.46,16.933),(11.063,16.933),h=4.311)
  wall(s,(11.063,13.48),(11.063,43.911),h=4.312,finish='d4d1bb')
  wall(s,(11.063,13.474),(29.809,13.474),h=4.315)
  wall(s,(-2.52,10.973),(-2.52,.24),h=4.313)
@@ -273,41 +328,31 @@ def fifth(s):
  kit.sign(s,'501    /    SPECIAL COLLECTIONS',-3.397,37.538,2.704,6.916,True)
  kit.sign(s,'510    /    ADMINISTRATION',7.839,11.136,2.609,6.817,True)
  kit.sign(s,'520    /    QUIET STUDY',-14.895,13.722,2.55,5.263)
- # Open public reading area and display cases. No extrapolated office suites.
- for y in [21.062,26.728,31.69]:
-  for x in [-7.42,.728]:kit.table(s,x,y,3.047,1.41)
- for i in range(5):
-  y=19.831+i*3.578
-  s.box('Archive frame',-10.876,y,1.266,.109,2.514,1.343,'cdb787','Wood')
-  s.box('Archive mat',-10.955,y,1.365,.086,2.346,1.135,'f0e9dc')
-  s.box('Historic print',-11.033,y,1.494,.051,1.934,.873,['705b41','93846b','594b3e'][i%3])
-  s.box('Picture caption',-11.082,y,1.134,.049,.483,.105,'ddd7c3')
- for i in range(3):booth(s,1.672-i*2.083,15.592,-1)
- s.box('Fifth floor carpet',-19.308,21.178,.003,17.778,41.677,.026,'60554c','Fabric')
- for i in range(10):
-  y=5.576+i*3.388
-  t=s.child(-27.453,y,-1j)
-  t.cylinder('Work pod',0,0,.733,1.113,.087,'b79368','Wood',solid=True)
-  t.cylinder('Reading pedestal',0,0,.023,.154,.733,'747473')
+ # Display cases contain illustrative documents. No archive items reproduced.
+ for y in (29.62,34.42):
+  s.box('Exhibit plinth',-7.13,y,.024,1.214,3.246,.82,'845e3e','Wood',solid=True)
+  s.box('Case liner',-7.13,y,.844,1.16,3.183,.057,'c6b997')
+  s.box('Exhibit glass',-7.13,y,.904,1.148,3.17,.367,'b6d8d8','Glass',Transparency=.58)
   for side in (-1,1):
-   chair(t,side*.848,.003,1j*side,'617377','Study 520 seat')
-  t.box('Acoustic screen',0,-.524,.765,1.356,.053,.587,'65645d','Fabric')
- # Angled meandering workstations on the west and paired lounge groups at the front.
- for i in range(9):
-  t=s.child(-19.536+1.456*sin(i*.736),14.055+2.162*i,polar(.281*cos(i*.736)))
-  for side in [-1,1]:carrel(t,.458*side,0,side*1j,'Study 520 seat')
- for x in (-22.172,-16.44,-9.923):
-  for y in (4.076,9.483):
-   kit.table(s,x,y,2.496,1.398,'b89b75')
- for x in (-24.129,-11.538,-5.783):
-  for y in [3.667,6.717,9.767]:
-   if x==-24.129 and y!=6.717:continue
-   kit.club(s,x,y,1j,'677063')
-   kit.bistro(s,x+.35,y+.852,.31,.567)
- for i in range(3):kit.table(s,10.856+i*6.521,5.71,3.115,1.428,walnut)
- line_lights(s,-19.226,17.092,17.182,30.278,4.176)
- for x in (-24.37,-12.903):
-  for y in (4.861,17.554,28.719):s.box('Round floor column',x,y,.023,.496,.573,4.285,'c8c5b0',solid=True)
+   s.box('Case rail',-7.13+side*.574,y,.896,.024,3.19,.042,'a3a29d','Metal')
+   s.box('End rail',-7.13,y+side*1.579,.896,1.152,.026,.042,'a3a29d','Metal')
+   for end in (-1,1):
+    s.box('Glass corner',-7.13+side*.569,y+end*1.573,.938,.022,.022,.336,'afafa9','Metal')
+  s.box('Exhibit caption',-6.598,y,.959,.025,.629,.195,'ede7da')
+  s.label('Exhibit name','UNIVERSITY ARCHIVES',-6.578,y,1.016,.572,.079,'3e4244',axis=-1j)
+  for i in range(4):
+   t=s.child(-7.13,y+(i-1.5)*.719,polar(.18*(-1)**i))
+   t.box('Archive folio',0,0,.905,.597,.449,.023,'e4ddcb')
+   t.box('Exhibit card',.391,.161,.909,.161,.152,.023,'fbfaf1')
+   for j in range(4):t.box('Print',0,.123-.058*j,.93,.418,.017,.015,'806c59')
+ for y in (20.27,23.47):
+  kit.table(s,-6.127,y,3.046,1.212,'b28e68')
+ # Room 501's public gallery and its reading tables share this wall.
+ kit.sign(s.child(-10.558,31.97,1j),'SPECIAL COLLECTIONS',0,0,2.482,4.371)
+ kit.sign(s.child(-10.558,22.071,1j),'READING AREA',0,0,2.482,3.233)
+ # Preserve a continuous public aisle from the south lifts to the west windows.
+ s.box('Fifth floor carpet',-19.308,21.178,.003,17.778,41.677,.026,'60554c','Fabric')
+ quiet_floor(s)
 
 def study_bays(s,level):
  # Fourth-floor suites. The different room banks on 3 use hitt_third.west.

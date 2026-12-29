@@ -5,7 +5,19 @@ local sites={[1]="a315870026",[3]="a315876460",[8]="a308490448",[9]="a308490528"
 -- Washington Center is outside BuildingAt's thirteen tour footprints.
 -- Bound the lookup to its occupied ground-floor dining and retail strip.
 local washington=CFrame.new(-190.9270423*3.57,.245*3.57,139.931412*3.57)*CFrame.Angles(0,.452,0)
+-- TowerCourt is a sibling of Buildings. Limit the extra lookup to
+-- the two umbrella clusters and the shuttle stop on Mensa Lane.
+local towerCourt=CFrame.new(351.3566835*3.57,0,-509.6536464*3.57)
+ *CFrame.Angles(0,math.atan2(.861,.509),0)
 function choice.hall(buildings,region,position)
+ if position and (not region or region==1) then
+  local court=towerCourt:PointToObjectSpace(position)/3.57
+  local shuttle=court.X>-11 and court.X<0 and court.Z>68 and court.Z<75
+  local patio=court.X>-27 and court.X<27 and court.Z>0 and court.Z<48
+  if court.Y>0 and court.Y<2.6 and (patio or shuttle) then
+   return buildings.Parent:FindFirstChild("TowerCourt")
+  end
+ end
  local name=sites[region]
  if not region and position then
   -- BHC's outdoor benches sit south of the Honors footprint.
@@ -22,7 +34,9 @@ function choice.hall(buildings,region,position)
 end
 function choice.available(arena,chair)
  return arena~=nil and typeof(chair)=="Instance" and chair:IsA("Seat") and chair.Parent==arena
-  and not chair.Disabled and not chair.CanTouch and not chair.Occupant and not chair:FindFirstChild("SeatWeld")
+  and not chair.Disabled and (not chair.CanTouch or
+   (arena.Name=="TowerCourt" and (chair.Name=="Garden seat" or chair.Name=="Shuttle seat")))
+  and not chair.Occupant and not chair:FindFirstChild("SeatWeld")
 end
 function choice.clear(character,origin,chair)
  local v=chair.Position-origin

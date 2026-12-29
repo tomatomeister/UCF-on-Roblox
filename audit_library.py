@@ -84,6 +84,9 @@ def study_access(f,main,items):
   # Leave space to approach chairs from the public side of the tables.
   remote=[(n,p.centroid.wkt) for n,p,ch in items if ch and p.distance(main)>1.1]
   assert not remote,remote[:5]
+ elif f==5:
+  targets={'501 exhibit':(-3.4,34.1),'520 window':(-24.4,21.2),'511':(1.37,9.4),
+           '520 computers':(-10.89,9.62),'booths':(5.63,14.13),'lifts':(6.027,38.52)}
  else:return
  blocked=[label for label,xy in targets.items() if not main.covers(S.Point(*xy))]
  assert not blocked,(f,blocked)
