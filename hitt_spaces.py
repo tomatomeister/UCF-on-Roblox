@@ -487,10 +487,12 @@ def collective(s,f):
   for seat in s.parts[first_new:]:
    if seat['ClassName']=='Seat':seat['Properties']['CanTouch']=False
  elif f==4:
-  program.study_bays(s,4)
+  first_new=len(s.parts)
+  program.study_bays(s)
   program.silent(s)
-  for x in (-12.9,-6.4,8.36,14.76,21.18):
-   for y in (51.446,58.175,66.17,72.721,79.721):table(s,x,y)
+  program.quiet_north(s)
+  for seat in s.parts[first_new:]:
+   if seat['ClassName']=='Seat':seat['Properties']['CanTouch']=False
   program.solarium(s)
   program.gallery(s)
   library405(s)

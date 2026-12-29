@@ -84,6 +84,14 @@ def study_access(f,main,items):
   # Leave space to approach chairs from the public side of the tables.
   remote=[(n,p.centroid.wkt) for n,p,ch in items if ch and p.distance(main)>1.1]
   assert not remote,remote[:5]
+ elif f==4:
+  targets={'450':(5.147,35.01),'470':(1.44,4.943),'gallery':(15.357,96.455),
+           'north lifts':(-4.143,83.011),'solarium':(6.115,93.247)}
+  for n,y in [(493,30.046),(487,20.439),(481,9.786)]:targets[str(n)]=(-24.834,y-1.591)
+  for i,n in enumerate((457,459,461,463,465,467,469,471)):
+   targets[str(n)]=(-15.132 if i<6 else -16.027,30.65-i*3.815)
+  targets['496']=(-20.17,32.937)
+  for i,n in enumerate((460,462,464,466,468)):targets[str(n)]=(-5.73,22.996-i*3.815)
  elif f==5:
   targets={'501 exhibit':(-3.4,34.1),'520 window':(-24.4,21.2),'511':(1.37,9.4),
            '520 computers':(-10.89,9.62),'booths':(5.63,14.13),'lifts':(6.027,38.52)}

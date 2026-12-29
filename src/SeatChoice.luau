@@ -25,6 +25,16 @@ function choice.hall(buildings,region,position)
   if east>=-208 and east<=-165 and north>=15 and north<=27.9 then
    return buildings:FindFirstChild(sites[8])
   end
+  -- The boardwalk, north terrace and library walk share UnionGrounds.
+  -- Limit this lookup to ground-level outdoor positions.
+  if position.Y>0 and position.Y<10 then
+   local terrace=east>=-86 and east<=-46 and north>=-56 and north<=-36
+   local walk=east>=-66 and east<=-39 and north>=30 and north<=41
+   local boardwalk=east>=-14 and east<=80 and north>=27 and north<=128
+   if terrace or walk or boardwalk then
+    return buildings.Parent:FindFirstChild("UnionGrounds")
+   end
+  end
   local p=washington:PointToObjectSpace(position)/3.57
   if p.X>=-3.8 and p.X<=96 and p.Z>=-46 and p.Z<=2 and p.Y>=0 and p.Y<4.2 then
    name="a308490434"
@@ -35,7 +45,8 @@ end
 function choice.available(arena,chair)
  return arena~=nil and typeof(chair)=="Instance" and chair:IsA("Seat") and chair.Parent==arena
   and not chair.Disabled and (not chair.CanTouch or
-   (arena.Name=="TowerCourt" and (chair.Name=="Garden seat" or chair.Name=="Shuttle seat")))
+   (arena.Name=="TowerCourt" and (chair.Name=="Garden seat" or chair.Name=="Shuttle seat")) or
+   (arena.Name=="UnionGrounds" and (chair.Name=="Garden seat" or chair.Name=="Boardwalk bench" or chair.Name=="Terrace bench")))
   and not chair.Occupant and not chair:FindFirstChild("SeatWeld")
 end
 function choice.clear(character,origin,chair)

@@ -354,36 +354,135 @@ def fifth(s):
  s.box('Fifth floor carpet',-19.308,21.178,.003,17.778,41.677,.026,'60554c','Fabric')
  quiet_floor(s)
 
-def study_bays(s,level):
- # Fourth-floor suites. The different room banks on 3 use hitt_third.west.
- # Keep the central aisle and both landings unobstructed.
- for col,x in enumerate([-25.61,-14.52]):
-  for i in range(4):
-   y=6.67+6.718*i
-   # The entrances face each other across the west corridor.
-   t=s.child(x,y,1j if col==0 else -1j)
-   wall(t,(-2.916,2.606),(2.916,2.606),finish='c4bcb5')
-   wall(t,(-2.916,-2.58),(-2.916,2.618))
-   wall(t,(2.916,-2.58),(2.916,2.618))
-   wall(t,(-2.916,-2.58),(-2.444,-2.58),glass=True)
-   wall(t,(-.814,-2.58),(2.916,-2.58),glass=True)
-   kit.table(t,.571,-.111,2.351,1.17,'e1dfd7')
-   t.box('Study carpet',0,0,.009,5.671,5.125,.026,'655857','Fabric')
-   screen(t,.05,2.415,1.002,1.923,-1)
-   screen(t,2.766,0,1.022,2.344,1j,True)
-   kit.sign(t,'GROUP STUDY',-1.071,-2.756,2.563,2.728)
-   t.box('Ceiling light',0,0,3.287,1.63,.398,.053,'f6f4df','Neon')
-   kit.glow(t.cylinder('Drop light',.971,-.971,3.214,.127,.056,'fffced','Neon'),1.003,21)
- for x in [-7.657,-4.722]:
-  for y in [8.856,15.248,21.639,28.022]:
-   booth(s,x,y,1j if x< -6 else -1j)
- for y in (1.776,31.414):
-  for x in (-24.402,-10.511,-5.713):
-   if y<2 and x< -20:continue
-   kit.bistro(s,x,y,.462)
-   for side in [-1,1]:chair(s,x+side*.952,y,1j*side,'596584','Work seat')
- # The space facing the pond has a row of quiet booths.
- for j in range(5):booth(s,4.908+j*4.769,2.024,1)
+def study_bays(s):
+ # lib4.png, crop (185,2250). Numbered rooms on both sides of the
+ # west aisle. The stair landing and gallery remain on the existing grid.
+ from hitt_knowledge import bench,chair as seat
+ def room(x,y,axis,number,width,depth,round_table=False):
+  t=s.child(x,y,axis)
+  w,d=width/2,depth/2
+  color='775681' if number<469 or number>480 else '944c62'
+  wall(t,(-w,d),(w,d),finish='d3caba')
+  for side in (-1,1):
+   wall(t,(side*w,-d),(side*w,d))
+  wall(t,(-w,-d),(-w+.26,-d),glass=True)
+  wall(t,(-w+1.824,-d),(w,-d),glass=True)
+  wall(t,(-w+.26,-d),(-w+1.824,-d),z=2.36,h=1.08)
+  t.box('Study carpet',0,0,.017,width-.15,depth-.15,.032,color,'Fabric')
+  t.box('Room marker',w-.66,-d-.073,1.283,.836,.107,.423,'323741','Metal')
+  t.label('Study number',str(number),w-.66,-d-.14,1.36,.717,.245,'f6f2ea',face='Back')
+  screen(t,0,d-.122,1.062,1.851,-1,True)
+  if round_table:
+   kit.bistro(t,.789,.312,.614)
+   for i in range(4):
+    v=polar(pi*.5*i+.39)
+    seat(t,.789+.959*v.real,.312+.959*v.imag,1j*v,'4a4d6d')
+  elif number in (469,471):
+   bench(t.child(.094,.694,1j),3)
+  elif number==496:
+   bench(t.child(.343,.218),2)
+  else:
+   bench(t.child(.43,.531),2)
+  t.box('Study light',0,0,3.276,1.47,.377,.073,'f6f4df','Neon')
+ for n,y in [(493,30.046),(487,20.439),(481,9.786)]:
+  room(-26.254,y,1j,n,5.273,3.921,True)
+ # The pair closest to the landing share a partition. The longer
+ # rooms toward the pond seat six apiece.
+ for i,n in enumerate((457,459,461,463,465,467,469,471)):
+  y=31.535-i*3.815
+  room(-16.9 if i<6 else -18.434,y,1j,n,3.815,4.48 if i<6 else 5.819)
+ room(-20.966,31.535,-1,496,3.652,3.815)
+ for i,n in enumerate((460,462,464,466,468)):
+  room(-7.427,23.87-i*3.815,1j,n,3.815,4.513)
+ for i in range(5):
+  bench(s.child(-20.74,27.72-i*3.815,1j),2)
+ for y in (15.11,25.54):
+  kit.bistro(s,-26.11,y,.57)
+  for k in range(3):
+   v=polar(k*2*pi/3)
+   seat(s,-26.11+v.real*.936,y+v.imag*.936,1j*v,'57606b')
+ # Keep the east corridor clear of the stair and the three service cores.
+ for x in (-11.623,-3.56):
+  for y in (7.232,14.663,22.144,29.644):
+   pier(s,x,y)
+ for x in (-5.384,-2.293,.822):
+  booth(s,x,31.425,1)
+ # Offset the shoreline lounges from the door to 471.
+ for x in (-25.976,-9.063,-5.236):
+  for d in (-1,1):
+   chair(s,x+.788*d,1.378,1,'596584','Work seat')
+  kit.bistro(s,x,1.723,.387,.514)
+ for x in (4.908,9.677,14.446,19.215,23.984):
+  booth(s,x,8.207,-1)
+ for x in (3.49,8.998,14.516,20.034,25.552):
+  quiet_pod(s,x,3.728)
+
+def quiet_pod(s,x,y):
+ # The 470 symbols show three separate work areas around a circular core.
+ from hitt_knowledge import chair as seat
+ t=s.child(x,y)
+ t.cylinder('Study hub',0,0,.029,.613,.692,'3c4246')
+ for i in range(3):
+  q=t.child(0,0,polar(2*pi*i/3))
+  q.box('Wing',0,.676,.727,1.309,.742,.059,'d6b58d','Wood',solid=True)
+  q.box('Felt privacy fin',0,.325,.771,1.05,.061,.278,'554953','Fabric')
+  q.box('Wing support',0,.904,.032,.082,.117,.713,'545659','Metal')
+  seat(q,0,1.424,-1,'6a4151')
+  q.cylinder('Power outlet',0,.437,.786,.138,.025,'36333a')
+
+def digital_front(s):
+ # lib4.png: the center's public edge follows the diagonal wing between
+ # the south and north lifts. The studio equipment is outside this survey.
+ points=[(-13.347,44.31),(-12.707,52.472),(-13.96,59.841),(-14.673,64.894),
+         (-17.961,71.04),(-19.391,77.132)]
+ for a,b in zip(points,points[1:]):
+  wall(s,a,b,finish='c6b196')
+ for (x,y),a,title in [
+   ((-13.029,48.41),.078,'441B   /   PODCAST STUDIO'),
+   ((-13.327,56.16),-.168,'425   /   DIGITAL EXPLORATION'),
+   ((-16.29,67.92),-.491,'427   /   IMMERSION STUDIO')]:
+  t=s.child(x,y,polar(pi/2+a))
+  t.box('Studio jamb',0,-.098,.032,1.484,.132,2.482,'474542','Metal')
+  t.box('Studio leaf',0,-.17,.039,1.272,.108,2.339,'937354','Wood')
+  t.box('Door lite',-.318,-.23,.965,.293,.036,1.134,'3f5962','Glass')
+  t.box('Door pull',.399,-.291,.947,.048,.103,.386,'bcbfb8','Metal')
+  t.box('Room marker',1.485,-.124,1.393,1.27,.108,.419,'313a42','Metal')
+  t.label('Room name',title,1.485,-.19,1.488,1.142,.176,'fbf7e9',face='Back')
+ kit.sign(s.child(-12.925,52.271,1j),'DIGITAL EXPLORATION CENTER',0,0,2.73,4.912)
+ for y in (50.514,59.835,63.773):
+  x=-11.393 if y<57 else -12.13
+  kit.club(s,x,y,-1j,'386775',name='Quiet chair',seat=True)
+  kit.bistro(s,x,y+.957,.28,.515)
+
+def quiet_north(s):
+ digital_front(s)
+ # The visitor map shows two curved bays between the digital studios
+ # and the north stair. Maintain an open route on the west and east.
+ from hitt_knowledge import bench,chair as seat
+ for x,y,start in [(2.713,59.481,-.23),(12.684,72.574,1.307)]:
+  for i in range(3):
+   a=start+(i-1)*1.574
+   q=s.child(x,y)
+   q.ring('Curved study partition',0,0,.024,6.588,.156,1.187,'cbc1b1',n=10,start=a-.551,end=a+.551,solid=True)
+   q.ring('Oak coping',0,0,1.21,6.588,.203,.047,'b88f64','Wood',n=10,start=a-.551,end=a+.551)
+   for d in (-1,1):
+    v=polar(a+d*.315)
+    kit.club(q,5.553*v.real,5.553*v.imag,1j*v,'77505e',name='Quiet chair',seat=True)
+    kit.bistro(q,4.763*v.real,4.763*v.imag,.314,.531)
+  for k in (-1,1):
+   quiet_pod(s,x+1.733*k,y+1.415*k)
+ for x,y in [(-8.447,48.169),(-7.624,54.417),(-7.913,63.67),(-5.693,68.994),
+             (7.562,48.31),(13.267,53.834),(18.841,59.415),(23.646,64.843)]:
+  bench(s.child(x,y,polar(pi/4)),2)
+ for x,y in [(1.635,45.449),(1.589,71.61),(8.053,81.82),(13.416,82.04),(17.709,81.81),(22.659,82.266)]:
+  quiet_pod(s,x,y)
+ for x,y,a in [(-4.87,77.37,-.55),(.126,80.357,-.41),(4.553,83.67,-.19),(9.84,87.808,.08),(15.22,87.446,.19),(20.328,87.372,.52)]:
+  bench(s.child(x,y,polar(a)),2,True,True)
+ for x,y in [(21.468,71.713),(22.051,77.353),(25.813,82.937),(24.506,98.17),(24.613,104.257)]:
+  for d in (-1,1):
+   kit.club(s,x+d*.794,y,1,'426480',name='Quiet chair',seat=True)
+  kit.bistro(s,x,y+.601,.328,.512)
+ kit.sign(s,'470    /    QUIET STUDY',.237,6.444,2.57,4.69,True)
 
 def commons360(s):
  # UCF lib3.png crop (774,2245). The A–E and J–N rooms face

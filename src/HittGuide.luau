@@ -73,6 +73,25 @@ return function(position)
   if y>112 then return label,"Reading room · 405","Return through the gallery to the north lift. Both exits are on floor 2." end
   if x<9.26 and y>92.32 then return label,"Solarium · 402","Leave through the opening by the catering counter. The gallery leads to room 405." end
   if x>3.22 and y>9.236 and y<36.63 then return label,"Silent study · 450","The northwest opening leads to the elevators. Use floor 2 to exit." end
+  if x< -10.7 and y>44 and y<77.2 then
+   local studio=y<52 and "Podcast Studio · 441B" or y>64.9 and "Immersion Studio · 427" or "Digital Exploration Center · 425"
+   return label,studio,"Follow the west wall south to the lifts or north toward the Solarium."
+  end
+  local room
+  if x< -24.29 then
+   for i,center in {30.046,20.439,9.786} do
+    if math.abs(y-center)<2.636 then room=499-i*6 end
+   end
+  elseif x>=-22.792 and x< -19.14 and y>=29.627 and y<33.443 then
+   room=496
+  elseif x>=-21.344 and x< -14.66 and y>=2.922 and y<33.443 then
+   local index=math.floor((33.4425-y)/3.815)
+   if x>=-19.14 or index>=6 then room=457+2*index end
+  elseif x>=-9.683 and x< -5.17 and y>=6.702 and y<25.777 then
+   room=460+2*math.floor((25.7775-y)/3.815)
+  end
+  if room then return label,"Study room · "..room,"The west aisle leads to the south lifts. Use floor 2 for the exits." end
+  if x>0 and y<9.2 then return label,"Quiet study · 470","The silent study area is behind the booths. The south lifts serve all five floors." end
   return label,y>91 and "Gallery · 403" or "Quiet study","Find room 405 beyond the gallery or room 450 toward the pond."
  end
  local title="Quiet study · 520"
