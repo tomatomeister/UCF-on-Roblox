@@ -11,7 +11,7 @@ local function at(x,y) return Vector3.new(x*3.57,st.ground+4,-y*3.57) end
 local points={{-232,31.32,"West"},{-227,31.3},{-222,31.3},{-218,29.8},{-216.8,27.73,"Garden"},{-212,27.73},{-207.9,24.6},{-205,22},{-201,20},{-196,19.6},{-191,21.8},{-187,23},{-183,22.5},{-178,20},{-175,20.5},{-173,22.3},{-169,23.6},{-168.2,21.85}}
 local speed=hu.WalkSpeed
 task.spawn(function()
- local start=Vector3.new(st.point[1],st.ground+5,st.point[2])
+ local start=at(-242.317,31.33)
  player:RequestStreamAroundAsync(start,5)
  char:PivotTo(CFrame.lookAt(start,start+Vector3.xAxis))
  root.AssemblyLinearVelocity=Vector3.zero

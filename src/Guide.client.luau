@@ -20,7 +20,7 @@ local notes={
  "Follow the lawn south to the Veterans Commemorative Site and Student Union.",
  "Enter for a sample classroom. The exact floor plan is unverified.",
  "The four-story atrium connects the lab area with Engineering I.",
- "Enter through the west doors. Cross the lobby for the garden exit and follow the path to the koi pond.",
+ "Follow the garden walk to the koi pond or enter through the garden doors. The west exit leads to the covered terrace.",
  "Find the food court and Pegasus Ballroom around the atrium. The lift serves three floors.",
  "Enter on floor 2. Find circulation by the north entrance or take a lift to reading room 405.",
  "Look south across the water toward Millican Hall.",

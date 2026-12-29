@@ -673,6 +673,20 @@ def library_plaza(s,g,fill):
    v=q+a*(r-.34-.414*(j%3))
    if j%3:shrub(s,*xy(v),rng,rng.uniform(.491,.797))
    else:tuft(s,*xy(v),.151,rng,rng.uniform(.537,1.035))
+ # Tie the existing curved inlay to the north library approach. The
+ # terminal point aligns with Hitt's rail, short of the glass entry.
+ start=88.04+2.17j
+ end=86.292-7.562j
+ u=(end-start)/abs(end-start)
+ length=abs(end-start)
+ t=s.child(*xy(start),u)
+ t.box('Library connector',length/2,0,.026,length,3.03,.112,'d2c5b3','Concrete',solid=True)
+ for k in range(1,7):
+  t.box('Library walk joint',k*length/7,0,.137,.024,2.974,.016,'a09284')
+ for side in (-1,1):
+  t.box('Plaza border',length/2,side*1.434,.136,length,.178,.021,'b5795b','Brick')
+  for j in range(17):
+   t.box('Border joint',.369+j*.756,side*1.434,.156,.021,.182,.017,'dfc7aa')
  # Nested limestone seat ledges face the arc, outside the mapped diagonal
  # and the library approach. The low segment terminates in solid end blocks.
  q=centers[0]

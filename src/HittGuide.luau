@@ -34,7 +34,9 @@ return function(position)
   return label,y<55 and "Print Zone and lifts" or "Knowledge Commons","The south lifts serve all five floors. Take the north lifts for reading room 405."
  elseif n==3 then
   local title=y<35 and "Study suites" or "Collaborative study"
-  if x>4.87 and y>7.3 and y<36.62 then
+  if x>4.87 and x<9.91 and y>7.3 and y<11.43 then
+   title="375B · Study Commons approach"
+  elseif x>4.87 and y>7.3 and y<36.62 then
    title="360 Study Commons"
    if x<9.91 and y>=11.43 and y<28.12 then
     title=y>=19.773 and "Conference room · 360F" or "Conference room · 360H"

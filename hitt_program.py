@@ -489,7 +489,22 @@ def commons360(s):
  # opposite sides of the open pods. The entrance is at the NW return.
  t=s.child(17.34,21.973)
  t.box('Study commons carpet',0,0,.01,24.754,30.68,.027,'57545b','Fabric')
- wall(s,(4.87,7.31),(4.87,30.482),glass=True)
+ # Short public approach to the 375B frontage outside the Commons.
+ # The room itself stays closed. The neighboring conference room remains intact.
+ wall(s,(4.87,7.31),(4.87,8.014),glass=True)
+ wall(s,(4.87,10.391),(4.87,30.482),glass=True)
+ wall(s,(4.87,8.014),(4.87,10.391),z=2.5,h=.948)
+ kit.sign(s.child(4.758,9.249,1j),'375B',0,0,2.592,1.561)
+ t=s.child(7.224,11.345,-1)
+ t.box('Service frame',0,0,.037,1.662,.172,2.438,'554c4b','Metal')
+ t.box('Service door',0,.106,.057,1.431,.081,2.239,'9b7754','Wood')
+ t.box('Door pull',-.46,.186,1.092,.154,.095,.085,'bdb9b0','Metal')
+ t.box('Room plate',.989,.108,1.375,.413,.106,.264,ink)
+ t.label('Room','375B',.989,.172,1.423,.361,.144,'faf8e2')
+ # The visitor map shows a second exit beside 360N, facing Puff stairs.
+ wall(s,(25.85,7.31),(28.109,7.31),glass=True)
+ wall(s,(28.109,7.31),(29.719,7.31),z=2.477,h=.971)
+ kit.sign(s,'360   /   STUDY COMMONS',27.747,7.159,2.588,3.636)
  wall(s,(4.87,33.373),(4.87,36.621),glass=True)
  wall(s,(4.87,36.621),(29.7,36.621),glass=True)
  wall(s,(4.87,7.31),(25.85,7.31))
@@ -535,7 +550,7 @@ def commons360(s):
  for x,y in [(16.368,31.473),(21.654,31.473),(22.25,20.332)]:
   kit.bistro(s,x,y,.49)
   for d in (-1,1):seat(s,x,y+.857*d,-d,'547589')
- for x,y in [(19.01,31.717),(29.109,9.502)]:
+ for x,y in [(19.01,31.717),(28.849,12.698)]:
   kit.bistro(s,x,y,.361,.549)
   for j in range(3):
    v=polar(pi*2*j/3+.432)

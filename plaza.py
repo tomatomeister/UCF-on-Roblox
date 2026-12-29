@@ -116,7 +116,39 @@ def furnish(put,parts):
  F('Touchscreen',-.28,-.73,1.01,.36,.05,.42,'99cbd4')
  kit(put,parts,O+U*complex(18,45.48),-U)[1]('PARCEL PICKUP',0,-.71,2.24,4.1)
 
-def sidewalk(put):
+def rear_walk(put,parts):
+ # w1416775264 runs from the central rear portal to the East Plaza
+ # sidewalk. Follow the original survey line all the way to the apron.
+ from commons_geometry import Site
+ from tower_court import shrub
+ from plaza_landscape import tuft
+ from random import Random
+ start=.193+26.70j
+ end=.633+46.92j
+ direction=(end-start)/abs(end-start)
+ s=Site(put,parts,O+U*start,U*direction)
+ length=abs(end-start)
+ rng=Random(321)
+ s.box('Rear approach',length/2,0,.026,length,3.07,.111,'d3c6ae','Concrete',solid=True)
+ for k in range(1,10):
+  s.box('Rear walk joint',k*length/10,0,.134,.024,3.06,.015,'a1947e')
+ for side in (-1,1):
+  s.box('Walk edging',length/2,1.536*side,.115,length,.203,.049,'b78161','Brick')
+  for j in range(22):
+   s.box('Brick header',.23+j*.938,1.534*side,.157,.025,.19,.016,'cbb39c')
+  s.box('Hedge bed',length/2,side*2.17,.029,length-3.7,1.017,.072,'6d5540','Ground')
+  for k in range(17):
+   x=2.79+k*.864
+   if k in (0,5,10,16):
+    tuft(s,x,side*2.156,.099,rng,rng.uniform(.69,.94))
+   else:
+    shrub(s,x,side*(2.216+rng.uniform(-.12,.14)),rng,rng.uniform(.61,.87))
+ # The raised door sill and sidewalk meet the walk without a step.
+ s.box('Rear threshold',.373,0,.116,.738,2.722,.038,'baaf9d','Concrete',solid=True)
+ s.box('Plaza landing',length+.425,0,.033,1.038,3.06,.104,'d3c6ae','Concrete',solid=True)
+
+def sidewalk(put,parts):
+ rear_walk(put,parts)
  # Poured apron between a mapped footway and the curb. The edge follows East Plaza Drive.
  p,F,*_=joinery(put,[],O,U,0)
  for j in range(25):

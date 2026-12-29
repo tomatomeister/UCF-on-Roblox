@@ -90,6 +90,26 @@ for n,v in xy.items():
  if -55<r.real<46 and abs(r.imag-(46.94-r.real*.019))<.45:
   q=O+U*complex(r.real,48.98-.0204*r.real)
   xy[n]=(q.real,q.imag)
+# Connect the north library arrival to the Washington plaza across the
+# paved gap between the west landing and w1562070200. Stay outside
+# the stainless handrail on the north approach.
+def plaza_node(at):
+ n=min((v for v in xy if adj.get(v)),key=lambda v:abs(complex(*xy[v])-at))
+ assert abs(complex(*xy[n])-at)<.32,at
+ return n
+a=plaza_node(-110.00-109.04j)
+b=plaza_node(-112.70-99.50j)
+line=s.LineString([xy[a],xy[b]])
+assert not blocked.intersects(line) and not checker.check([line],.56)[0]
+prev=a
+for fraction in (.25,.5,.75):
+ xy[index]=line.interpolate(fraction,normalized=True).coords[0]
+ adj[prev].add(index)
+ adj[index].add(prev)
+ prev=index
+ index-=1
+adj[prev].add(b)
+adj[b].add(prev)
 original=set(xy)
 # Refine only path segments close to structures for the clearance pass.
 pairs=[(a,b) for a in adj for b in adj[a] if a<b]
@@ -187,11 +207,15 @@ for k in '132 137 50 135 memorymall 40 91 95 52 2 360 1 88'.split():
    return plaza.covers(segment) and not checker.check([segment],.58)[0]
   goal=min((n for n in safe if 5.5<abs(complex(*xy[n])-q)<11 and aisle(n)),key=lambda n:abs(complex(*xy[n])-q+complex(2,6)))
  if k=='95':
-  # West portal has a narrow approach. Check actual clearance instead of the generic setback.
+  # The garden door faces the east approach from Aquarius Agora Drive.
+  # Retain the west path and check both doorways against the actual shell.
   west=min(targets2,key=lambda d:d.x)
-  pool=[n for n in seen if -244<xy[n][0]<-234 and 30.6<xy[n][1]<31.94]
-  goal=min(pool,key=lambda n:abs(xy[n][0]+241.6))
-  assert not checker.check([s.LineString([xy[goal],(west.x-1,west.y)])],.5)[0]
+  east=max(targets2,key=lambda d:d.x)
+  assert not checker.check([s.LineString([(-242.3,31.33),(west.x-1,west.y)])],.5)[0]
+  pool=[n for n in seen if -211.6<xy[n][0]<-207 and abs(xy[n][1]-east.y)<.36]
+  goal=min(pool,key=lambda n:abs(xy[n][0]+209.7))
+  assert not checker.check([s.LineString([xy[goal],(east.x+1,east.y)])],.5)[0]
+  entry_focus=east.coords[0]
  if k=='52':
   # Face the round window over the public atrium entrance on the library
   # walk. The closest outer node to any door was a side door at the café.

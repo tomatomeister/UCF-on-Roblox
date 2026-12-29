@@ -68,9 +68,10 @@ def study_access(f,main,items):
  # The library plan marks staff and archive areas as closed.
  if f==2:
   targets={'223':(19.8,38.28),'Games':(18.81,24.05),'Art wall':(1.54,26.72),
+           '230 frontage':(23.29,29.087),'224 frontage':(14.124,30.531),
            'west tables':(-18.09,25.49),'lift approach':(6.028,38.52)}
  elif f==3:
-  targets={'360A':(10.902,31.297)}
+  targets={'360A':(10.902,31.297),'375B frontage':(7.048,9.14),'360 east':(28.892,7.928)}
   for j in range(5):
    targets['360'+'JKLMN'[j]]=(10.962+j*3.608,10.59)
    targets[str(381-j)]=(-17.226+[6.864,4.191,4.871,4.871,5.889][j]-.645,7.04+4.377*j)

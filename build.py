@@ -467,7 +467,7 @@ for i,(tags,g) in B.items():
   residence.courtyard(part,parts)
   arrival122.court(part,parts)
   plaza.furnish(part,parts)
-  plaza.sidewalk(part)
+  plaza.sidewalk(part,parts)
   landscape.streets(part,parts)
   landscape.frontage(part,parts)
  if k=='2':hitt.interior(part,parts,fill,g)

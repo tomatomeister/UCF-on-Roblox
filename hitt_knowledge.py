@@ -275,10 +275,17 @@ def south_study(s):
   for j in range(5):chair(q,(j-2)*.936,1.109*a,-a,'424445',True)
  screen(q,4.993,0,1.124,2.157,1j)
  screen(q,0,4.286,.949,3.266,-1,True)
- # Study counter along the east side of the Games alcove.
+ # 230 has a door on the passage opposite 224, not a blind
+ # frontage facing the café. Preserve its private interior.
  wall(s,(24.277,20.302),(24.277,32.174))
- front(s.child(27.288,20.302),6.022,'230')
+ wall(s,(24.277,20.302),(30.18,20.302))
  wall(s,(24.277,32.174),(30.18,32.174))
+ t=s.child(24.163,29.138,1j)
+ t.box('Service frame',0,0,.034,1.522,.129,2.432,'3b3d3d','Metal')
+ t.box('Service door',0,-.077,.038,1.262,.078,2.314,'896446','Wood')
+ t.box('Door lite',.332,-.117,1.118,.234,.031,.971,'466473','Glass')
+ t.box('Lever',.481,-.169,1.099,.171,.077,.043,'b9b7a9','Metal')
+ kit.sign(t,'230',0,-.159,2.523,1.588)
  bench(s.child(23.79,22.995,-1j),3,False)
  for x in (15.021,19.211):
   kit.bistro(s,x,21.922,.601)

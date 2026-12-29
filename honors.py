@@ -59,10 +59,27 @@ def garden(put,parts,fill,site,pond):
    t.box('Bench foot',i*.818,0,.106,.311,.393,.044,'343939','Metal')
    t.box('Support',i*.818,0,.143,.134,.138,.311,'303735','Metal')
    t.box('Cross rail',i*.818,0,.433,.091,.491,.047,'252d26','Metal')
+ # The north edge follows the mapped footway w334882426 to the
+ # garden entrance. The narrow walk meets the winding path at its west end.
+ # Poured panels share the garden's concrete finish and remain flush.
+ start=complex(-214.713,27.729)
+ end=complex(-164.63,27.52)
+ axis=(end-start)/abs(end-start)
+ run=scene.child(*xy(start),axis)
+ length=abs(end-start)
+ run.box('Garden approach',length/2,0,.025,length,2.29,.11,'c9bdaa','Concrete',solid=True)
+ for i in range(1,20):
+  run.box('Garden approach joint',i*length/20,0,.134,.026,2.236,.015,'958e7e')
+ for side in (-1,1):
+  run.box('Garden walk edging',length/2,1.162*side,.053,length,.123,.093,'b8997e','Concrete')
  # A winding garden path, with a continuous level walkway on the building side.
  curve=[(-212,26),(-208,24.6),(-205,22),(-201,20),(-196,19.6),(-191,21.8),(-187,23),(-183,22.5),(-178,20),(-175,20.5),(-173,22.3),(-169,23.6),(-164,25.8)]
  path=LineString(curve)
  paving=path.buffer(2.16,quad_segs=5).intersection(site).difference(pond.buffer(.58))
+ # Fit the opening between the two walks at the entrance rather than
+ # leaving the transition as an exposed wedge of turf.
+ landing=LineString([(-214.06,27.718),(-211.95,26.23),(-209.33,25.13)])
+ paving=paving.union(landing.buffer(1.172,quad_segs=6).intersection(site)).difference(pond.buffer(.58))
  fill(paving,.098,.068,'c8baa8','Concrete',.12)
  for i in range(1,int(path.length/2.6)):
   t=i*2.6
