@@ -1,4 +1,4 @@
--- One nearby Sit prompt serves the arena and Student Union. Never auto-sit
+-- One nearby Sit prompt serves campus public and residential seating. Never auto-sit
 -- a passing player. Re-evaluate after streaming, respawn or leaving a chair.
 local storage=game:GetService("ReplicatedStorage")
 local player=game:GetService("Players").LocalPlayer
@@ -48,6 +48,6 @@ while task.wait(.176) do
   hide()
   continue
  end
- local hall=seats.hall(buildings,inside(root.Position))
+ local hall=seats.hall(buildings,inside(root.Position),root.Position)
  offer(hall and seats.near(char,root,hall))
 end

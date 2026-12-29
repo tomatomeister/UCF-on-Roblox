@@ -22,6 +22,7 @@ for _,item in fittings do
  local count=groups[owner]
  count[item.Name]=(count[item.Name] or 0)+1
  if item.Name=='Dining seat' then
+  assert(item:IsA('Seat') and not item.CanTouch and item.CFrame.LookVector:Dot((owner.Position-item.Position).Unit)>.8,'Dining seat facing')
   assert(distance>.64 and distance<1.1,'Check dining clearance')
  end
 end

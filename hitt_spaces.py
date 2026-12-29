@@ -452,8 +452,11 @@ def arrivals(s):
  for x in (9.278,15.021):
   study_table(s,x,17.85)
  libtech(s)
- for x in (-21.486,-15.046,-8.144,4.968,16.812):
-  table(s,x,28.329,3.39,1.226,wood,True)
+ from hitt_knowledge import south_study
+ start=len(s.parts)
+ south_study(s)
+ for seat in s.parts[start:]:
+  if seat['ClassName']=='Seat':seat['Properties']['CanTouch']=False
 
 def collective(s,f):
  import hitt_program as program
@@ -475,14 +478,14 @@ def collective(s,f):
   import hitt_knowledge
   hitt_knowledge.commons(s)
  elif f==3:
-  program.study_bays(s,3)
+  first_new=len(s.parts)
   program.commons360(s)
-  for y in [53,61.34,69.47,77.44]:
-   shelving(s,14.29,y,5,pi/4)
-   for x in (-10.811,-4.756):table(s,x,y,3.13,1.391)
-  for x in (4.81,11.893,18.976):
-   for y in (91.616,99.74,106.312):table(s,x,y,3.31,1.103,ash,True)
-  sign(s,'STUDY   /   FLOOR 3',6.91,103.143,2.58,6.711,True)
+  import hitt_third
+  hitt_third.north(s)
+  hitt_third.west(s)
+  # Use explicit Sit prompts along the many narrow study aisles.
+  for seat in s.parts[first_new:]:
+   if seat['ClassName']=='Seat':seat['Properties']['CanTouch']=False
  elif f==4:
   program.study_bays(s,4)
   program.silent(s)

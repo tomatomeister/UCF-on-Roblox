@@ -63,9 +63,36 @@ def overlaps(objs):
     conflicts.append((n,objs[j][0],round(chair.centroid.x,2),round(chair.centroid.y,2)))
  return conflicts
 
+def study_access(f,main,items):
+ # Targets just inside the doors, independent of the fixture generators.
+ # The library plan marks staff and archive areas as closed.
+ if f==2:
+  targets={'223':(19.8,38.28),'Games':(18.81,24.05),'Art wall':(1.54,26.72),
+           'west tables':(-18.09,25.49),'lift approach':(6.028,38.52)}
+ elif f==3:
+  targets={'360A':(10.902,31.297)}
+  for j in range(5):
+   targets['360'+'JKLMN'[j]]=(10.962+j*3.608,10.59)
+   targets[str(381-j)]=(-17.226+[6.864,4.191,4.871,4.871,5.889][j]-.645,7.04+4.377*j)
+  for j in range(4):
+   targets['360'+'EDCB'[j]]=(12.548+j*3.608,24.71)
+   targets[str(386+j)]=(-24.55,5.72+j*7.817)
+  for j in range(3):targets[str(371+j)]=(2.13+j*8.984,3.68)
+  for j in range(2):
+   targets['360'+'HF'[j]]=(9.356,12.408+j*8.342)
+   targets['370'+'BA'[j]]=(-7.72,10.2+j*7.248)
+  # Leave space to approach chairs from the public side of the tables.
+  remote=[(n,p.centroid.wkt) for n,p,ch in items if ch and p.distance(main)>1.1]
+  assert not remote,remote[:5]
+ else:return
+ blocked=[label for label,xy in targets.items() if not main.covers(S.Point(*xy))]
+ assert not blocked,(f,blocked)
+ print(f,'study approaches on main walkable surface',len(targets))
+
 def judge(f,g,items):
  comps=free_areas(g,items)
  main=comps[0]
+ study_access(f,main,items)
  failures=overlaps(items)
  unsupported=[(n,round(p.centroid.x,1),round(p.centroid.y,1)) for n,p,ch in items if ch and not g.buffer(.03).covers(p)]
  seats=Counter(n for n,_,ch in items if ch)

@@ -49,12 +49,16 @@ def garden(put,parts,fill,site,pond):
      blade((*xy(b),z),(*xy(tip),z+rng.uniform(-.26,.11)),.029,.109,
                rng.choice(['98ab42','769137','b1b752','799a49']))
  def bench(x,y,s):
-  for j in range(5):F('Slat',x,y+j*.12*s,.47,2.37,.105,.069,'42453d','Metal')
-  for j in range(3):F('Back rail',x,y-.05*s,.66+.135*j,2.37,.075,.117,'393e39','Metal')
-  for i in [-1,1]:
-   F('Support',x+i*.94,y+.22*s,.1,.083,.46,.41,graphite,'Metal')
-   F('Upright',x+i*.94,y-.05*s,.36,.068,.078,.69,graphite,'Metal')
-   F('Arm',x+i*.94,y+.2*s,.70,.068,.57,.082,graphite,'Metal')
+  # UCF garden panorama: slender, low black metal benches without backs.
+  t=scene.child(x,y+s*.232,s)
+  for j in (-1,0,1):
+   t.box('Garden bench seat',j*.781,0,.473,.774,.537,.052,'303b34','Metal',solid=True,cls='Seat',CanTouch=False)
+  for j in range(8):t.box('Slat',0,(j-3.5)*.067,.524,2.362,.049,.023,'424a42','Metal')
+  for i in (-1,1):
+   t.box('Rounded lip',0,i*.267,.458,2.364,.037,.081,'313d36','Metal')
+   t.box('Bench foot',i*.818,0,.106,.311,.393,.044,'343939','Metal')
+   t.box('Support',i*.818,0,.143,.134,.138,.311,'303735','Metal')
+   t.box('Cross rail',i*.818,0,.433,.091,.491,.047,'252d26','Metal')
  # A winding garden path, with a continuous level walkway on the building side.
  curve=[(-212,26),(-208,24.6),(-205,22),(-201,20),(-196,19.6),(-191,21.8),(-187,23),(-183,22.5),(-178,20),(-175,20.5),(-173,22.3),(-169,23.6),(-164,25.8)]
  path=LineString(curve)
@@ -77,7 +81,9 @@ def garden(put,parts,fill,site,pond):
   F('Cap',x,14.52,1.88,.61,.61,.14,'dbceaf','Concrete')
  for x in [-205,-198,-192,-188,-182,-175,-165]:bamboo(complex(x,15.45))
  for i,(x,y) in enumerate([(-204,25.5),(-197,24.36),(-185,18),(-174,25.4)]):
-  florida.tree(scene.child(x,y,polar(i*1.73)),6.4+.44*i,4.7,'Fan'+str(i%2+1),950+i)
+  if i==0:florida.tree(scene.child(x,y),7.881,5.979,'Date1',950)
+  elif i==3:florida.tree(scene.child(x,y),10.24,11.375,'Oak2',953)
+  else:florida.tree(scene.child(x,y,polar(i*1.73)),6.4+.44*i,4.7,'Fan'+str(i%2+1),950+i)
  for x,y,s in [(-203,23.48,-1),(-196,21.47,-1),(-187,21.13,1),(-179,22.53,-1),(-169,25.42,-1)]:bench(x,y,s)
  for i in range(225):
   q=complex(rng.uniform(-207,-164),rng.uniform(15.5,25.74))
@@ -86,6 +92,18 @@ def garden(put,parts,fill,site,pond):
   bed(q,rng.uniform(.36,.89))
  # Broad pebble inlay crosses the walk, narrow dry creek through planting.
  creek=LineString([(-191,15),(-191.8,17),(-190.7,19),(-189.1,20.8),(-188.6,22.4),(-189.2,24),(-191,25.5),(-191.4,26.9)])
+ # A pale curb follows the stone channel through the concrete walk.
+ # Round the control points without changing the accessible path.
+ points=[complex(*p) for p in creek.coords]
+ smooth=[points[0]]
+ for a,b in zip(points,points[1:]):smooth.extend([a*.74+b*.26,a*.26+b*.74])
+ creek=LineString([xy(p) for p in smooth+[points[-1]]])
+ for side in (-1,1):
+  curb=creek.offset_curve(.567*side,quad_segs=3).intersection(paving)
+  for rail in getattr(curb,'geoms',[curb]):
+   pts=[complex(*p) for p in rail.coords]
+   for a,b in zip(pts,pts[1:]):
+    if abs(a-b)>.016:edge(a,b,.094,.108,.026,'d0c4ad','Concrete')
  fill(creek.buffer(.52),.115,.045,'77695c','Pebble',.09)
  for i in range(68):
   t=i*.195
@@ -115,6 +133,33 @@ def garden(put,parts,fill,site,pond):
     u=polar(k*2.4)
     blade((*xy(q+u*.035),.117),(*xy(q+u*bank.uniform(.22,.43)),bank.uniform(.21,.44)),
           .043,.14,bank.choice(['bd5037','ca6944','a44837','e48550','893b31']))
+ # Annotated Guide pp. 4, 6, 14–15. Small patches with low leaves and
+ # irregular upright flowers stay off the walking surface. Locations estimated.
+ blooms=random.Random(781)
+ for i,(x,y) in enumerate([(-207.27,20.85),(-200.53,23.185),(-195.42,16.473),
+                            (-191.859,24.688),(-186.524,19.462),(-180.587,24.568),(-175.725,17.336)]):
+  for j in range(4):
+   q=complex(x,y)+polar(j*2.399+i)*(.26*math.sqrt(j))
+   a=Point(*xy(q))
+   if not site.contains(a) or path.distance(a)<2.41 or pond.distance(a)<.64:continue
+   for k in range(7):
+    v=polar(k*2.399+j)*blooms.uniform(.123,.32)
+    blade((*xy(q),.085),(*xy(q+v),blooms.uniform(.213,.394)),.038,.098,blooms.choice(['648336','557335','7b963f']))
+   purple=i%2==1
+   h=blooms.uniform(.654,.872) if purple else blooms.uniform(.37,.517)
+   tip=q+polar(1.725*j+i)*.113
+   scene.rod('Flower stem',(*xy(q),.088),(*xy(tip),h),.019,'70853b')
+   if purple:
+    for k in range(9):
+     v=polar(2.4*k)*(.105-.008*k)
+     z=h+.019*k
+     scene.rod('Agapanthus',(*xy(tip),h),(*xy(tip+v),z),.018,'869342')
+     scene.ball('Agapanthus florets',*xy(tip+v),z,.064,.061,.064,blooms.choice(['8876c9','7971bf','7565ad']),'SmoothPlastic')
+   else:
+    for k in range(9):
+     u=polar(2*math.pi*k/9)
+     blade((*xy(tip),h),(*xy(tip+.098*u),h+.021),.024,.043,'f3bd28' if k%2 else 'f8d449')
+    scene.ball('Daisy center',*xy(tip),h+.023,.069,.068,.031,'76432c','SmoothPlastic')
  for j in range(11):
   x=-168.75+rng.uniform(-1.26,1.55);y=18.65+rng.uniform(-.81,.76)
   v=cmath.exp(j*1.8j);c=['f7a236','ed6327',white][j%3]

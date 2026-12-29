@@ -52,7 +52,7 @@ def joinery(put,parts,o,u,h):
    else:p('Armrest',dx,y,.33,.14,.87,.43,cloth,'SmoothPlastic')
   for j in range(n):
    a=x+.63*(j-(n-1)/2)
-   p('Upholstery',a,y+.06,.38,.61,.72,.17,cloth,'Fabric',cls='Seat' if n==3 and j==1 and h<22.3 else 'Part')
+   p('Upholstery',a,y+.101,.38,.61,.64,.17,cloth,'Fabric',cls='Seat',CanTouch=n==3 and j==1)
    fine('Seat seam',a,y+.421,.487,.597,.021,.022,'928b74','Fabric')
    p('Back cushion',a,y-.32,.37,.61,.2,.67,cloth,'Fabric')
   if cloth=='503939':
@@ -217,7 +217,7 @@ def suite(put,parts,o,u,f,side):
  # Bed pivots trace the four orientations in the published 4/2 illustration.
  for idx,(x,y,r,dx,dy,turn) in enumerate([
   (.84,3.17,1,2.29,5.42,1),(4.16,3.94,-1j,5.04,5.42,1),
-  (10.725,4.441,-1,10.82,2.48,-1),(14.85,3.58,1j,13.41,5.09,-1j)]):
+  (10.725,4.441,-1,10.82,2.48,-1),(14.85,3.58,1j,13.41,5.09,1j)]):
   b,det,_,_,_,_,_,_,_=joinery(put,parts,o+u*complex(x,y),u*r,h)
   accent=['adb2b4','87969f','c39d8e','88a89c'][idx]
   b('Bed rail',0,0,.405,1.372,1.956,.13,oak,'Wood')
@@ -280,10 +280,10 @@ def suite(put,parts,o,u,f,side):
    df('Pull-out tray',sideX*.255,-.036,.733,.479,.524,.028,oak,'Wood')
    df('Tray lip',sideX*.255,-.31,.706,.48,.035,.05,'835737','Wood')
   df('Drawer pull',0,-.3,.64,.17,.04,.037,dark)
-  d('Seat',0,-.57,.46,.47,.44,.077,oak,'Wood')
+  d('Bedroom desk chair',0,-.57,.46,.47,.44,.077,oak,'Wood',cls='Seat',CanTouch=False)
   for a in (-.2,.2):
-   for j in (-.75,-.4):d('Leg',a,j,.06,.05,.05,.42,oak,'Wood')
-   d('Chair back',a,-.75,.48,.056,.05,.5,oak,'Wood')
+   for j in (-.75,-.4):d('Leg',a,j,.06,.05,.05,.399,oak,'Wood')
+   d('Chair back',a,-.75,.538,.056,.05,.442,oak,'Wood')
   for j in (.7,.9):d('Slat',0,-.75,j,.45,.06,.095,oak,'Wood')
   if rich:
    # Lived-in study surface with a task light, stationery and a recessed keyboard.
@@ -321,23 +321,39 @@ def suite(put,parts,o,u,f,side):
  picture(0,0,1.19,1.64,1,['d9b678','5d8d8e','334f57','cca169'])
  kitchen(p,F,u)
  finishing(put,parts,o,u,h,cloth,rich,side)
- # UCF's 4/2 model has a window between opposing seats, with dining near the kitchen.
- _,_,_,_,_,long_seat,*_=joinery(put,parts,o+u*complex(9.395,4.556),u*1j,h)
+ # The tour and Housing's 4/2 furniture drawing show different settings.
+ # Keep the furnished visit on 2/3. On 4–7 the long sofa backs the
+ # kitchen, the single chair faces west and dining is at the window.
+ if rich:
+  dining=(7.916,2.85,1.274,.837,.784)
+  coffee=(8.07,4.618,.681,1.126,.421)
+  couch=9.395+4.556j
+  easy_at=6.614+4.84j
+  aim=1j
+ else:
+  dining=(7.537,5.043,1.145,1.063,.784)
+  coffee=(7.388,3.698,1.161,.545,.421)
+  couch=7.54+2.543j
+  easy_at=9.343+3.956j
+  aim=1
+ _,_,_,_,_,long_seat,*_=joinery(put,parts,o+u*couch,u*aim,h)
  long_seat(0,0,3,'503939')
- _,_,_,_,_,easy,*_=joinery(put,parts,o+u*complex(6.614,4.84),-1j*u,h)
+ _,_,_,_,_,easy,*_=joinery(put,parts,o+u*easy_at,(-1j if rich else 1j)*u,h)
  easy(0,0,1,'9f9282')
- # Furnished tour shows a striped pillow at the window end and a short plant table.
+ _,decor,*_=joinery(put,parts,o+u*couch,u*aim,h)
  for j in range(7):
-  F('Striped pillow',9.315,4.935+j*.059,.555,.21,.06,.392,'ab4242' if j%2 else '853839','Fabric')
- F('Corner table',8.932,5.381,.527,.493,.471,.046,oak,'Wood')
+  decor('Striped pillow',.379+j*.059,.08,.555,.06,.21,.392,'ab4242' if j%2 else '853839','Fabric')
+ # Keep a plant stand next to the sofa in each layout.
+ cx,cy=(8.932,5.381) if rich else (6.482,3.519)
+ F('Corner table',cx,cy,.527,.493,.471,.046,oak,'Wood')
  for a in (-1,1):
-  for b in (-1,1):F('Corner leg',8.932+a*.19,5.381+b*.18,.079,.044,.044,.457,oak,'Wood')
- plant(8.983,5.401,.573,.124)
- F('Photo frame',8.783,5.235,.574,.147,.038,.198,ivory)
- F('Photo inset',8.783,5.206,.593,.119,.021,.141,'63818c')
+  for b in (-1,1):F('Corner leg',cx+a*.19,cy+b*.18,.079,.044,.044,.457,oak,'Wood')
+ plant(cx+.051,cy+.02,.573,.124)
+ F('Photo frame',cx-.149,cy-.146,.574,.147,.038,.198,ivory)
+ F('Photo inset',cx-.149,cy-.175,.593,.119,.021,.141,'63818c')
  F('Window print',9.357,5.758,1.702,.295,.046,.246,ivory)
  F('Window inset',9.357,5.726,1.731,.241,.021,.187,'766656')
- F('Throw',6.61,4.84,.563,.63,.42,.041,'e7e2d6','Fabric')
+ F('Throw',easy_at.real,easy_at.imag,.563,.63,.42,.041,'e7e2d6','Fabric')
  # Upholstered seating sits on the wall-to-wall carpet rather than a loose rug.
  for x in (6.174,9.826):
   F('Dark cove base',x,3.95,.06,.063,3.87,.119,'51463f')
@@ -348,19 +364,20 @@ def suite(put,parts,o,u,f,side):
  for j in range(4):
   for k in range(4):
    F('Carpet square',6.628+j*.916,2.494+k*.921,.061,.915,.92,.019,['777677','818082','777878','8c8883'][(3*j+k)%4],'Fabric')
- for x,y,w,d,z in [(8.20,2.85,1.274,.837,.784),(8.07,4.618,.681,1.126,.421)]:
+ for x,y,w,d,z in [dining,coffee]:
   p('Dining top' if z>.5 else 'Coffee table',x,y,z,w,d,.059,'c09462','Wood')
   F('Dark edge',x,y,z-.032,w+.012,d+.012,.033,'614331','Wood')
   for a in [-1,1]:
    for b in [-1,1]:
     p('Table leg',x+a*(w/2-.068),y+b*(d/2-.069),.061,.07,.07,z-.065,oak,'Wood')
    if z<.5:
-    F('Lower rail',x,y+a*.493,.134,.575,.056,.055,oak,'Wood')
-    for j in range(4):F('Coffee slat',x-.164+.108*j,y+a*.493,.184,.036,.044,.21,oak,'Wood')
+    F('Lower rail',x,y+a*(d/2-.07),.134,w-.106,.056,.055,oak,'Wood')
+    for j in range(4):F('Coffee slat',x-.164+.108*j,y+a*(d/2-.07),.184,.036,.044,.21,oak,'Wood')
  for a in [-1,1]:
   for b in [-1,1]:
-   x=8.2+a*.786;y=2.85+b*.255
-   p('Dining seat',x,y,.465,.43,.433,.064,oak,'Wood')
+   x=dining[0]+a*(dining[2]*.5+.267);y=dining[1]+b*.255
+   # Aim across the tabletop and keep the seat clear of its edge.
+   put('Dining seat',o+u*complex(x,y),h+.497,(.433,.064,.43),oak,'Wood',u*1j*a,cls='Seat',CanTouch=False)
    for dx in [-.174,.174]:
     for dy in [-.18,.18]:
      F('Chair stile',x+dx,y+dy,.07,.047,.042,.956 if a*dx>0 else .403,oak,'Wood')
@@ -368,17 +385,17 @@ def suite(put,parts,o,u,f,side):
    for dy in [-.096,0,.096]:F('Dining slat',x+a*.177,y+dy,.523,.04,.044,.441,oak,'Wood')
  # Furnished Towers 4/2 tour, round placemat and fruit bowl.
  for z,d,t,col in [(.844,.413,.018,'d6b951'),(.862,.163,.025,'8b7551'),(.887,.208,.031,'796745'),(.918,.24,.027,'765737')]:
-  F('Fruit dish',8.2,2.85,z+(t-d)/2,t,d,d,col,rot=[0,-u.real,u.imag,1,0,0,0,u.imag,u.real],Shape='Cylinder')
+  F('Fruit dish',dining[0],dining[1],z+(t-d)/2,t,d,d,col,rot=[0,-u.real,u.imag,1,0,0,0,u.imag,u.real],Shape='Cylinder')
  for j,col in enumerate(['aabd51','e6a133','819448','e5a13e','8eab50']):
-  F('Fruit',8.2+.067*math.cos(j*1.257),2.85+.067*math.sin(j*1.257),.927,.082,.082,.082,col,Shape='Ball')
- for j in range(9):F('Throw fringe',6.912,4.658+.046*j,.484,.022,.024,.082,'e8e2d5','Fabric')
+  F('Fruit',dining[0]+.067*math.cos(j*1.257),dining[1]+.067*math.sin(j*1.257),.927,.082,.082,.082,col,Shape='Ball')
+ for j in range(9):F('Throw fringe',easy_at.real+(.302 if rich else -.302),easy_at.imag-.182+.046*j,.484,.022,.024,.082,'e8e2d5','Fabric')
  F('Blind valance',8,5.664,2.51,2.19,.124,.111,'dcd7c9')
  F('Window soffit',8,5.646,2.796,3.695,.354,.298,'eee9dc')
  F('Round frame',6.588,5.721,1.89,.044,.362,.362,'887150','Metal',rot=[u.imag,0,-u.real,0,1,0,u.real,0,u.imag],Shape='Cylinder')
  F('Round print',6.588,5.689,1.907,.022,.328,.328,'c4ad88','SmoothPlastic',rot=[u.imag,0,-u.real,0,1,0,u.real,0,u.imag],Shape='Cylinder')
- plant(8.09,4.72,.486,.078)
+ plant(coffee[0]-.179,coffee[1]+.102,.486,.078)
  for x,y in [(8.15,4.31),(8.23,4.325)]:
-  F('Magazine',x,y,.484+(x-8.15)*.28,.24,.276,.021,'b9d4d0' if x>8.2 else 'ebe2d0')
+  F('Magazine',coffee[0]+x-8.07,coffee[1]+(y-4.618)*.363,.484+(x-8.15)*.28,.24,.276,.021,'b9d4d0' if x>8.2 else 'ebe2d0')
  for y,z in [(4.24,1.5),(5.12,1.94)]:
   F('Floating shelf',9.704,y,z,.248,.408,.042,white)
   plant(9.691,y,z+.043,.081)
@@ -681,7 +698,7 @@ def amenities(put,parts,f,side):
     for end in (-1,1):seat('Leather arm',end*(n*.4+.067),0,.19,.143,.91,.49,col,'SmoothPlastic')
     for k in range(n):
      a=(k-(n-1)/2)*.8
-     seat('Leather cushion',a,.097,.215,.789,.697,.231,col,'SmoothPlastic',cls='Seat')
+     seat('Leather cushion',a,.117,.222,.789,.66,.224,col,'SmoothPlastic',cls='Seat')
      seat('Leather back',a,-.316,.21,.79,.202,.69,col,'SmoothPlastic')
      trim('Piping',a,.446,.41,.76,.02,.022,'b4a999' if n==2 else '474447')
    plant(-3.54,5.84,.06,.19)

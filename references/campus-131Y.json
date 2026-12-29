@@ -1,0 +1,30 @@
+{
+  "checkpoint": "1.31-Y",
+  "purpose": "Recognizable furniture and public circulation. Measurements and item counts are inferred except where supported by the linked plans. No reference images are distributed.",
+  "Burnett": {
+    "classrooms": "https://fp.ucf.edu/wp-content/uploads/projects/costs/2025/25095001%20Burnett%20Honors%20College%20Rooms%20126-131%20Multimedia%20Refresh%20Plan%20Upgrade%20-%20Tech%20Fee-Multimedia.pdf#page=1",
+    "observations": "The project photograph shows paired dark tables, banks of slotted chairs, whiteboards facing the room at the entry end, rolling display, wood chair rail, wall prints and carpet. Use mirrored versions for 127–131, retaining 30 seats apiece. The actual configuration can vary. Keep 126 silent.",
+    "garden": "https://honors.ucf.edu/about/meditation-garden/",
+    "guide": "https://honors.ucf.edu/wp-content/uploads/sites/6/2026/05/BHC-Online-Plant-Guide-20260430.pdf",
+    "observationsGarden": "Guide pp. 4, 6 and 14–15. Live oak at pond, replacement palm at west, bamboo and a meandering crossing, African daisies and agapanthus. The date palm model approximates the mule palm. Garden banner shows a backless bench and pale edging. Individual plant locations and bench spacing are inferred."
+  },
+  "Hitt": {
+    "source": "https://library.ucf.edu/about/john-c-hitt-library/",
+    "maps": ["references/lib2.png","references/lib3.png"],
+    "conference": ["https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/360F_web_mmh.jpg","https://library.ucf.edu/wp-content/uploads/sites/5/2023/02/360H_web_mmh.jpg"],
+    "observations": "F and H have long pale tables, black mesh chairs, glass writing surfaces and end displays. Plan shows the two rooms on the west, three bow-tie groups between A–E and J–N, west suite sizes and stepped N/NK stacks. Level 2 groups are transcribed from round symbols west of the Art Wall. Local registration accounts for the game lift and stairs. Wall art, colors, chair counts, equipment and precise setbacks are estimates. Staff areas are closed. The pond wall does not project around 371–373 so extra tables were moved east."
+  },
+  "Washington": {
+    "source": "https://www.foxtailcoffee.com/locations/foxtail-coffee-ucf-bookstore",
+    "observations": "Gallery shows stools along the glazing, paired wooden and pale tabletops, leather benches between wood-wrapped posts, a timber fascia, four menu boards and black ceiling baffles. Keep the existing storefront approach and counter location. The wordmark is an interpretation. Spacing and counts are approximate."
+  },
+  "TowerIII": {
+    "source": "https://www.housing.ucf.edu/wp-content/uploads/sites/97/2025/10/towers42-furniture-01-1-scaled.png",
+    "tour": "https://www.housing.ucf.edu/towers-at-knights-plaza/",
+    "observations": "The furnished tour and furniture drawing show different living areas. Levels 2–3 retain the facing seats and levels 4–7 illustrate the plan with sofa behind kitchen, armchair at side and table by window. The split illustrates both documented arrangements, not a claim about specific units. Bedroom D desk faces the partition."
+  },
+  "Union": {
+    "source": "https://cppi.com/portfolio/student-union-expansion-and-renovation/",
+    "observations": "SUphoto131-2 shows long white stools beside the upper stair landing, yellow and gray seats closer to the rail and the coffee counter behind. Bar length and furniture counts are fitted to the existing stair and columns."
+  }
+}

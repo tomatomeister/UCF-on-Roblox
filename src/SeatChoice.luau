@@ -1,9 +1,23 @@
 -- The server repeats these checks with its own character and the directly
 -- parented seat in the model selected from the player's current footprint.
 local choice={radius=6.32}
-local sites={[3]="a315876460",[9]="a308490528"}
-function choice.hall(buildings,region)
+local sites={[1]="a315870026",[3]="a315876460",[8]="a308490448",[9]="a308490528",[10]="a308490548"}
+-- Washington Center is outside BuildingAt's thirteen tour footprints.
+-- Bound the lookup to its occupied ground-floor dining and retail strip.
+local washington=CFrame.new(-190.9270423*3.57,.245*3.57,139.931412*3.57)*CFrame.Angles(0,.452,0)
+function choice.hall(buildings,region,position)
  local name=sites[region]
+ if not region and position then
+  -- BHC's outdoor benches sit south of the Honors footprint.
+  local east,north=position.X/3.57,-position.Z/3.57
+  if east>=-208 and east<=-165 and north>=15 and north<=27.9 then
+   return buildings:FindFirstChild(sites[8])
+  end
+  local p=washington:PointToObjectSpace(position)/3.57
+  if p.X>=-3.8 and p.X<=96 and p.Z>=-46 and p.Z<=2 and p.Y>=0 and p.Y<4.2 then
+   name="a308490434"
+  end
+ end
  return name and buildings:FindFirstChild(name)
 end
 function choice.available(arena,chair)

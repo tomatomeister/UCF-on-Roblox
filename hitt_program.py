@@ -230,24 +230,25 @@ def silent(s):
 
 def conference(s,x,y,axis,title):
  t=s.child(x,y,axis)
- wall(t,(-4.838,-2.901),(-4.456,-2.901),glass=True)
- wall(t,(-2.372,-2.901),(4.838,-2.901),glass=True)
- wall(t,(-4.838,2.901),(4.838,2.901),finish='b3b1ab')
- for side in (-1,1):wall(t,(4.792*side,-2.901),(4.792*side,2.901),finish='afa9a5')
- t.box('Conference carpet',0,0,.007,9.491,5.771,.038,'66565d','Fabric')
- t.box('White conference top',0,0,.75,4.775,1.584,.086,'dbdbd6','SmoothPlastic',solid=True)
+ wall(t,(-4.171,-2.484),(-3.972,-2.484),glass=True)
+ wall(t,(-2.432,-2.484),(4.171,-2.484),glass=True)
+ # The suite perimeter backs the whiteboard.
+ wall(t,(-4.171,2.433),(4.171,2.433),finish='b3b1ab')
+ for side in (-1,1):wall(t,(4.124*side,-2.484),(4.124*side,2.484),finish='afa9a5')
+ t.box('Conference carpet',0,0,.007,8.156,4.868,.038,'66565d','Fabric')
+ t.box('White conference top',0,0,.75,3.762,1.584,.086,'dbdbd6','SmoothPlastic',solid=True)
  for side in [-1,1]:
-  t.cylinder('Bullnose',side*2.39,0,.751,1.584,.084,'dfdfda','SmoothPlastic',solid=True)
-  t.box('Table leg',1.654*side,0,.043,.097,.924,.711,'686966','Metal')
-  chair(t,side*3.468,0,1j*side,'313539','Meeting chair',True)
-  for k in range(5):chair(t,(k-2)*.994,side*1.208,-side,'303638','Meeting chair',True)
+  t.cylinder('Bullnose',side*1.881,0,.751,1.584,.084,'dfdfda','SmoothPlastic',solid=True)
+  t.box('Table leg',1.387*side,0,.043,.097,.924,.711,'686966','Metal')
+  chair(t,side*2.986,0,1j*side,'313539','Meeting chair',True)
+  for k in range(5):chair(t,(k-2)*.844,side*1.208,-side,'303638','Meeting chair',True)
  for x1 in (-1.229,0,1.229):
   t.cylinder('Cable port',x1,0,.836,.152,.022,steel)
   for k in range(4):t.rod('Data lead',(x1+k*.084,.159*sin(k*.374),.861),(x1+(k+1)*.084,.159*sin((k+1)*.374),.861),.017,ink)
- screen(t,4.651,0,1.139,2.083,1j)
- screen(t,-.555,2.779,1.051,2.611,-1,True)
- kit.sign(t,title,-2.647,-3.02,2.474,2.812)
- line_lights(t,0,0,9.459,5.735,3.267)
+ screen(t,3.989,0,1.139,2.083,1j)
+ screen(t,-.555,2.315,1.051,2.611,-1,True)
+ kit.sign(t,title,-2.647,-2.587,2.474,2.812)
+ line_lights(t,0,0,8.15,4.808,3.267)
  kit.glow(t.cylinder('Conference lighting',0,0,3.165,.21,.081,'fffcf1','Neon'),1.17,21)
 
 def fifth(s):
@@ -309,7 +310,7 @@ def fifth(s):
   for y in (4.861,17.554,28.719):s.box('Round floor column',x,y,.023,.496,.573,4.285,'c8c5b0',solid=True)
 
 def study_bays(s,level):
- # Glazed study suites along the west side of the older building on 3 and 4.
+ # Fourth-floor suites. The different room banks on 3 use hitt_third.west.
  # Keep the central aisle and both landings unobstructed.
  for col,x in enumerate([-25.61,-14.52]):
   for i in range(4):
@@ -340,28 +341,65 @@ def study_bays(s,level):
  for j in range(5):booth(s,4.908+j*4.769,2.024,1)
 
 def commons360(s):
+ # UCF lib3.png crop (774,2245). The A–E and J–N rooms face
+ # opposite sides of the open pods. The entrance is at the NW return.
  t=s.child(17.34,21.973)
  t.box('Study commons carpet',0,0,.01,24.754,30.68,.027,'57545b','Fabric')
  wall(s,(4.87,7.31),(4.87,30.482),glass=True)
  wall(s,(4.87,33.373),(4.87,36.621),glass=True)
  wall(s,(4.87,36.621),(29.7,36.621),glass=True)
+ wall(s,(4.87,7.31),(25.85,7.31))
  kit.sign(s.child(4.719,31.927,1j),'360   /   STUDY COMMONS',0,0,2.53,5.763,True)
- conference(s,10.081,10.396,-1,'360F')
- conference(s,20.025,10.396,-1,'360H')
- for x in [9.018,16.714,24.414]:
-  for y in (17.525,24.33,31.04):
-   kit.bistro(s,x,y,.772)
-   for i in range(5):
-    v=polar(2*pi*i/5+.176)
-    chair(s,x+v.real*1.171,y+v.imag*1.171,1j*v,['486b78','608491','9a7863'][i%3],'Commons seat')
- for x in [12.265,20.367,27.369]:
-  for y in [20.258,27.355]:pier(s,x,y)
- for y in (15.612,21.011,26.412,31.811):
-  kit.club(s,28.574,y,1j,'485c76')
-  kit.bistro(s,28.236,y-1.118,.383,.552)
- line_lights(s,17.245,24.979,23.92,22.687)
- for x in (9.182,17.783,24.119):
-  for y in (18.512,29.815):kit.glow(s.cylinder('Study light',x,y,3.121,.216,.126,'fff6db','Neon'),1.63,36)
+ conference(s,7.42,23.944,1j,'360F')
+ conference(s,7.42,15.602,1j,'360H')
+ from hitt_knowledge import chair as seat,bench
+ def bay(x,y,axis,letter,w=3.608):
+  u=s.child(x,y,axis)
+  # The screen faces the two pairs. Leave an offset entrance beside them.
+  wall(u,(-w/2,1.926),(w/2,1.926))
+  for d in (-1,1):wall(u,(d*(w/2-.036),-1.926),(d*(w/2-.036),1.926),th=.071)
+  wall(u,(-w/2,-1.926),(.075,-1.926),glass=True)
+  u.box('Study room rug',0,0,.031,w-.11,3.788,.026,'5b5668','Fabric')
+  u.box('Team table',0,.399,.728,.856,1.644,.061,'e3dfd3',solid=True)
+  for d in (-1,1):
+   u.box('T-rest',0,.399+d*.675,.054,.612,.069,.674,steel,'Metal')
+   for j in (-1,1):seat(u,d*.786,.399+.441*j,1j*d,'45728a',True)
+  screen(u,0,1.805,1.141,1.363,-1)
+  kit.sign(u,'360'+letter,-.746,-2.033,2.339,1.226)
+  kit.glow(u.box('Study task light',0,0,3.266,1.31,.423,.045,'fff7e8','Neon'),.52,13)
+ for i,letter in enumerate('JKLMN'):bay(11.755+3.608*i,9.236,-1,letter)
+ for i,letter in enumerate('EDCB'):bay(11.755+3.608*i,26.092,1,letter)
+ bay(12.036,30.012,-1,'A',4.164)
+ # Three bow-tie groups. Two three-way shared desks meet at a flush edge.
+ for x,y in [(14.183,14.661),(21.35,14.661),(17.77,20.348)]:
+  u=s.child(x,y)
+  for d in (-1,1):
+   q=u.child(1.29*d,0,d)
+   q.cylinder('Shared hub',0,0,.033,.217,.701,'75736d')
+   q.cylinder('Pod core',0,0,.723,1.284,.059,'c8a675','Wood',solid=True)
+   q.cylinder('Pod socket',0,0,.783,.145,.026,'5a5957')
+   for j in range(3):
+    a=q.child(0,0,polar(pi/2+j*2*pi/3))
+    a.box('Work leaf',0,-.634,.721,1.053,.632,.063,'dfc297','Wood',solid=True)
+    a.box('Desk brace',0,-.715,.06,.074,.071,.674,'736b60','Metal')
+    seat(a,0,-1.239,1,'376b84')
+   q.box('Bridge',-.962,0,.723,.656,.702,.059,'dfc297','Wood',solid=True)
+ for y in (22.87,30.769):bench(s.child(26.039,y,1j),4,True)
+ for y in (15.056,19.534,25.891,31.857):
+  bench(s.child(28.935,y),1,True)
+ for x,n in ((16.261,4),(24.141,6)):bench(s.child(x,35.914),n,False)
+ for x,y in [(16.368,31.473),(21.654,31.473),(22.25,20.332)]:
+  kit.bistro(s,x,y,.49)
+  for d in (-1,1):seat(s,x,y+.857*d,-d,'547589')
+ for x,y in [(19.01,31.717),(29.109,9.502)]:
+  kit.bistro(s,x,y,.361,.549)
+  for j in range(3):
+   v=polar(pi*2*j/3+.432)
+   kit.club(s,x+1.025*v.real,y+1.025*v.imag,1j*v,'845766',seat=False)
+ for x,y in [(11.07,20.301),(21.436,22.759),(20.632,28.883)]:pier(s,x,y)
+ line_lights(s,18.82,22.981,20.611,25.687)
+ for x in (13.682,19.783,26.119):
+  for y in (17.512,29.815):kit.glow(s.cylinder('Study light',x,y,3.121,.216,.126,'fff6db','Neon'),.728,26)
 
 def instruction(s):
  # Classroom 170 contains collaborative islands. 175 is shown in its 40-station

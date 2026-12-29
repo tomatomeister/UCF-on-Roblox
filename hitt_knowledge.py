@@ -189,3 +189,97 @@ def commons(s):
   t=place(s,x,y)
   for j in range(9):
    t.box('Carpet tile',.421*(j-4),0,.007,.419,4.343,.019,('a8a68b','b4ac72','ada273','c0b179','969683')[j%5],'Fabric')
+
+def south_study(s):
+ # UCF lib2.png, southern crop (153, 2200)–(1293, 2990). Fit the
+ # staggered round tables between LibTECH, the stair and the art wall.
+ import hitt_spaces as kit
+ from hitt_program import wall,screen,pier
+ for row,(y,xs) in enumerate([(31.639,(-20.37,-14.82,-9.262)),
+                             (28.104,(-20.37,-16.456,-12.535,-8.615)),
+                             (24.552,(-20.37,-14.82,-9.262)),
+                             (21.472,(-12.163,-7.977))]):
+  for j,x in enumerate(xs):
+   kit.bistro(s,x,y,.671)
+   for k in range(4):
+    u=polar(k*pi/2+.158*((j+row)%2))
+    chair(s,x+1.041*u.real,y+1.041*u.imag,1j*u,'437a8c')
+ for x,y in [(-18.48,29.891),(-6.23,29.788),(-5.933,21.64)]:
+  pier(s,x,y)
+ # West copiers and the pair of scanners along the approach to Print Zone.
+ for x,y,r in ((-25.98,25.764,-1j),(-25.98,27.293,-1j),(-9.321,38.188,-1),(-6.372,40.558,-1)):
+  q=s.child(x,y,r)
+  q.box('Document station',0,0,.068,1.207,.708,.71,'dbdad2',solid=True)
+  q.box('Platen',0,0,.797,1.237,.745,.094,ink)
+  q.box('Scanner lid',-.187,0,.906,.864,.632,.116,'c3c2bc')
+  q.box('Scanner screen',.437,.294,.942,.265,.074,.208,'3b4c54')
+  for k in range(3):q.box('Paper drawer',0,.358,.137+k*.197,.98,.024,.029,'65696b')
+ def front(t,w,title):
+  wall(t,(-w/2,0),(w/2,0),finish='d9d5ca')
+  t.box('Service door',0,-.095,.038,1.246,.068,2.374,'865c3d','Wood')
+  t.box('Door lite',.31,-.148,1.113,.261,.053,1.048,'445960','Glass')
+  t.box('Pull',.448,-.198,1.049,.166,.067,.039,steel,'Metal')
+  kit.sign(t,title,0,-.161,2.549,min(w-.17,5.981))
+ # The orange office block is staff-only. Its long west elevation is
+ # marked Art Wall on the visitor map. Original color studies stand in for
+ # the changing exhibition. Do not obstruct the lift landing at y=40.
+ wall(s,(2.568,20.319),(2.568,37.103),finish='e7e3db')
+ wall(s,(2.568,20.319),(12.733,20.319))
+ wall(s,(2.568,37.103),(12.733,37.103))
+ front(s.child(7.629,37.223,-1),9.947,'DOCUMENT DELIVERY  /  RESOURCE SHARING')
+ wall(s,(12.733,20.319),(12.733,37.103))
+ front(s.child(12.843,23.348,1j),3.769,'229')
+ front(s.child(12.843,33.172,1j),6.406,'RESOURCE SHARING')
+ for j in range(6):
+  u=s.child(2.451,21.894+2.491*j,-1j)
+  u.box('Art frame',0,0,1.059,1.608,.072,1.352,'65513f','Wood')
+  u.box('Mat',0,-.046,1.105,1.519,.032,1.254,'f5efe2')
+  colors=[('98775d','c3b890','73504a'),('568088','9dc2b6','25444d'),('d39650','a04833','613c43')][j%3]
+  u.box('Sky',0,-.073,1.212,1.311,.024,1.033,colors[0])
+  u.rod('Sun',(.287*(-1)**j,-.098,1.938),(.287*(-1)**j,-.118,1.938),.333,colors[1])
+  for k in range(8):
+   u.box('Silhouette',(k-3.5)*.163,-.098,1.212,.165,.021,.219+.061*((j+k*k)%5),colors[2])
+  u.box('Artwork label',.964,0,1.308,.226,.027,.144,'f4f0dd')
+  u.box('Gallery washer',0,-.403,3.199,.714,.148,.124,'ede4cd','Neon')
+ # The short Games shelves face the café across from 229.
+ wall(s,(15.313,25.817),(22.375,25.817))
+ for x in (15.313,22.375):wall(s,(x,25.817),(x,32.129))
+ wall(s,(15.313,32.129),(22.375,32.129))
+ for j in (0,1):front(s.child(15.208,27.421+j*3.137,-1j),3.076,'227' if not j else '224')
+ t=s.child(18.836,25.416)
+ t.box('Games shelving',0,0,.026,6.778,.484,1.663,'66523c','Wood',solid=True)
+ rng=Random(230)
+ for j in range(4):
+  z=.117+j*.386
+  t.box('Game shelf',0,-.051,z,6.827,.571,.047,'b68e68','Wood')
+  for k in range(11):
+   x=(k-5)*.606
+   for h in range(3):
+    w=rng.uniform(.377,.551)
+    t.box('Tabletop game',x,-.177,z+.053+h*.105,w,.334,.101,rng.choice(['365665','a34738','b1944b','397360','5c415b']))
+    t.box('Box title',x,-.354,z+.084+h*.105,w*.617,.016,.032,'f2dbb0')
+ kit.sign(t,'GAMES',0,-.107,1.732,3.485)
+ # Conference 223 at the NE corner with a west-facing opening. Preserve
+ # through access along y=38.8 between the lift and the north corridor.
+ wall(s,(19.114,34.068),(29.683,34.068))
+ wall(s,(29.683,34.068),(29.683,43.08))
+ wall(s,(19.114,43.08),(29.683,43.08))
+ wall(s,(19.114,34.068),(19.114,37.203),glass=True)
+ wall(s,(19.114,39.341),(19.114,43.08),glass=True)
+ kit.sign(s.child(18.975,38.21,-1j),'223   /   CONFERENCE',0,0,2.498,4.103)
+ q=s.child(24.469,38.63)
+ q.box('Conference table',0,0,.741,4.746,1.503,.079,'af835f','Wood',solid=True)
+ for a in (-1,1):
+  q.box('Panel',1.772*a,0,.05,.094,1.279,.69,'634937','Wood')
+  chair(q,a*2.784,0,1j*a,'424445',True)
+  for j in range(5):chair(q,(j-2)*.936,1.109*a,-a,'424445',True)
+ screen(q,4.993,0,1.124,2.157,1j)
+ screen(q,0,4.286,.949,3.266,-1,True)
+ # Study counter along the east side of the Games alcove.
+ wall(s,(24.277,20.302),(24.277,32.174))
+ front(s.child(27.288,20.302),6.022,'230')
+ wall(s,(24.277,32.174),(30.18,32.174))
+ bench(s.child(23.79,22.995,-1j),3,False)
+ for x in (15.021,19.211):
+  kit.bistro(s,x,21.922,.601)
+  for d in (-1,1):chair(s,x+d*.991,21.922,1j*d,'467786')

@@ -206,6 +206,33 @@ def dining_finish(t,fill,main,i,ceiling):
     for j in range(5):v.box('Air grille slot',a,b+(j-2)*.081,ceiling-.060,.44,.028,.016,'8c908e','Metal')
    else:disk(v,a,b,ceiling-.075,.102,(ix+2*iy)%5==0)
 
+def stair_gallery(upper):
+ # CPPI SUphoto131-2. Looking down the second-floor stair, the yellow
+ # tables are immediately on the right with a long high white table beyond.
+ s=upper.child(*xy(stair_origin),stair_axis)
+ q=s.child(-5.963,6.195)
+ q.box('Gallery worktop',0,0,1.033,6.021,.976,.066,'f1efe7','SmoothPlastic',solid=True)
+ q.box('Oak apron',0,0,.844,5.967,.871,.189,'967757','Wood')
+ for x in (-2.912,0,2.912):
+  q.box('Waterfall support',x,0,.034,.151,.939,1.011,'79695b','Wood',solid=True)
+  q.box('Base trim',x,0,.034,.159,.958,.137,'585b5b','Metal')
+ for x in (-2.139,-.716,.716,2.139):
+  q.box('Power well',x,0,1.101,.25,.122,.021,'959492','Metal')
+  q.box('Power inset',x,0,1.112,.181,.061,.017,'4e5154')
+ for k in range(8):
+  for side in (-1,1):
+   v=q.child((k-3.5)*.716,side*.829,-side)
+   v.box('Bar stool',0,0,.721,.468,.437,.058,'eaeae4','SmoothPlastic',solid=True,cls='Seat',CanTouch=False)
+   v.rod('Moulded back',(0,-.192,.736),(0,-.26,1.159),.06,'e9e9e3','SmoothPlastic',False,.478)
+   for d in (-1,1):
+    v.rod('Lip',(d*.229,-.184,.766),(d*.24,-.226,1.147),.041,'e9e9e4','SmoothPlastic')
+    for a in (-1,1):v.rod('Bar leg',(d*.248,a*.227,.043),(d*.188,a*.173,.733),.028,'898d8b')
+    v.rod('Glide',(d*.248,-.224,.045),(d*.248,.224,.045),.03,'797e80')
+   v.rod('Foot rail',(-.224,.213,.297),(.224,.213,.297),.032,'81868a')
+ for row,y in enumerate((2.961,9.422)):
+  for j in range(3):
+   table(s,-3.081-j*1.601,y,1,row+j)
+
 def dining(s,fill,main):
  stair(s,fill)
  g=s.child(0,0,z=floors[0])
@@ -242,6 +269,8 @@ def dining(s,fill,main):
     if (p.real+3.3)**2+(p.imag+6.6)**2>36.51**2:continue
     if stair_space(2.12).contains(S.Point(*xy(p))):continue
     if i and p.imag<11 and p.real< -24:continue
+    rel=(p-stair_origin)/stair_axis
+    if i and -10.1<rel.real< -1.4 and 1.8<rel.imag<10.9:continue
     # Join tables into the longer runs visible in the dining photograph.
     # Keep the same rows, preserve the straight stair approach, and only
     # extend banks into the clear seating zone away from the five piers.
@@ -257,6 +286,7 @@ def dining(s,fill,main):
    t.box('Kick plate',x,y,-.01,.659,.659,.158,'aaa49d','Metal')
  # Starbucks serves the second-floor study tables, not the ground level.
  upper=s.child(0,0,z=floors[1])
+ stair_gallery(upper)
  coffee_gallery(upper)
  for x,y in [(-14.269,7.958),(-19.15,4.181),(-10.119,9.205),(-2.394,9.209),(3.711,4.594),(6.85,2.313)]:
   if min(abs(complex(x,y)-complex(p,q)) for p,q,*_ in stations)>3.03:

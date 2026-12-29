@@ -14,6 +14,14 @@ return function(position)
  elseif n==2 then
   if y>89 then
    return label,"Circulation","The north exit faces the Student Union. Follow the center aisle south to the pond."
+  elseif x>19.11 and y>34.068 and y<43.08 then
+   return label,"Conference room · 223","The west door leads back to the lifts."
+  elseif x>13.4 and y>19.8 and y<26.1 then
+   return label,"Games","The shelves face the café near rooms 224 and 227."
+  elseif x>1 and x<15.31 and y>=20.319 and y<=37.7 then
+   return label,x<2.568 and "Art Wall" or "Document Delivery and Resource Sharing","The lifts are just north of the office."
+  elseif x< -4 and y>=21.35 and y<34.3 then
+   return label,"Group study","The round tables are between technology lending and the west stairs."
   elseif y<22 then
    return label,x< -10 and "Technology lending" or x>5 and "Barnie’s" or "Pond entrance","Exit toward the fountain or follow the center aisle north for circulation."
   end
@@ -28,7 +36,37 @@ return function(position)
   local title=y<35 and "Study suites" or "Collaborative study"
   if x>4.87 and y>7.3 and y<36.62 then
    title="360 Study Commons"
-   if y<13.3 and x<24.9 then title=x<15 and "Conference room · 360F" or "Conference room · 360H" end
+   if x<9.91 and y>=11.43 and y<28.12 then
+    title=y>=19.773 and "Conference room · 360F" or "Conference room · 360H"
+   elseif x>=9.951 and x<27.991 and y<11.162 then
+    title="Study room · 360"..string.char(74+math.floor((x-9.951)/3.608))
+   elseif x>=9.951 and x<24.383 and y>=24.166 and y<28.018 then
+    title="Study room · 360"..string.char(69-math.floor((x-9.951)/3.608))
+   elseif x>=9.954 and x<14.118 and y>=28.086 and y<31.938 then
+    title="Study room · 360A"
+   end
+  elseif x>=1.184 and x<=25.244 and y<4.273 then
+   local bay=math.floor((x-4.23)/8.984+.5)
+   if math.abs(x-4.23-8.984*bay)<3.046 then title="Study room · "..(371+bay) end
+  elseif x< -23.9 and y>=1.406 and y<30.12 then
+   local bay=math.floor((y-4.031)/7.817+.5)
+   if math.abs(y-4.031-7.817*bay)<2.625 then title="Study room · "..(386+bay) end
+  elseif x> -17.226 and x< -10.362 and y>3.676 and y<25.545 then
+   local bay=math.floor((y-5.856)/4.377+.5)
+   local depths={6.864,4.191,4.871,4.871,5.889}
+   if x< -17.226+depths[bay+1] then title="Study room · "..(381-bay) end
+  elseif x>=-8.261 and x<=-3.633 and y>=9.18 and y<=23.655 then
+   title=y>16.417 and "Study room · 370A" or "Study room · 370B"
+  elseif x< -2 and y>26 and y<39.5 then
+   title="Group study · 302"
+  elseif x>1 and y>=48 and y<54.5 then
+   title="Ready Reference"
+  elseif x>1 and y>=54.5 and y<73 then
+   title="General Collection"
+  elseif x< -6 and y>=48 and y<68.5 then
+   title="Academic Engagement"
+  elseif y>=73 then
+   title="Collaborative study · 301"
   end
   return label,title,"Explore the study suites on the west or the Commons on the east. Both exits are on floor 2."
  elseif n==4 then

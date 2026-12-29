@@ -419,18 +419,114 @@ def apparel(t,color):
     t.box('Folded tees',(i-2)*.475,side*.289,.772+.052*k,.423,.483,.053,color if k%3 else 'eee8dc','Fabric')
    t.box('College stripe',(i-2)*.475,side*.289,.77+.052*count,.327,.093,.017,'b79644','Fabric')
 
+def foxtail(s):
+ # UCF Bookstore gallery, looking north with the long glazing at left.
+ # Leave the mapped storefront approach at x=3.12 open to the service bar.
+ t=s.child(0,0,z=floor)
+ from union_dining import register
+ grain=('ad805b','826348','67483a','ac8a69','927153','665140','be9769','7c593b')
+ def clad(q,width,height,start,seed):
+  rows=round(height/.185)
+  for j in range(rows):
+   q.box('Reclaimed oak',0,0,start+height*j/rows,width,.054,height/rows-.009,grain[(seed+3*j+j//4)%8],'Wood')
+ def bentwood(x,y,d,high=False):
+  v=t.child(x,y,d)
+  h=.717 if high else .43
+  v.box('Foxtail stool' if high else 'Café chair',0,0,h,.456,.437,.056,'554137','Fabric',solid=True,cls='Seat',CanTouch=False)
+  for a in (-1,1):
+   for b in (-1,1):
+    v.rod('Tubular steel',(a*.237,b*.24,.019),(a*.171,b*.166,h+.017),.028,'252524')
+   v.rod('Bow frame',(a*.182,-.164,h),(a*.231,-.268,h+.457),.033,'231f1d')
+  if high:v.rod('Stool rail',(-.213,.216,.273),(.213,.216,.273),.034,'34302c')
+  v.rod('Bentwood back',(-.211,-.25,h+.319),(.211,-.25,h+.319),.208,'a97c53','Wood',False,.046)
+  for a in (-1,1):
+   v.box('Wood return',a*.207,-.223,h+.218,.081,.041,.201,'a97c53','Wood',axis=polar(a*.49))
+ def top(x,y,w,depth,h,col):
+  t.box('Cafe top',x,y,h,w,depth,.061,col,'Wood',solid=True)
+  t.box('Table edging',x,y,h-.035,w-.011,depth-.011,.037,'433631')
+  for a in (-1,1):
+   for b in (-1,1):t.box('Cafe table leg',x+a*(w/2-.103),y+b*(depth/2-.103),.025,.054,.054,h-.032,'333031','Metal')
+ for i,y in enumerate([25.609,29.373,33.137]):
+  top(-1.593,y,.668,3.298,1.047,'ac7953')
+  for k in range(4):bentwood(-.951,y+(k-1.5)*.784,1j,True)
+ for x,ys in [(1.152,[25.597,28.528,31.557]),(5.288,[25.81,28.654,31.498])]:
+  for j,y in enumerate(ys):
+   top(x,y,1.509,.79,.722,'d7cfc0' if j==1 else '956947')
+   for a in (-1,1):
+    for b in (-1,1):bentwood(x+.391*a,y+.754*b,-b)
+ # High worktop beside the bookshop. A wider shared oak table near the doors.
+ top(8.12,29.452,.825,5.107,1.046,'ded8c9')
+ for i in range(6):
+  for d in (-1,1):bentwood(8.12+d*.751,27.41+i*.818,1j*d,True)
+ top(8.205,24.875,2.709,.994,.723,'845734')
+ for k in range(4):
+  for d in (-1,1):bentwood(7.11+k*.732,24.875+d*.847,-d)
+ # Recessed seats between the timber-clad piers and dark transom trusses.
+ for x in (10.554,13.128):
+  for y in (26.19,29.583):
+   t.box('Cafe column',x,y,.012,.732,.732,4.102,'3c4141',solid=True)
+   for i in range(4):clad(t.child(x,y,1j**i).child(0,-.386),.782,2.292,.038,i+int(x+y))
+  t.box('Cafe bench',x,27.886,.18,.749,2.572,.243,'412e25','Fabric',solid=True)
+  for i in range(3):
+   v=t.child(x,27.038+i*.848,1j if x<12 else -1j)
+   v.box('Leather ottoman',0,0,.423,.834,.738,.119,'624c41','Fabric',solid=True,cls='Seat',CanTouch=False)
+   v.box('Welt',0,0,.508,.835,.743,.019,'86725f','Fabric')
+  t.box('Transom',x,27.889,3.036,.094,2.673,.085,sash,'Metal')
+  for j in (-1,1):t.rod('Cross brace',(x,26.55,3.564+j*.481),(x,29.223,3.564-j*.481),.091,sash,'Metal',False,.077)
+ # Black tile, four framed chalk menus, timber fascia and espresso counter.
+ bar=t.child(3.695,36.633)
+ b=bar.box
+ b('Cafe back',0,2.067,.016,9.23,.174,4.123,'272626',solid=True)
+ for i in range(16):b('Subway tile joint',0,1.965,.964+.123*i,9.084,.016,.016,'57534d')
+ b('Backbar',0,1.624,0,9.029,.664,1.027,'584236','Wood')
+ b('Bar case',0,0,.017,9.107,.858,.946,'3d342a','Wood',solid=True)
+ b('Solid surface',0,0,.961,9.254,1.04,.072,'e7e0cf','Marble',solid=True)
+ clad(bar.child(0,-.453),9.113,.833,.091,1)
+ for x in (-4.394,4.394):
+  b('Bar post',x,.329,.094,.619,1.753,3.369,'604a38','Wood',solid=True)
+  clad(bar.child(x,-.575),.643,2.585,.021,int(x))
+ b('Wood fascia',0,-.03,2.61,9.453,1.195,1.508,'5a4132','Wood')
+ for j in range(3):clad(bar.child((j-1)*3.151,-.655),3.142,1.503,2.607,j+2)
+ bar.label('Coffee script','Foxtail',-.634,-.723,3.196,2.664,.763,'fff7e6','Garamond','Back')
+ bar.label('Coffee caption','C O F F E E   C O.',-.643,-.719,2.918,2.344,.254,'fff6e6',face='Back')
+ bar.rod('Roundel',(1.49,-.696,3.383),(1.49,-.741,3.383),1.131,'f4eddf')
+ for i in range(10):
+  def point(k):return (1.008+.096*k,-.779,3.411+.149*sin(.587*k))
+  bar.rod('Coffee flourish',point(i),point(i+1),.068,'47352a')
+ for j,word in enumerate(['ESPRESSO','COFFEE','TEA','SPECIALTY']):
+  u=bar.child((j-1.5)*1.279,1.904)
+  u.box('Menu frame',0,0,1.469,1.104,.104,1.111,'ac8159','Wood')
+  u.box('Chalkboard',0,-.06,1.513,1.008,.029,1.019,'242423')
+  u.label('Drinks',word,0,-.092,2.309,.919,.139,'eee7d4',face='Back')
+  for k in range(7):
+   u.box('Chalk',-.084,-.086,1.61+.091*k,.637-.061*((j+k)%3),.016,.022,'d7cebd')
+   u.box('Price',.366,-.086,1.61+.091*k,.077,.016,.024,'eae3d8')
+ for x in (-3.149,2.629):
+  register(bar,x,0,1.041)
+  for i in range(4):bar.cylinder('Cups',x-.582+.152*i,1.57,1.039,.122,.343+.049*(i%2),cream)
+ b('Espresso machine',-.463,1.576,1.034,1.283,.548,.537,'858684','Metal')
+ for i in (-1,0,1):
+  bar.cylinder('Brew head',-.46+.343*i,1.264,1.34,.139,.133,'272728')
+  bar.cylinder('Coffee cup',-.46+.343*i,1.291,1.032,.141,.155,'ede6da')
+ for x in (-2.72,-1.862,-.98,.987,1.865,2.714):
+  bar.cylinder('Bulb cord',x,-.226,2.066,.025,.553,'2a2825')
+  bar.cylinder('Socket',x,-.226,1.979,.071,.097,'8b6842')
+  bulb=bar.ball('Filament lamp',x,-.226,1.893,.113,.152,.113,'ffdb99','Neon')
+  if abs(x)>2:light(bulb,8,.42,'ffcc82')
+ for i in range(8):
+  x=-1.499+i*1.552
+  t.box('Dark ceiling baffle',x,29.197,3.734,.133,12.865,.392,'342d28','Wood')
+  if i%2:continue
+  for y in (25.612,30.13,34.363):
+   t.cylinder('Light stem',x,y,3.283,.023,.501,charcoal)
+   t.cylinder('Black shade',x,y,3.132,.433,.163,'292824')
+   light(t.cylinder('Warm diffuser',x,y,3.115,.381,.019,'ffefd5','Neon'),8,.42)
+
+
 def bookstore(s):
- from union_dining import counter,cafe_table
  from union_space import planter
  t=s.child(0,0,z=floor)
- counter(t,3.68,36.61,1,9.12,'FOXTAIL COFFEE CO.','402e26',['ESPRESSO','COLD BREW','BAKERY'],'Wood')
- for x in (.05,2.55,5.06,7.6):
-  t.cylinder('Pendant cord',x,35.834,2.639,.019,1.61,charcoal)
-  t.cylinder('Lamp shade',x,35.834,2.442,.325,.21,'352b24')
-  t.cylinder('Pendant rim',x,35.834,2.429,.387,.034,'b88d4b')
-  light(t.ball('Edison bulb',x,35.834,2.383,.136,.136,.171,'fff0be','Neon'),3.4,.28)
- for j,(x,y) in enumerate([(-.186,26.443),(-.132,29.865),(.12,33.37),(6.66,26.59),(6.55,30.52),(6.46,33.522),(10.471,32.12),(10.32,28.36)]):
-  cafe_table(t,x,y,polar(.719*j))
+ foxtail(s)
  for x,y in [(1.31,23.54),(9.8,35.55),(14.638,24.21),(38.99,23.7)]:
   planter(t,x,y,r=.396,tall=1.47)
  for j in range(3):
@@ -447,10 +543,12 @@ def bookstore(s):
   t.box('Gold edge',x,31,2.636,3.933,.102,.052,'e4b245')
  for x in (10.5,18.93,28.631,38.49):
   for y in (28.54,37.231):
+   if x==10.5 and y==28.54:continue
    t.box('Timber post',x,y,0,.391,.391,4.164,'8a5938','Wood',solid=True)
    t.box('Post shoe',x,y,0,.426,.426,.258,charcoal,'Metal')
  for y in (25.78,30.128,35.326,40.433,44.05):
   for x in (3,12,21,30,38):
+   if x in (3,12) and y<36:continue
    light(t.box('Store luminaire',x,y,3.946,3.82,.213,.072,'fff5db','Neon'),7.4,.66)
  for x in (13.584,19.476,25.392,31.28,37.3):
   t.box('Display panel',x,45.054,0,5.801,.215,4.11,'3a3835')
@@ -479,7 +577,7 @@ def dining(s):
  for j in range(6):
   y=21.73+j*2.632
   q=t.child(92.953,y,1j)
-  q.box('Banquette back',0,-1.099,.139,2.622,.231,1.014,'683732','Fabric',solid=True)
+  q.box('Banquette back',0,-1.162,.139,2.622,.186,1.014,'683732','Fabric',solid=True)
   q.box('Banquette base',0,-.725,.016,2.616,.629,.363,'452e29','Wood',solid=True)
   for dx in (-.632,.632):
    q.box('Booth seat',dx,-.734,.371,1.249,.658,.113,'9e5744','Fabric',solid=True,cls='Seat',CanTouch=False)

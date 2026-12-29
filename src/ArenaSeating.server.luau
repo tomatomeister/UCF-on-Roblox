@@ -12,7 +12,7 @@ storage:WaitForChild("TakeSeat").OnServerEvent:Connect(function(player,chair)
  local human=character and character:FindFirstChildOfClass("Humanoid")
  local root=human and human.RootPart
  if not root or root.Anchored or human.Health<=0 or human.Sit or human.SeatPart then return end
- local hall=seats.hall(buildings,inside(root.Position))
+ local hall=seats.hall(buildings,inside(root.Position),root.Position)
  if not seats.available(hall,chair) then return end
  if not seats.clear(character,root.Position,chair) then return end
  chair:Sit(human)

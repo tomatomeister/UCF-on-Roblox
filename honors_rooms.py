@@ -67,32 +67,57 @@ def desk(t,x,y,w,d=.641,col=maple):
   t.box('Glide',a,y,.025,.081,d-.049,.061,'484948','Metal')
 
 def multimedia(t,n):
- # Five rooms share the 30-place teaching capacity in the faculty guide.
- # Use paired freestanding tables. A full-width aisle connects both door sides.
- for j in range(5):
-  y=2.943+1.144*j
-  for side in (-1,1):
-   x=side*1.815
-   desk(t,x,y,2.493)
-   for k in (-1,0,1):
-    seminar_chair(t,x+.803*k,y-.508,1,'394951','Honors classroom seat')
- for side in (-1,1):board(t,side*2.589,9.354,1.964)
- t.box('Projection screen',0,9.278,1.092,3.026,.061,1.876,'393834')
- t.box('Screen fabric',0,9.235,1.145,2.91,.019,1.767,'efefea','Fabric')
- t.box('Projection roll',0,9.261,2.948,3.174,.163,.13,metal,'Metal')
- t.box('Lectern',-2.56,8.623,.024,.827,.542,.979,wood,'Wood',solid=True)
- t.box('Lectern top',-2.56,8.623,.979,.986,.668,.047,trim,'Wood')
- t.box('Lectern panel',-2.56,8.331,.186,.692,.054,.644,'71492f','Wood')
- t.label('College','UCF',-2.56,8.282,.414,.509,.193,'edd794',face='Back')
- t.box('Display post',-2.62,8.488,1.027,.081,.091,.206,dark)
- t.box('Console',-2.62,8.472,1.185,.539,.058,.308,dark)
+ # UCF 25095001 p.1. The front wall is beside the recessed entrance.
+ # Mirror the equipment for paired entries. Five six-place clusters retain
+ # the faculty guide capacity while leaving the entrance and middle clear.
+ d=-1 if n%2 else 1
+ for x,y in [(-1.888,3.337),(1.888,3.337),(-1.888,5.846),(1.888,5.846),(-d*1.888,8.21)]:
+  for k in (-1,1):
+   u=t.child(x,y+k*.308)
+   u.box('Seminar top',0,0,.729,1.714,.608,.031,'898888','SmoothPlastic',solid=True)
+   u.box('Laminate edge',0,0,.701,1.731,.614,.032,'2a2929')
+   for a in (-1,1):
+    u.box('Folding leg',a*.726,0,.071,.054,.067,.638,dark,'Metal')
+    u.box('T foot',a*.726,0,.034,.058,.531,.057,dark,'Metal')
+    task_seat(t,x+a*.414,y+k*.908,-k,'Honors classroom seat')
+   task_seat(t,x+1.168*k,y,1j*k,'Honors classroom seat')
+ # Narrow wood chair rail, framed art, rear writing surface and low base.
+ for k in (-1,1):
+  u=t.child(3.773*k,5.594,-1j*k)
+  u.box('Chair rail',0,0,.847,7.528,.063,.139,'b07038','Wood')
+  if k==d:
+   board(u,-k*1.711,-.077,3.051)
+  else:
+   for j in range(4):
+    x=-2.948+j*1.783
+    u.box('Art frame',x,-.041,1.494,.781,.061,.639,'82512e','Wood')
+    u.box('Mat',x,-.082,1.527,.709,.024,.568,'f4efe4')
+    u.box('Campus print',x,-.104,1.646,.453,.019,.329,['9badb1','c7aa80','b0a897','89999c'][j])
+    for a in (-1,0,1):
+     u.box('Print detail',x+a*.118,-.118,1.672,.102,.015,.082+.052*((a+j)%3),['797758','985f46','595859'][a+1])
+ v=t.child(-d*1.286,.132,-1)
+ for k in (-1,1):board(v,k*1.214,0,1.894)
+ # The wheeled display parks against the short return by the entry.
+ cart=t.child(d*2.887,1.941,polar(-d*.145))
+ cart.box('Mobile display',0,0,1.031,1.438,.094,.854,'242528',solid=True)
+ cart.box('AV glass',0,.061,1.074,1.365,.031,.769,'383d41','Glass',Reflectance=.081)
+ cart.box('Camera',0,.048,1.885,.176,.062,.077,dark)
+ cart.box('Cart shelf',0,0,.796,1.186,.413,.046,dark,'Metal')
+ for k in (-1,1):
+  cart.box('Screen support',k*.421,0,.098,.066,.061,1.076,dark,'Metal')
+  cart.box('Cart base',k*.421,0,.091,.074,.63,.064,dark,'Metal')
+  for j in (-1,1):cart.ball('Wheel',k*.421,j*.265,.069,.081,.099,.098,dark,'SmoothPlastic')
+ lectern=t.child(-d*2.741,1.274)
+ lectern.box('Lectern',0,0,.024,1.454,.612,.857,'50362a','Wood',solid=True)
+ lectern.box('Lectern top',0,0,.868,1.568,.743,.063,'372922','Wood')
+ lectern.box('Monitor foot',0,0,.935,.36,.262,.036,dark)
+ lectern.box('Display post',0,0,.965,.071,.081,.172,dark)
+ lectern.box('Console',0,.031,1.074,.537,.072,.32,'222322')
  t.box('Projector bracket',0,5.751,3.336,.087,.082,.441,metal,'Metal')
  t.box('Projector',0,5.751,3.187,.454,.332,.171,'dfdfdc','SmoothPlastic')
- t.rod('Lens',(.095,5.905,3.263),(.095,5.957,3.263),.086,dark)
- # Open door leaves fold against the rear wall beside the recess.
- side=-1 if n%2 else 1
- t.box('Open leaf',side*1.697,.151,.024,1.129,.061,2.326,wood,'Wood')
- t.box('Vision panel',side*1.348,.19,1.018,.244,.027,1.09,'425153','Glass')
+ t.rod('Lens',(.095,5.589,3.263),(.095,5.537,3.263),.086,dark)
+ t.box('Open leaf',d*1.697,.151,.024,1.129,.061,2.326,wood,'Wood')
+ t.box('Vision panel',d*1.348,.19,1.018,.244,.027,1.09,'425153','Glass')
 
 def silent(t):
  # Current BHC 126 use supersedes the teaching arrangement on the old plan.
@@ -127,7 +152,7 @@ def classrooms(s):
   wall(t,complex(-direction*bay/2,0),complex(a,0))
   portal(t,a,.862,1.673,1j)
   plaque(t,a-.537*direction,-.116,str(n),.759,1.498,.443)
-  t.box('Classroom carpet',0,4.758,.001,bay-.136,9.446,.018,'88877e' if i else '7a7e7d','Fabric')
+  t.box('Classroom carpet',0,4.758,.001,bay-.136,9.446,.018,'8d806b' if i else '7a7e7d','Fabric')
   # Keep the teaching wall clear of the exterior glass and mullions.
   t.box('Teaching wall',0,9.441,.022,bay-.14,.093,3.788,'e6e3d8')
   if i:multimedia(t,n)
@@ -162,15 +187,15 @@ def classrooms(s):
  for y in (29.671,31.592):
   s.box('Hall border',-191.471,y,.003,51.58,.102,.018,'a77450','Marble')
 
-def task_seat(s,x,y,axis=1):
+def task_seat(s,x,y,axis=1,name='Learning Lab seat'):
  # IMG_1918: black chair with a slotted back, center post and rolling base.
  u=s.child(x,y,axis)
- u.box('Learning Lab seat',0,0,.436,.478,.452,.073,'363636','Fabric',solid=True,cls='Seat')
+ u.box(name,0,0,.436,.478,.452,.073,'363636','Fabric',solid=True,cls='Seat',CanTouch=name=='Learning Lab seat')
  u.cylinder('Swivel post',0,0,.099,.063,.34,'48494a')
  for k in range(5):
   v=.288*polar(k*2*pi/5)
   u.rod('Caster arm',(0,0,.128),(*xy(v),.065),.041,dark)
-  u.ball('Caster',*xy(v),.053,.077,.068,.087,dark,'SmoothPlastic')
+  if name=='Learning Lab seat':u.ball('Caster',*xy(v),.053,.077,.068,.087,dark,'SmoothPlastic')
  for side in (-1,1):
   u.rod('Chair back support',(side*.217,-.17,.444),(side*.213,-.29,.989),.037,dark)
  for i in range(6):
