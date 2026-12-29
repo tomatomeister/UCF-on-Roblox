@@ -88,6 +88,10 @@ def study_access(f,main,items):
  elif f==4:
   targets={'450':(5.147,35.01),'470':(1.44,4.943),'gallery':(15.357,96.455),
            'north lifts':(-4.143,83.011),'solarium':(6.115,93.247)}
+  # Check through the DEC entrance and the studio doors, not just up to the wall.
+  targets.update({'425':(-14.641,58.379),'427':(-18.81,67.88),'429':(-23.51,63.29),
+                  '431':(-25.83,61.19),'Hitt Maker':(-16.44,57.26),
+                  'Sound booth 1':(-21.85,54.51),'Sound booth 2':(-21.85,57.13)})
   for n,y in [(493,30.046),(487,20.439),(481,9.786)]:targets[str(n)]=(-24.834,y-1.591)
   for i,n in enumerate((457,459,461,463,465,467,469,471)):
    targets[str(n)]=(-15.132 if i<6 else -16.027,30.65-i*3.815)

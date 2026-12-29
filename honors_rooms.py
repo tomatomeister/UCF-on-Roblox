@@ -327,6 +327,57 @@ def reading(s):
  plaque(s,-220.967,front-.107,'‹    121    /    122',2.582,1.548,.411)
  plaque(s,-218.324,front-.109,'126 – 131   ›',2.218,2.588,.378)
 
+def advising(t):
+ # BHC strategic plan p.16: a long dark wood table with lime shell
+ # chairs, a laptop, and the freestanding drop-in advising placard.
+ # This movable setup is in the public meeting area. Its location is
+ # illustrative because the photograph gives no office number.
+ u=t.child(0,-7.96)
+ desk(u,0,0,4.412,1.378,'55463d')
+ for side in (-1,1):
+  for i in range(4):
+   x=(i-1.5)*.923
+   seminar_chair(u,x,side*1.084,-side,'8eb445','Honors advising chair')
+   c=u.child(x,side*1.084,-side)
+   for d in (-1,1):
+    c.rod('Chair arm',(d*.23,-.229,.533),(d*.293,-.197,.683),.049,'678a31')
+    c.rod('Armrest',(d*.293,-.201,.683),(d*.277,.127,.682),.054,'87aa39')
+  seminar_chair(u,side*2.641,0,1j*side,'8eb445','Honors advising chair')
+  light(t,side*1.774,-7.835)
+ for i in range(6):
+  u.box('Wood grain',0,-.566+i*.224,.773,4.383,.198,.016,
+        ['69594c','67594e','635548','6a5848','5b4e42','645247'][i],'Wood')
+ h=u.child(.37,0,-1)
+ h.box('Laptop base',0,0,.791,.339,.241,.024,'575a5e','Metal')
+ h.box('Keyboard',0,-.015,.811,.291,.114,.016,'303337')
+ h.rod('Laptop lid',(0,.112,.811),(0,.182,1.036),.023,'666862','Metal',False,.339)
+ h.rod('Laptop screen',(0,.091,.816),(0,.162,1.023),.017,'293849','Glass',False,.311)
+ u.box('Acrylic stand',0,.431,.796,.476,.177,.034,'b9c8c8','Glass',Transparency=.48)
+ u.box('Placard',0,.442,.83,.429,.029,.331,'20252a')
+ for side in (-1,1):
+  u.box('Acrylic edge',side*.223,.441,.817,.018,.053,.352,'b3bdc2','Glass')
+ for j,(text,color) in enumerate([('HONORS','efcd63'),('DROP-IN ADVISING','f9f6ef'),('BURNETT HONORS COLLEGE','b2cad0')]):
+  u.label('Advising placard',text,0,.468,1.072-j*.093,.392,.066,color,face='Front')
+ # Keep the middle of the approach clear and fit the two office
+ # partitions from the old symposium plan to the present building shell.
+ for side in (-1,1):
+  wall(t,complex(side*5.711,-3.496),complex(side*5.711,0))
+  wall(t,complex(side*2.107,0),complex(side*5.711,0))
+  # A visitor alcove is visible through each open portal. Furnishings
+  # are drawn from the campus advising photo, without staff assignments.
+  q=t.child(side*3.914,-1.743,-1j*side)
+  desk(q,0,.664,1.795,.709,'66594f')
+  seminar_chair(q,0,1.328,-1,'50616a','Advising desk chair')
+  seminar_chair(q,.612,-.132,1,'8eb445','Advising visitor chair')
+  q.box('Monitor base',0,.719,.774,.326,.242,.027,'363a41','Metal')
+  q.box('Monitor neck',0,.719,.797,.063,.069,.261,'363a41','Metal')
+  q.box('Display',0,.719,1.006,.683,.08,.434,'282f39')
+  q.box('Screen',0,.771,1.037,.634,.022,.374,'3c5866','Glass')
+  q.box('Keyboard',0,.986,.78,.426,.153,.028,'353840')
+  q.box('Carpet',0,0,.021,3.292,3.453,.019,'747269','Fabric')
+  light(q,0,.1)
+  plaque(t.child(side*2.01,-.573,1j*side),0,0,'OFFICE',.754)
+
 def administration(s):
  # Short transverse hall and paired office rows per p.18. Keep office
  # assignments unnumbered where a present-day occupant cannot be confirmed.
@@ -352,22 +403,17 @@ def administration(s):
  wall(t,5.85+9.104j,10.44+8.423j)
  closed(t.child(8.715,6.665),0,0)
  for x in (-2.85,2.85):closed(t.child(x,4.001,-1),0,0)
- # Southern rooms behind closed doors on both sides of the last passage.
+ # Paired offices open off the passage to the southern meeting area.
  for d in (-1,1):
-  wall(t,complex(d*2.107,0),complex(d*2.107,-3.496))
-  closed(t.child(d*2.009,-1.694,-1j*d),0,0)
+  wall(t,complex(d*2.107,0),complex(d*2.107,-.915))
+  wall(t,complex(d*2.107,-2.53),complex(d*2.107,-3.496))
+  portal(t,d*2.107,-1.723,1.615,1j*d)
   wall(t,complex(d*5.731,-3.496),complex(d*.766,-3.496))
   plaque(t.child(d*1.633,-3.393,-1),0,0,'OFFICE',.921)
  portal(t,0,-3.496,1.532)
  for x,y in ((-1.971,7.667),(2.941,5.317),(2.124,10.404),(0,-1.341),(0,4.912),(0,9.452),(-1.963,14.513),(4.59,14.231),(9.12,5.415)):
   light(t,x,y)
- # Table and chairs fit the round end of the plan. Use as a meeting area.
- desk(t,0,-7.823,4.412,1.378)
- for d in (-1,1):
-  for j in [-1.5,-.5,.5,1.5]:
-   seminar_chair(t,j,-7.823+d*1.084,-d,'505c60','Honors meeting chair')
-  seminar_chair(t,d*2.641,-7.823,1j*d,'505c60','Honors meeting chair')
-  light(t,d*1.774,-7.835)
+ advising(t)
  # Wall-mounted directory avoids the former freestanding desk across the hall.
  h=t.child(-4.831,7.41,1j)
  h.box('Directory',0,0,1.085,1.724,.101,1.232,'453834','Wood')

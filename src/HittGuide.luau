@@ -76,8 +76,17 @@ return function(position)
   if x<9.26 and y>92.32 then return label,"Solarium · 402","Leave through the opening by the catering counter. The gallery leads to room 405." end
   if x>3.22 and y>9.236 and y<36.63 then return label,"Silent study · 450","The northwest opening leads to the elevators. Use floor 2 to exit." end
   if x< -10.7 and y>44 and y<77.2 then
-   local studio=y<52 and "Podcast Studio · 441B" or y>64.9 and "Immersion Studio · 427" or "Digital Exploration Center · 425"
-   return label,studio,"Follow the west wall south to the lifts or north toward the Solarium."
+   local studio="Digital Exploration Center · 425"
+   local along=(x+26.76+y-59.134)*.70710678
+   local depth=(y-59.134-x-26.76)*.70710678
+   if along>0 and along<13.912 and depth>0 and depth<5.529 then
+    studio=along<4.219 and "Production Studio · 431" or along<9.697 and "Instruction Room · 429" or "Immersion Studio · 427"
+   elseif x>=-19.819 and x<=-13.875 and y>=51.277 and y<=57.881 then
+    studio="Hitt Maker Podcast Studio"
+   elseif x< -22.392 and x> -24.714 and y>53.255 and y<58.385 then
+    studio=y<55.82 and "Sound Booth 1" or "Sound Booth 2"
+   end
+   return label,studio,"Leave through the computer area to return to quiet study and the lifts."
   end
   local room
   if x< -24.29 then

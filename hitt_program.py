@@ -430,29 +430,191 @@ def quiet_pod(s,x,y):
   seat(q,0,1.424,-1,'6a4151')
   q.cylinder('Power outlet',0,.437,.786,.138,.025,'36333a')
 
+def studio_portal(t,x,y,label,width=1.76):
+ # Open leaves are parked against the jamb. These are public model
+ # spaces, with no booking system or simulated recording function.
+ t.box('Studio portal',x,y,2.462,width+.065,.164,.985,'c6b196',solid=True)
+ for d in (-1,1):
+  t.box('Studio jamb',x+d*width/2,y,.023,.087,.187,2.477,'4f5152','Metal')
+ t.box('Studio threshold',x,y,.021,width,.186,.031,'929594','Metal')
+ t.box('Studio leaf',x-width/2,y+.542,.04,.086,1.091,2.314,'947450','Wood')
+ t.box('Door lite',x-width/2,y+.631,1.125,.105,.261,.982,'536665','Glass')
+ t.box('Door pull',x-width/2+.096,y+.992,1.008,.161,.052,.076,'a9a9a1','Metal')
+ kit.sign(t,label,x,y-.143,2.563,min(3.822,width+1.729))
+
+def camera_stand(t,x,y,angle):
+ q=t.child(x,y,polar(angle))
+ for j in range(3):
+  v=.37*polar(j*2*pi/3)
+  q.rod('Tripod leg',(*xy(v),.029),(0,0,1.237),.043,ink)
+ q.box('Camera body',0,0,1.24,.238,.208,.187,'272b31')
+ q.cylinder('Lens mount',0,.123,1.324,.116,.062,'4d5052')
+ q.rod('Camera lens',(0,.122,1.328),(0,.288,1.328),.148,'22262b')
+ q.rod('Lens glass',(0,.286,1.328),(0,.306,1.328),.119,'455867','Glass')
+
+def microphone(t,x,y,axis=1):
+ q=t.child(x,y,axis)
+ q.cylinder('Mic clamp',0,0,.782,.104,.111,ink)
+ q.rod('Boom arm',(0,0,.867),(0,.315,1.232),.034,ink)
+ q.rod('Boom arm',(0,.315,1.232),(0,.644,1.187),.034,ink)
+ q.rod('Microphone',(0,.57,1.199),(0,.761,1.129),.109,'242629')
+ q.rod('Windscreen',(0,.723,1.142),(0,.844,1.105),.128,'404349','Fabric')
+ q.rod('Lead',(.024,0,.878),(.024,.313,1.254),.019,'44484f')
+
+def podcast(s):
+ # Hitt Maker's four mics and three cameras, two sound booths and
+ # interview pair. Separate the recording room from the control desk.
+ from hitt_knowledge import chair as seat
+ t=s.child(-19.638,51.277)
+ wall(t,(-.181,0),(5.763,0))
+ wall(t,(-.181,0),(-.181,6.604))
+ wall(t,(5.763,0),(5.763,6.604))
+ wall(t,(-.181,6.604),(2.258,6.604))
+ wall(t,(4.018,6.604),(5.763,6.604))
+ studio_portal(t,3.138,6.604,'HITT MAKER',1.76)
+ t.box('Podcast carpet',2.786,3.294,.014,5.822,6.467,.023,'535763','Fabric')
+ for i in range(7):
+  for j in range(2):
+   t.box('Acoustic panel',.361+i*.8,.114,1.057+j*.881,.722,.098,.783,
+         ('4d555e','735045','65707c','424a55')[(i+j)%4],'Fabric')
+ t.box('Podcast table',2.726,3.326,.716,2.177,1.314,.064,'b4895f','Wood',solid=True)
+ for d in (-1,1):
+  t.box('Table frame',2.726+d*.856,3.326,.022,.102,1.225,.699,steel,'Metal')
+  for k in (-1,1):
+   x=2.726+k*.548
+   seat(t,x,3.326+d*.991,-d,'444c55',True)
+   microphone(t,x,3.326-d*.266,d)
+ for x,y,angle in [(.586,2.484,-1.18),(4.947,2.426,1.152),(2.654,.774,0)]:
+  camera_stand(t,x,y,angle)
+ # Interview corner beside the listening position.
+ for x in (.758,1.632):
+  kit.club(t,x,5.565,-1,'825341',name='Interview chair',seat=True)
+ kit.bistro(t,1.202,4.839,.317,.513)
+ # Paired booth fronts face the interior access aisle.
+ for j in range(2):
+  a=s.child(-22.392,54.511+j*2.618,-1j)
+  wall(a,(-1.256,0),(-1.256,2.322))
+  wall(a,(1.256,0),(1.256,2.322))
+  wall(a,(-1.256,2.322),(1.256,2.322))
+  wall(a,(-1.256,0),(-.745,0))
+  wall(a,(.745,0),(1.256,0))
+  studio_portal(a,0,0,'SOUND BOOTH '+str(j+1),1.49)
+  a.box('Booth desk',0,1.945,.732,2.281,.547,.058,'c4ab91','Wood',solid=True)
+  for x in (-.611,.611):
+   seat(a,x,1.284,1,'465563')
+   microphone(a,x,1.872,-1)
+  a.box('Booth webcam',0,2.15,1.433,.195,.099,.108,'242731')
+ # The control desk faces the podcast table across the monitoring glass.
+ t.box('Control glazing',2.779,1.6,1.019,5.784,.074,.903,'95b0b5','Glass',Transparency=.68)
+ t.box('Glass rail',2.779,1.593,1.921,5.772,.122,.065,'5d6269','Metal')
+ # Headphones hang from the four microphone positions.
+ for d in (-1,1):
+  for k in (-1,1):
+   q=t.child(2.726+k*.528,3.326+d*.534,d)
+   q.rod('Headphone band',(-.102,0,.867),(.102,0,.867),.034,ink)
+   for side in (-1,1):
+    q.box('Headphone pad',.11*side,0,.787,.084,.143,.101,'292b31','Fabric')
+ wall(t,(-.181,1.614),(5.763,1.614),z=1.928,h=1.522)
+ t.box('Monitor shelf',2.766,1.52,.732,2.572,.413,.056,'5c5351','Wood')
+ for x in (2.156,3.363):
+  t.box('Control display',x,1.511,1.027,.728,.102,.462,ink)
+  t.box('Display face',x,1.571,1.074,.659,.016,.371,'2e4458','Glass')
+ t.box('Audio console',2.768,1.489,.791,.914,.382,.134,'494950','Metal')
+ for i in range(12):
+  t.box('Fader',2.362+.074*i,1.48,.926,.026,.208,.015,'a9aba9')
+  t.box('Fader cap',2.362+.074*i,1.394+.034*(i%5),.944,.046,.037,.027,'ddddda')
+
+def studio_row(s):
+ # The three rooms follow the angled exterior in lib4, with a common
+ # approach from 425. Current equipment per UCF Libraries DEC Spaces.
+ from hitt_knowledge import chair as seat
+ r=s.child(-26.76,59.134,polar(pi/4))
+ limits=(0,4.219,9.697,13.912)
+ depth=5.529
+ for x in limits:wall(r,(x,0),(x,depth))
+ wall(r,(0,depth),(limits[-1],depth))
+ for left,right,label in zip(limits,limits[1:],('431   /   PRODUCTION','429   /   INSTRUCTION','427   /   IMMERSION')):
+  x=(left+right)/2
+  door=x if left!=limits[1] else left+1.016
+  wall(r,(left,0),(door-.852,0))
+  wall(r,(door+.852,0),(right,0))
+  studio_portal(r,door,0,label,1.704)
+  r.box('Studio flooring',x,depth/2,.018,right-left-.152,depth-.142,.027,'55575b','Fabric')
+  kit.glow(r.box('Studio light',x,2.451,3.243,1.854,.457,.053,'fff7ee','Neon'),.737,18)
+ # Studio 431: six interchangeable rolls on the back wall and light stands.
+ p=r.child(2.109,0)
+ for j,c in enumerate(['edece7','babbb6','36393e','638049','444e7c','9a6553']):
+  p.rod('Backdrop roll',(-1.687,4.513+.139*j,2.831),(1.687,4.513+.139*j,2.831),.117,c,'Fabric')
+ p.box('Backdrop',0,4.495,.077,3.414,.062,2.723,'deded9','Fabric')
+ p.box('Sweep',0,3.817,.037,3.414,1.388,.04,'deded9','Fabric')
+ camera_stand(p,0,1.386,0)
+ for d in (-1,1):
+  q=p.child(1.638*d,2.366,polar(d*.669))
+  q.cylinder('Light stand',0,0,.061,.056,1.858,ink)
+  q.cylinder('Foot',0,0,.026,.492,.064,ink)
+  q.box('Softbox',0,0,1.707,.737,.32,.771,'29282a','Fabric')
+  q.box('Diffusion',0,.164,1.743,.663,.039,.691,'fcf8e6','Fabric')
+ # 429 has 24 places. Split the furniture into six mobile tables.
+ for y in (1.052,2.771,4.483):
+  for x in (6.642,8.503):
+   t=r.child(x,y)
+   t.box('Instruction surface',0,0,.724,1.713,.631,.055,'d3d4cf','SmoothPlastic',solid=True)
+   for d in (-1,1):
+    t.box('Trestle',d*.73,0,.03,.064,.542,.687,'646970','Metal')
+    for k in (-1,1):seat(t,d*.403,k*.575,-k,'476778')
+ screen(r,7.063,5.371,1.022,2.638,-1,True)
+ # Three projection walls, open viewing direction and a presentation camera.
+ q=r.child(11.805,0)
+ for side in (-1,1):
+  q.box('Projection wing',side*1.94,2.839,.24,.071,4.917,2.739,'d3d8dc','SmoothPlastic')
+  q.box('Screen trim',side*1.894,2.839,.089,.072,4.911,.152,'33383e')
+  q.box('Speaker',side*1.671,4.997,2.821,.261,.232,.461,'2b3036')
+  for y in (2.457,3.812):
+   seat(q,side*.817,y,1,'465565')
+ q.box('Projection wall',0,5.389,.235,3.832,.077,2.747,'d3d8dc')
+ q.box('Black base',0,5.344,.059,3.811,.056,.182,'34363b')
+ for x in (-1.342,0,1.342):
+  q.box('Projector mount',x,1.841,3.038,.081,.083,.369,'34373c','Metal')
+  q.box('Projector',x,1.86,2.885,.471,.403,.193,'282c33')
+  q.rod('Projector lens',(x,2.067,2.974),(x,2.183,2.974),.106,'373d49')
+ q.box('Presentation camera',0,5.265,3.01,.217,.162,.153,'282a29')
+
 def digital_front(s):
- # lib4.png: the center's public edge follows the diagonal wing between
- # the south and north lifts. The studio equipment is outside this survey.
+ # The public edge follows the visitor map between the lift banks.
  points=[(-13.347,44.31),(-12.707,52.472),(-13.96,59.841),(-14.673,64.894),
          (-17.961,71.04),(-19.391,77.132)]
- for a,b in zip(points,points[1:]):
-  wall(s,a,b,finish='c6b196')
- for (x,y),a,title in [
-   ((-13.029,48.41),.078,'441B   /   PODCAST STUDIO'),
-   ((-13.327,56.16),-.168,'425   /   DIGITAL EXPLORATION'),
-   ((-16.29,67.92),-.491,'427   /   IMMERSION STUDIO')]:
-  t=s.child(x,y,polar(pi/2+a))
-  t.box('Studio jamb',0,-.098,.032,1.484,.132,2.482,'474542','Metal')
-  t.box('Studio leaf',0,-.17,.039,1.272,.108,2.339,'937354','Wood')
-  t.box('Door lite',-.318,-.23,.965,.293,.036,1.134,'3f5962','Glass')
-  t.box('Door pull',.399,-.291,.947,.048,.103,.386,'bcbfb8','Metal')
-  t.box('Room marker',1.485,-.124,1.393,1.27,.108,.419,'313a42','Metal')
-  t.label('Room name',title,1.485,-.19,1.488,1.142,.176,'fbf7e9',face='Back')
+ for i,(a,b) in enumerate(zip(points,points[1:])):
+  if i not in (1,3):
+   wall(s,a,b,finish='c6b196')
+   continue
+  z=complex(*a)
+  v=complex(*b)-z
+  t=s.child(*a,v)
+  length=abs(v)
+  x=length*.822 if i==1 else length*.49
+  wall(t,(0,0),(x-1.019,0),finish='c6b196')
+  wall(t,(x+1.019,0),(length,0),finish='c6b196')
+  studio_portal(t,x,0,'425   /   DIGITAL EXPLORATION' if i==1 else '427   /   IMMERSION',2.038)
  kit.sign(s.child(-12.925,52.271,1j),'DIGITAL EXPLORATION CENTER',0,0,2.73,4.912)
  for y in (50.514,59.835,63.773):
   x=-11.393 if y<57 else -12.13
   kit.club(s,x,y,-1j,'386775',name='Quiet chair',seat=True)
   kit.bistro(s,x,y+.957,.28,.515)
+ # Walk-in workstations and a clear approach to the three studios.
+ from hitt_knowledge import bench
+ bench(s.child(-18.878,60.31,1j),3,True,True)
+ bench(s.child(-16.143,61.646,1j),2,False,True)
+ # Two separate XR stations leave an open space between the desk banks.
+ for x,y in [(-17.335,64.087),(-15.067,62.994)]:
+  u=s.child(x,y)
+  u.cylinder('XR mat',0,0,.019,1.719,.024,'354452','Fabric')
+  u.box('Headset stand',0,.665,.035,.433,.346,.976,'4c5661','Metal')
+  u.box('Headset',0,.622,1.01,.237,.128,.136,'dadbe0','SmoothPlastic')
+  u.box('Visor',0,.545,1.019,.211,.051,.112,'353947','Glass')
+  for d in (-1,1):
+   u.rod('Hand controller',(d*.161,.587,1.021),(d*.185,.607,1.156),.058,'f0f0ec')
+ studio_row(s)
+ podcast(s)
 
 def quiet_north(s):
  digital_front(s)
