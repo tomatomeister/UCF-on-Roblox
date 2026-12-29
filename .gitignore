@@ -34,3 +34,7 @@ __pycache__/
 
 *.lock
 .DS_Store
+
+# Graphify local caches, machine paths and generated views
+/graphify-out/*
+!/graphify-out/graph.json

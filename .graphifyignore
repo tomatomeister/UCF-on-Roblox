@@ -1,0 +1,23 @@
+# Allow only project source. Everything else stays outside the corpus,
+# including archives, screenshots, dependencies and research assets.
+*
+!/*.py
+!/setup-linux.sh
+!/src/
+!/tests/
+!/src/**/*.luau
+!/tests/**/*.luau
+!/tests/**/*.py
+!/tests/**/*.js
+
+# Generated texture data and duplicate assets.
+/src/SurfaceMaps/
+assets/
+screenshots/
+cache/
+__pycache__/
+node_modules/
+vendor/
+tmp/
+build/
+dist/
