@@ -163,4 +163,4 @@
 
 - Configured `.graphifyignore`, `.gitignore`, `AGENTS.md` and the Codex Graphify skill and hook. Indexed 234 source files in the Mac checkout with Graphify 0.9.137. The source list matched Git after excluding research and generated surface maps. The graph in `graphify-out/graph.json` has 1,445 nodes, 3,842 edges and 146 communities. Initial indexing took 4.68 seconds and used zero AI tokens.
 - Verified `query`, `outline`, `def`, `callers` and `path` against Python and Luau. A repeat `graphify update .` detected no changes in 0.84 seconds. The parser flagged 28 Luau files for partial extraction, 24 with no symbols. Another 35 files yielded only file nodes. Check source locations when coverage is incomplete.
-- GitHub DNS resolution failed during the remote check. Retry the checkpoint push when connected. Run `graphify update .` after source changes. Next game work remains the outstanding 1.31-Y Studio checks above.
+- GitHub accepted the Graphify checkpoint `15aadfc` on main. Run `graphify update .` after source changes. Next game work remains the outstanding 1.31-Y Studio checks above.
