@@ -623,10 +623,11 @@ def furnishings(s):
   t.label('Notice title',words,0,-.064,1.589,.482,.121,'343239',face='Back')
   for i in range(5):t.box('Notice print',-.021,-.062,1.215+.054*i,.394-i%2*.05,.016,.019,'988e7a')
 
-def build(put,parts,fill,g):
+def build(put,parts,fill,g,areas):
  s=Site(put,parts,O,U)
  perimeter(s,g,fill)
  library_plaza(s,g,fill)
+ south_walk(s,g,fill,areas)
  barrel(s)
  east(s)
  west(s)
@@ -767,3 +768,79 @@ def former_cards(t,w):
  t.label('Card Services move','CARD SERVICES HAS MOVED',0,-.231,2.057,1.843,.145,'ffda79',face='Back')
  t.label('Card Services location','Visitor & Parking Information Center',0,-.214,1.777,1.771,.141,'343636',face='Back')
  t.label('Address','4000 Central Florida Blvd',0,-.214,1.567,1.532,.133,'343636',face='Back')
+
+def south_walk(s,g,fill,areas):
+ # Mercury Circle to the Library. Preserve the mapped tree locations
+ # in Landscape. Fit the edging to the beds, not a rectangular verge.
+ from tower_court import shrub
+ from plaza_landscape import tuft
+ from shapely.affinity import affine_transform
+ rng=Random(434095)
+ u=U.conjugate()
+ v=-O*u
+ def frame(shape):
+  return affine_transform(shape,[u.real,-u.imag,u.imag,u.real,v.real,v.imag])
+ def surface(region,z,c,material,name):
+  first=len(s.parts)
+  fill(affine_transform(region,[U.real,-U.imag,U.imag,U.real,O.real,O.imag]),z,.087,c,material,.018)
+  for part in s.parts[first:]:part['Name']=name
+ # The path w1416795931 connects w829602770 with the main curved plaza.
+ # The existing continuous concrete road remains below these panels.
+ center=S.LineString([(-12.60,-21),(-3.40,-13.30),(21.40,-6.10),(23.80,-5.50),(67.90,-8.40),(77.50,-4.30)])
+ branch=S.LineString([(21.40,-6.10),(21,-.06)])
+ apron=S.Polygon([(18.71,-.008),(18.75,-1.11),(19.78,-3.64),(19.69,-4.14),
+                  (18.89,-5.37),(23.68,-5.14),(22.97,-3.83),(22.86,-.06)])
+ room=frame(g).buffer(.126)
+ walks=S.union_all([center.buffer(1.206),branch.buffer(1.208),apron])
+ # Square off the join at the south arcade opening. Preserve the planted
+ # corner and give the landing a border like the east entry paving.
+ landing=apron.union(branch.buffer(1.249,cap_style='flat')).difference(room)
+ landing=landing.union(center.buffer(1.231).intersection(S.box(17.52,-9.1,25.33,-3.63)))
+ surface(landing,.137,'d1c6af','Concrete','South passage apron')
+ for y in (-1.386,-2.92,-4.475,-5.828):
+  joint=landing.intersection(S.LineString([(17,y),(26,y)]))
+  for l in S.get_parts(joint):
+   if l.length>.1:rail(s,complex(*l.coords[0]),complex(*l.coords[-1]),.126,.024,.018,'998a79',name='Walk joint')
+ for side in (-1,1):
+  edge=branch.offset_curve(1.108*side).intersection(landing).difference(center.buffer(1.227))
+  for l in S.get_parts(edge):
+   if l.length>.1:rail(s,complex(*l.coords[0]),complex(*l.coords[-1]),.13,.156,.025,'b4866c','Pavement','Passage band')
+ # Three separate planting areas recorded on the library side. The strip
+ # beside Mercury Circle wraps around the entire southwest corner.
+ existing=[S.Point(x,y) for x,y in [(3.58,-.59),(15.91,-1.71),(52.37,.43)]]
+ for number in ('1659080112','2936226740','2936226742'):
+  raw=frame(areas['a'+number][1])
+  bed=raw.difference(walks.union(room)).buffer(-.065,join_style='mitre').simplify(.095)
+  assert bed.is_valid and bed.area>10
+  surface(bed,.107,'685044','Ground','Washington mulch')
+  for l in S.get_parts(bed.boundary.difference(room.buffer(.27))):
+   for a,b in zip(l.coords,list(l.coords)[1:]):
+    a,b=complex(*a),complex(*b)
+    if abs(b-a)<.13:continue
+    rail(s,a,b,.035,.161,.157,'ad775f','Brick','Garden soldier course')
+    rail(s,a,b,.185,.179,.038,'d2c4aa',name='Garden cap')
+  # Low hollies with staggered taller clumps at the walls. Leave room
+  # around the oak trunks and retain the full concrete approach width.
+  interior=bed.buffer(-.476)
+  sites=[]
+  for l in S.get_parts(interior.boundary):
+   count=max(1,round(l.length/1.18))
+   for j in range(count):
+    p=l.interpolate((j+.24)/count,normalized=True)
+    if any(p.distance(q)<1.01 for q in existing+sites):continue
+    sites.append(p)
+    if j%3==0:tuft(s,p.x,p.y,.106,rng,rng.uniform(.577,.874))
+    else:shrub(s,p.x,p.y,rng,rng.uniform(.659,1.047))
+  a,b,c,d=interior.bounds
+  for _ in range(int(bed.area*.49)):
+   p=S.Point(rng.uniform(a,c),rng.uniform(b,d))
+   if not interior.contains(p) or any(p.distance(q)<1.222 for q in existing+sites):continue
+   sites.append(p)
+   if len(sites)%3:shrub(s,p.x,p.y,rng,rng.uniform(.994,1.461))
+   else:tuft(s,p.x,p.y,.113,rng,1.046)
+ # The lower tread faces the portrait plaza. Keep the actual visible
+ # limestone. Four opt-in Seat surfaces sit just above its existing cap.
+ for j in (1,3,6,8):
+  v=polar(-1.891+.925*(j+.5)/10)
+  s.box('Plaza ledge seat',*xy(96.91+2.59j+v*5.34),.398,.773,.519,.054,
+        cream,'Concrete',axis=1j*v,solid=True,cls='Seat',CanTouch=False,Transparency=1)

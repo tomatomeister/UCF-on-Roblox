@@ -271,7 +271,11 @@ local function update()
   if inside==1 and (select(1,indoor(pos)) or ""):find("EAST PLAZA") then
    sub.Text="Leave through the glass shop doors to continue along East Plaza Drive."
   elseif inside==1 then
-   sub.Text="Exit Tower III on Floor 1. The gold route resumes outside any lobby or side door."
+   if current==2 or current==3 or current==5 or current==8 or current==9 or current==10 or st.name=="John T. Washington Center" then
+    sub.Text="On floor 1, follow East Plaza Exit around the elevator. The gold route resumes outside."
+   else
+    sub.Text="Exit Tower III on floor 1. The gold route resumes outside any lobby or side door."
+   end
   elseif inside==3 then
    sub.Text="Leave through the main lobby to Knights Plaza or use the East Plaza exit on the lower level."
   elseif inside==8 then

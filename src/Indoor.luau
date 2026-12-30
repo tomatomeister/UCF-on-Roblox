@@ -14,7 +14,7 @@ return function(position)
    return "TOWER III    /    FLOOR 1","Side entrance","Follow the Lobby signs around the corner to the central hall. The elevator is opposite the courtyard."
   end
   if (y>15.5 and y<20 and x> -6.4 and x< -2.8) or (y>17 and y<25.6 and math.abs(x)<3) then
-   return "TOWER III    /    FLOOR 1","Rear entrance","Follow the Lobby sign around the elevator to the main hall."
+   return "TOWER III    /    FLOOR 1","East Plaza entrance","Exit here for Knights Plaza or follow Lobby around the elevator for Mensa Lane."
   end
  end
  if math.abs(x)>27.1 or y>22 or y<.25 or (y<4.96 and math.abs(x)>5.1) or z>25.9 then return end

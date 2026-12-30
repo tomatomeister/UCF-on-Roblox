@@ -247,7 +247,7 @@ for i,(tags,g) in B.items():
  if i==s119.house:col='e6dfca'
  if i in gp.colors:col=gp.colors[i]
  if i==washington.key:
-  washington.build(part,parts,fill,g)
+  washington.build(part,parts,fill,g,areas)
   inventory.append([i,name,k,height,len(parts),'reference-based sample interior'])
   write('Buildings/'+i,'Model')
   continue

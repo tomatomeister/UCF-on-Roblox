@@ -36,7 +36,9 @@ function choice.hall(buildings,region,position)
    end
   end
   local p=washington:PointToObjectSpace(position)/3.57
-  if p.X>=-3.8 and p.X<=96 and p.Z>=-46 and p.Z<=2 and p.Y>=0 and p.Y<4.2 then
+  local arcade=p.X>=-3.8 and p.X<=96 and p.Z>=-46 and p.Z<=2
+  local ledge=p.X>=93.5 and p.X<=101.5 and p.Z>=.1 and p.Z<=4.2
+  if (arcade or ledge) and p.Y>=0 and p.Y<4.2 then
    name="a308490434"
   end
  end

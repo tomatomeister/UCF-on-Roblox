@@ -2,6 +2,44 @@
 from residence import O,U,location,joinery,oak,ivory,bronze,teal,white,graphite
 from details import kit
 
+def plaza_hall(put,parts):
+ # The circulation spine opens onto w1416775264. These directions describe
+ # the walkable model. Sign finishes and floor trim follow the main lobby.
+ from commons_geometry import Site
+ s=Site(put,parts,O,U)
+ def panel(t,title,subtitle):
+  t.box('Tower wayfinding',0,0,1.289,1.881,.062,.602,'343836','Metal')
+  t.box('Brass edge',-.862,-.038,1.321,.036,.021,.538,'cfac60','Metal')
+  t.label('Walk direction',title,.058,-.046,1.581,1.574,.207,'f9f6ec',face='Back')
+  t.label('Walk detail',subtitle,.058,-.047,1.383,1.574,.129,'e4c286',face='Back')
+ panel(s.child(-4.814,20.028),'EAST PLAZA   ›','ARENA   /   CAMPUS WALK')
+ panel(s.child(2.881,18.793,-1j),'‹   EAST PLAZA','EXIT TO KNIGHTS PLAZA')
+ panel(s.child(-6.351,18.659,1j),'‹   MAIN LOBBY','ELEVATORS   /   MENSA LANE')
+ # Short links around the lift core, with the finish kept below the
+ # existing door track and clear of the side hall and stair enclosure.
+ for x,y,w,d in [(-4.935,16.566,1.68,2.49),(-2.467,18.65,6.612,1.674),(0,22.113,1.68,5.25)]:
+  s.box('Plaza hall stone',x,y,.149,w,d,.028,'e4d9c8','Marble')
+ for side in (-1,1):
+  # Carry each edge around the two inside and outside corners.
+  y=18.65-side*.818
+  s.box('Hall inlay',side*.823,(24.73+y)/2,.173,.057,24.73-y,.019,'ba9250','Metal')
+  s.box('Hall inlay',-4.935+side*.824,(15.32+y)/2,.173,.057,y-15.32,.019,'ba9250','Metal')
+  s.box('Hall inlay',-2.467-side*.824,18.65+side*.818,.173,4.935,.056,.019,'ba9250','Metal')
+  # Two places on each existing upholstered bench. Avoid auto-sitting
+  # a player moving down the central aisle or opening the sliding door.
+  t=s.child(side*1.47,23.26,side*1j)
+  for k in (-1,1):
+   t.box('Plaza lobby seat',k*.481,0,.559,.832,.595,.066,teal,'Fabric',
+         solid=True,cls='Seat',CanTouch=False,Transparency=1)
+  t.box('Bench welt',0,.347,.505,1.938,.022,.027,'629989','Fabric')
+  t.box('Cushion seam',0,0,.609,.021,.697,.018,'2f6861','Fabric')
+  for j in (-.758,0,.758):
+   t.box('Bench stile',j,.341,.17,.047,.023,.277,'896948','Wood')
+  t.box('Wall base',0,-1.434,.151,6.244,.065,.123,'625948','Wood')
+ s.box('Plaza entry mat',.076,25.573,.15,2.883,1.645,.036,'393e3d','Fabric')
+ for j in range(11):
+  s.box('Mat rib',.076,24.873+.138*j,.177,2.812,.044,.016,'535551','Fabric')
+
 def passage(put,parts):
  p,F,frame,_,art,sofa,plant,sign,light=joinery(put,parts,O,U,0)
  def wall(x,y,w,d):
@@ -68,7 +106,8 @@ def passage(put,parts):
   p('Entry mat',s*40.59,dy,.153,2.11,2.53,.043,graphite,'Fabric')
   art(x,-31.81,1.07,2.32,1,['a77150','d7a975','668682','445f59'])
  # Rear exit bypass through an opening in the ground-floor hall only.
- sign('REAR EXIT',-4.94,15.51,2.6,2.2)
+ plaza_hall(put,parts)
+ sign('EAST PLAZA EXIT',-4.94,15.51,2.6,2.581)
  sign('LOBBY',-4.94,15.86,2.6,2.2,True)
  light(-4.94,17.29,3.1)
  # Final return stops the hall on the unbuilt side of the circulation spine.
