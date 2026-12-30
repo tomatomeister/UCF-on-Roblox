@@ -134,12 +134,15 @@ if not selected:
  for i,t,raw,*_ in data:
   if not i.startswith('w') or 'highway' not in t:continue
   # These two crossings and the paved median are made as one assembly.
-  if i in plaza_crossings.crossings or i in ('w479401357','w479401358','w157935030'):continue
+  if i in plaza_crossings.crossings or i in ('w479401357','w479401358','w157935030','w304987983','w1416775260'):continue
   h=t['highway']
   g=local(s.from_wkt(raw)).intersection(C.buffer(10))
   if i=='w1416775259':
    from mensa_walk import side,E,A
    g=s.LineString([g.coords[0],*[details.pair(E+A*z) for z in side[1:]],*list(g.coords)[7:]])
+  if i=='w1416775261':
+   from mensa_walk import east_sidewalk
+   g=east_sidewalk(g.coords)
   if i=='w479401356':
    from mensa_walk import adjusted
    g=adjusted(g.coords)

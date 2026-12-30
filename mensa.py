@@ -47,6 +47,59 @@ def road_shape(road):
   asphalt=asphalt.union(affine(S.Polygon([(0,-2),(9,-3.259),(10.45,-3.259),(10.45,3.259),(9,3.259),(0,2)]),a,v))
  return trunk,asphalt
 
+def garage_approach(s,paths,face):
+ # Garage E. The crossing is the whole of w1416775260, not the
+ # four-metre strip where the old generic road intersected the walk.
+ from mensa_walk import east_sidewalk
+ crossing=paths['w1416775260']
+ a,b=map(lambda p:complex(*p),(crossing.coords[0],crossing.coords[-1]))
+ u=(b-a)/abs(b-a)
+ half=abs(b-a)/2
+ mid=(a+b)/2
+ t=s.child(*xy(mid),u)
+ def region(points):return affine(S.Polygon(points),mid,u)
+ driveway=paths['w304987983']
+ assert 5.3<half<5.6 and crossing.intersects(driveway)
+ # Taper back to the through road. Two reveals in the closed garage
+ # facade flank the centre pier about 1 m east of the crossing midpoint.
+ drive=region([(-half,1.38),(-half,-1.32),(-4.34,-2.59),(-3.94,-3.67),
+               (-4.28,-4.62),(-6.38,-6.51),(-6.38,-8.45),(7.74,-8.45),
+               (7.74,-6.10),(6.64,-5.30),(5.77,-4.31),(half,-2.93),(half,1.27)])
+ face(drive,.103,'686a68','Asphalt')
+ # Bring both sidewalks out to the edge of the asphalt. Keep the
+ # original western corner paving and meet it at the end of the bend.
+ west=substring(paths['w1416775259'],paths['w1416775259'].length-30.7,paths['w1416775259'].length)
+ east=transform(east_sidewalk(transform(paths['w1416775261']).coords),False)
+ walk=S.union_all([sweep(west,2.37),sweep(east,2.37),
+     affine(S.box(-half-2,-1.31,-half+.05,1.23),mid,u),
+     affine(S.box(half-.05,-1.31,half+2,1.23),mid,u)]).difference(drive)
+ face(walk,.136,'cfc9ba')
+ for line in (west,east):
+  for j in range(1,int(line.length/2.26)):
+   d=j*2.26
+   p=complex(*line.interpolate(d).coords[0])
+   v=complex(*line.interpolate(d+.04).coords[0])-p
+   if abs(v)<.01 or abs(p-mid)<6.6:continue
+   v/=abs(v)
+   s.box('Garage walk joint',*xy(p),.125,.022,2.28,.018,'a59e90',axis=v,CastShadow=False)
+ for j in range(12):
+  x=(j-5.5)*(2*half-.45)/12
+  t.box('Garage zebra',x,0,.102,.417,2.36,.019,'e5e0d2','SmoothPlastic',CastShadow=False)
+ for side in [-1,1]:
+  x=side*(half+.384)
+  t.box('Drive warning strip',x,0,.129,.591,2.269,.034,'a95943','Pavement')
+  for i in range(4):
+   for j in range(15):
+    t.cylinder('Drive stud',x+(i-1.5)*.132,(j-7)*.149,.159,.074,.018,'cb7755','Concrete')
+ # Paint ends short of the crossing. Keep the pedestrian corridor free.
+ for offset in (-.077,.077):
+  t.box('Garage divider',.92+offset,-4.01,.102,.096,4.86,.018,'e9bc55','SmoothPlastic',CastShadow=False)
+ for pts in [[(-half,-1.32),(-4.34,-2.59),(-3.94,-3.67),(-4.28,-4.62),(-6.38,-6.51)],
+             [(half,-1.32),(half,-2.93),(5.77,-4.31),(6.64,-5.30),(7.74,-6.10)]]:
+  line=S.LineString(pts)
+  wall(t,line,.35,.064,'968e80','Drive gutter',.062)
+  wall(t,line,.157,.148,yellow,'Drive return',.083)
+
 def paving(s,paths,fill,layer):
  def face(p,z,c,m='Concrete'):
   p=S.set_precision(p,.002).simplify(.019)
@@ -113,6 +166,7 @@ def paving(s,paths,fill,layer):
    if p.imag>42.44:continue
    seg=S.LineString([xy(p-u*1.239j),xy(p+u*1.239j)])
    wall(s,seg.intersection(pathsides).difference(relief),.022,.018,'9e9687','Saw cut',.112)
+ garage_approach(s,paths,face)
  service(s,asphalt)
  return pathsides,asphalt
 

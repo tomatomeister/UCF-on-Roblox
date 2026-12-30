@@ -10,6 +10,8 @@ for node,offset in (mensa_walk.walk | mensa_walk.outside).items():
  if node in xy:
   p=mensa_walk.E+mensa_walk.A*offset
   xy[node]=(p.real,p.imag)
+for node,p in mensa_walk.east_walk.items():
+ xy[node]=(p.real,p.imag)
 # The west Cypress Dome area polygon also appears as a pedestrian loop.
 # Its edge runs along the railing, with both plaza approaches meeting the
 # arch piers. Keep its five outside vertices on the usable part of the
@@ -47,6 +49,13 @@ for n in list(adj):
  for m in list(adj[n]):
   if not boundary.covers(Point(xy[n])) or blocked.intersects(s.LineString([xy[n],xy[m]])):
    adj[n].discard(m);adj[m].discard(n)
+# The south return walk and the west lobby steps meet on one paved
+# landing in the Union aerial. Join the two outer walk nodes clear of
+# the brick jamb and the rails, before regular edge subdivision.
+a,b=3420036610,14212981850
+assert adj[a] and adj[b] and not blocked.intersects(s.LineString([xy[a],xy[b]]))
+adj[a].add(b)
+adj[b].add(a)
 index=-10
 for n in list(adj):
  for m in list(adj[n]):
@@ -169,7 +178,7 @@ safeCoords=s.points([xy[n] for n in safe])
 # point for teleport and camera framing. Restrict choices to public entries.
 approach_doors={
  'a315870026':[('East Plaza entrance',(328.47,523.41))],
- 'a308490528':[('North terrace',(-25.18,25.59)),('West lobby',(-74.59,30.84))],
+ 'a308490528':[('North terrace',(-25.18,25.59)),('West lobby',(-74.59,30.84)),('Southwest entrance',(-105.13,-25.39))],
  'a308490448':[('West terrace',(-229.75,31.33))],
  'a308490548':[('Pond entrance',(-160.21,-208.89))]
 }
@@ -271,6 +280,9 @@ for k in '132 137 50 135 memorymall 40 91 95 52 2 360 1 88'.split():
 for name,i,g in sorted((t['name'],i,g) for i,(t,g) in B.items() if t.get('name') and C.covers(g.centroid) and i not in [r[2] for r in audit] and g.area>220 and t.get('building')!='roof'):
  focus=[p for n,p,t in doors if g.boundary.distance(p)<1.2]
  goal=safe[(s.distance(s.MultiPoint(focus) if focus else g,safeCoords)+.04*s.distance(g.centroid,safeCoords)).argmin()]
+ # The recovered Garage E sidewalk ends 24 m short of Wayne Densch.
+ # Do not present the dead end as an arrival at the sports center.
+ if i=='a315870044' and g.distance(Point(xy[goal]))>12:continue
  if i==washington.key:
   # Approach the mural from the paved plaza rather than the service side.
   q=washington.world(92.3+7.4j)

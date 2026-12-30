@@ -417,6 +417,54 @@ def bench(t):
   t.box('Bench support',dx,0,.476,.081,.568,.073,ink,'Metal')
  t.box('Terrace bench',0,0,.457,2.125,.527,.135,ink,'Metal',solid=True,cls='Seat',Transparency=1)
 
+def west_landing(s,areas,shell,beds,apron,face):
+ # West entrance, the return around the triangular planter, and three
+ # Pegasus Circle approaches. Survey lines in references/student-union.json.
+ lawn=local(areas['a1659877540'][1])
+ def strip(points,width):return S.LineString(points).buffer(width/2,cap_style='flat',join_style='round',quad_segs=4)
+ step=complex(-52.86,-50.76)
+ direction=complex(.75,1.75)
+ axis=direction/abs(direction)
+ door=strip([(-54.34,-54.22),xy(step),(-50.86,-46.08)],4.08)
+ link=S.Polygon([(-53.61,-48.74),(-49.02,-46.42),(-46.86,-46.49),
+                 (-42.82,-48.47),(-42.99,-51.60),(-49.63,-51.34),(-52.44,-52.14)])
+ ramp=strip([(-46.43,-48.5),(-31.95,-48.35),(-31.6,-54.43),(-43.45,-50.73),(-45.78,-56.69)],2.12)
+ south=strip([(-19.14,-63.04),(-16.01,-45.77)],3.86)
+ zone=S.union_all([door,link,ramp,south]).difference(S.union_all([shell.buffer(.035),beds,lawn,apron]))
+ # Match the two-tone running border on the main forecourt. The inner
+ # sloping walk follows the long south edge of the raised garden.
+ trim=S.union_all([g.boundary.buffer(.157,join_style='mitre') for g in (door,south,ramp)])
+ face('West landing',zone.difference(trim),.131,'cbbba7','Herringbone','e7d4be',2.197,pi/4)
+ face('West course',zone.intersection(trim),.133,'a9816b','Pavers','b5927c',1.803)
+ # Mapped steps w1562070191. Short, rounded handrail returns clear of
+ # the link from the garden and the automatic entrance.
+ t=s.child(*xy(step),-1j*axis)
+ for j in range(4):
+  z=.137+.031*j
+  t.box('West tread',0,.235+.47*j,.116,3.82,.478,z-.116,'d6cdbc')
+  t.box('West nosing',0,.032+.47*j,z-.009,3.82,.056,.021,'938675','Pavement')
+ for sign_ in (-1,1):
+  x=sign_*1.79
+  for y in (0,.94,1.88):
+   t.cylinder('West rail base',x,y,.13,.148,.118,'767570')
+   t.cylinder('West upright',x,y,.185,.053,.88+y*.062,steel)
+  for h in (.69,1.057):
+   t.rod('West step rail',(x,-.208,h),(x,2.096,h+.143),.055,steel)
+   for y,z in ((-.208,h),(2.096,h+.143)):
+    t.rod('West rail end',(x,y,z),(x,y,z-.122),.055,steel)
+ # Photo-fit the low edging around the slanted return. No rail across
+ # either end of the switchback or across the door approach.
+ inner=max(S.get_parts(local(areas['a1659860840'][1])),key=lambda g:g.area)
+ for a,b in zip(inner.exterior.coords,list(inner.exterior.coords)[1:]):
+  if abs(complex(*b)-complex(*a))<1:continue
+  wall(s,'Garden cheek',complex(*a),complex(*b),.169,.232,'ae7965','Brick',.198,False)
+  wall(s,'Garden coping',complex(*a),complex(*b),.401,.07,'d3c5ac','Concrete',.239,False)
+ # The aerial shows a row of palms along the lawn between the walks
+ # and the circle. Do not place trunks inside the pedestrian paths.
+ for i,(x,y,h,w) in enumerate([(-39.63,-54.61,5.7,3.6),(-31.33,-57.15,6.64,4.14),(-22.96,-56.55,5.22,3.73)]):
+  assert lawn.buffer(-.4).covers(S.Point(x,y))
+  florida.plant(s,x,y,h,w,'Fan',52642+i)
+
 def pave(s,fill,areas,timber):
  layer=Overlay(s)
  shell=local(areas[key][1])
@@ -438,6 +486,7 @@ def pave(s,fill,areas,timber):
   assert r.area>.1 and r.is_valid
   floor(s,fill,r,z,.059,c,'Pavement',name,True,.016)
   layer.add(name,r,z+.011,kind,scale,tone,axis)
+ west_landing(s,areas,shell,bl,apron,face)
  face('Union plaza',front,.119,'cbb7a0','Herringbone','ebdbc8',2.197,pi/4)
  face('Library walk border',band,.127,'ad8c75','Pavers','b0907d',1.803)
  face('North terrace',north.difference(timber),.122,'b9937e','Pavers','c78f77',2.593,-.423)

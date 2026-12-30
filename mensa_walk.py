@@ -45,3 +45,15 @@ def bend(road):
  arc=[-4.35+5.78j,-4.853+4.44j,-5.083+3.1j,-5.169+1.249j,-5.14-.034j,-4.927-1.382j,
       -4.474-2.618j,-3.736-3.657j,-2.802-4.365j,-1.634-4.829j,-.274-4.981j,1.04-5.012j,5.29-4.991j,10.56-5.061j]
  return LineString([*pts[:9],*rel(arc),*pts[13:]])
+
+# The last two bends in w1416775261 run through the southeast stairwell.
+# Keep a full sidewalk width outside its south face, then rejoin the trace.
+east_walk={
+ 13019259865:484.882+469.837j,
+ 13019259866:489.996+469.557j,
+ 13019259867:490.421+466.567j,
+ 1701655488:503.055+466.593j,
+ 13019259869:506.54+468.032j,
+}
+def east_sidewalk(points):
+ return LineString([points[0],*map(xy,east_walk.values()),points[-1]])
