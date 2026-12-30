@@ -430,17 +430,23 @@ def quiet_pod(s,x,y):
   seat(q,0,1.424,-1,'6a4151')
   q.cylinder('Power outlet',0,.437,.786,.138,.025,'36333a')
 
-def studio_portal(t,x,y,label,width=1.76):
+def studio_portal(t,x,y,label,width=1.76,fold=False):
  # Open leaves are parked against the jamb. These are public model
  # spaces, with no booking system or simulated recording function.
  t.box('Studio portal',x,y,2.462,width+.065,.164,.985,'c6b196',solid=True)
  for d in (-1,1):
   t.box('Studio jamb',x+d*width/2,y,.023,.087,.187,2.477,'4f5152','Metal')
  t.box('Studio threshold',x,y,.021,width,.186,.031,'929594','Metal')
+ # In the instruction and immersion rooms the leaf has to fold flat
+ # to clear the chair bank and the presenter's console.
+ if fold:
+  t=t.child(x-width/2,y+.153,1j)
+  kit.sign(t.child(0,-width/2,-1j),label,0,-.296,2.563,min(3.822,width+1.729))
+  x,y=width/2,0
  t.box('Studio leaf',x-width/2,y+.542,.04,.086,1.091,2.314,'947450','Wood')
  t.box('Door lite',x-width/2,y+.631,1.125,.105,.261,.982,'536665','Glass')
  t.box('Door pull',x-width/2+.096,y+.992,1.008,.161,.052,.076,'a9a9a1','Metal')
- kit.sign(t,label,x,y-.143,2.563,min(3.822,width+1.729))
+ if not fold:kit.sign(t,label,x,y-.143,2.563,min(3.822,width+1.729))
 
 def camera_stand(t,x,y,angle):
  q=t.child(x,y,polar(angle))
@@ -472,24 +478,52 @@ def podcast(s):
  wall(t,(-.181,6.604),(2.258,6.604))
  wall(t,(4.018,6.604),(5.763,6.604))
  studio_portal(t,3.138,6.604,'HITT MAKER',1.76)
+ t.box('Control lining',2.76,.092,.049,5.718,.028,3.18,'1c3040','Fabric')
  t.box('Podcast carpet',2.786,3.294,.014,5.822,6.467,.023,'535763','Fabric')
- for i in range(7):
-  for j in range(2):
-   t.box('Acoustic panel',.361+i*.8,.114,1.057+j*.881,.722,.098,.783,
-         ('4d555e','735045','65707c','424a55')[(i+j)%4],'Fabric')
- t.box('Podcast table',2.726,3.326,.716,2.177,1.314,.064,'b4895f','Wood',solid=True)
+ # The recording suite has berry-coloured barrel chairs, daylight-blue
+ # perimeter lighting and a pale racetrack table. HMPS-recording-studio-01.
+ for x in (.091,5.49):
+  t.box('Studio lining',x,4.052,.093,.074,4.746,3.114,'243746','Fabric')
+  strip=t.box('Blue cove',x,4.052,3.135,.126,4.746,.081,'5bd9ff','Neon')
+  kit.glow(strip,.78,11)
+  strip['Children'][0]['Properties']['Color']=[.27,.71,1]
+ t.box('Recording soffit',2.78,4.085,3.251,5.709,4.819,.085,'233b50','Metal')
+ t.box('Podcast table',2.726,3.326,.716,1.421,1.143,.064,'cb8c46','Wood',solid=True)
  for d in (-1,1):
-  t.box('Table frame',2.726+d*.856,3.326,.022,.102,1.225,.699,steel,'Metal')
+  t.cylinder('Rounded table end',2.726+d*.71,3.326,.717,1.143,.062,'cb8c46','Wood',solid=True)
+  t.box('Table frame',2.726+d*.76,3.326,.022,.102,1.048,.699,ink,'Metal')
   for k in (-1,1):
    x=2.726+k*.548
-   seat(t,x,3.326+d*.991,-d,'444c55',True)
-   microphone(t,x,3.326-d*.266,d)
- for x,y,angle in [(.586,2.484,-1.18),(4.947,2.426,1.152),(2.654,.774,0)]:
+   a=t.child(x,3.326+d*.991,-d)
+   a.box('Recording chair',0,0,.421,.536,.491,.074,'a43b53','Fabric',solid=True,cls='Seat')
+   a.cylinder('Barrel base',0,0,.034,.598,.399,'70263c','Fabric')
+   a.ring('Upholstered back',0,0,.397,.287,.107,.442,'9c3449','Fabric',n=7,start=-3.43,end=.292)
+   a.cylinder('Table mic foot',0,.697,.781,.155,.029,'212129')
+   a.cylinder('Table mic stem',0,.697,.804,.026,.271,ink)
+   a.rod('Table microphone',(0,.597,1.12),(0,.774,1.043),.081,'2a2930')
+   a.rod('Mic capsule',(0,.561,1.136),(0,.61,1.114),.093,'23212a','Fabric')
+ for x,y,angle in [(.806,2.484,-1.18),(4.887,2.426,1.152),(2.654,1.955,0)]:
   camera_stand(t,x,y,angle)
- # Interview corner beside the listening position.
+ # Screen flanked by two low shelving towers and luminous shelves.
+ media=t.child(5.37,4.519,1j)
+ screen(media,0,0,1.351,1.63)
+ for j in range(3):
+  for k in range(4):
+   media.box('Multiview',-.576+k*.385,.078,1.425+.274*j,.366,.021,.25,
+             ('495576','44385b','287393','9a514b')[(k+j*3)%4],'SmoothPlastic')
+ for side in (-1,1):
+  x=side*1.363
+  for d in (-1,1):media.box('Case side',x+d*.322,.171,.115,.053,.372,1.857,'303341')
+  for j in range(4):
+   media.box('Case shelf',x,.171,.117+j*.605,.675,.375,.05,ink)
+   if j:media.box('Shelf wash',x,.053,.079+j*.605,.605,.033,.029,'ad48ce' if j==1 else '4b92ea','Neon')
  for x in (.758,1.632):
-  kit.club(t,x,5.565,-1,'825341',name='Interview chair',seat=True)
+  kit.club(t,x,5.565,-1,'562f49',name='Interview chair',seat=True)
  kit.bistro(t,1.202,4.839,.317,.513)
+ for i in range(5):
+  x,y,z=1.213+.337*cos(i*2.51),4.868+.337*sin(i*2.51),1.981+.146*(i%4)
+  t.cylinder('Pendant drop',x,y,z,.016,3.25-z,ink)
+  t.ball('Opal lamp',x,y,z,.133,.133,.207,'ffeac8','Neon')
  # Paired booth fronts face the interior access aisle.
  for j in range(2):
   a=s.child(-22.392,54.511+j*2.618,-1j)
@@ -499,30 +533,74 @@ def podcast(s):
   wall(a,(-1.256,0),(-.745,0))
   wall(a,(.745,0),(1.256,0))
   studio_portal(a,0,0,'SOUND BOOTH '+str(j+1),1.49)
-  a.box('Booth desk',0,1.945,.732,2.281,.547,.058,'c4ab91','Wood',solid=True)
-  for x in (-.611,.611):
-   seat(a,x,1.284,1,'465563')
-   microphone(a,x,1.872,-1)
-  a.box('Booth webcam',0,2.15,1.433,.195,.099,.108,'242731')
- # The control desk faces the podcast table across the monitoring glass.
- t.box('Control glazing',2.779,1.6,1.019,5.784,.074,.903,'95b0b5','Glass',Transparency=.68)
- t.box('Glass rail',2.779,1.593,1.921,5.772,.122,.065,'5d6269','Metal')
- # Headphones hang from the four microphone positions.
+  # One operator and two articulated arms in each recording booth.
+  for side in (-1,1):
+   a.box('Booth side',side*1.16,1.146,.031,.045,2.116,3.169,'204061','Fabric')
+   a.box('Sound absorption',side*1.116,1.169,1.123,.048,2.062,1.939,'3b3c47','Fabric')
+  a.box('Acoustic lining',0,2.217,.031,2.327,.043,3.169,'224061','Fabric')
+  a.box('Absorber',0,2.167,1.108,2.281,.057,1.972,'363942','Fabric')
+  a.box('Booth desk',0,1.866,.732,2.173,.642,.058,'e2dfdb','SmoothPlastic',solid=True)
+  for side in (-1,1):
+   x=side*.947
+   a.box('Desk end',x,1.863,.038,.052,.574,.711,ink,'Metal')
+   microphone(a,x,2.016,polar(side*2.299))
+  seat(a,.22,1.219,1,ink,True)
+  a.box('Booth webcam',0,2.065,1.433,.145,.099,.081,'242731')
+  a.box('Recording monitor',0,2.046,.909,.569,.072,.401,ink)
+  a.box('Booth keys',0,1.718,.794,.448,.173,.033,'353848')
+  a.box('Booth mixer',-.534,1.834,.791,.437,.32,.089,'484652')
+  for k in range(14):
+   def rim(j):return .159*cos(pi*j/7),2.036,1.667+.159*sin(pi*j/7)
+   a.rod('Ring light',rim(k),rim(k+1),.027,'fff2de','Neon')
+ # Control-room side of the observation glass. Keep the east end open.
+ wall(t,(-.181,1.614),(4.123,1.614),h=1.016,finish='1d3449')
+ wall(t,(-.181,1.614),(4.123,1.614),z=2.39,h=1.061,finish='1d3449')
+ t.box('Control glazing',1.977,1.614,1.018,4.294,.066,1.372,'85a6ae','Glass',Transparency=.77)
+ for x in (-.084,1.98,4.062):
+  t.box('Control mullion',x,1.615,.947,.077,.118,1.466,ink,'Metal')
+ q=t.child(2.266,1.055)
+ q.box('Control desk',0,0,.726,2.412,.82,.055,'d8d7ce','SmoothPlastic',solid=True)
+ for x in (-1.072,1.072):q.box('Desk end',x,0,.041,.067,.756,.698,'393939','Metal')
+ seat(q,0,-.644,1,ink,True)
+ for j in (-1,0,1):
+  u=q.child(.659*j,.21-.067*abs(j),-.211*j*1j+1)
+  u.cylinder('Screen post',0,.035,.785,.056,.264,ink)
+  u.box('Control display',0,0,.893,.661,.066,.409,ink)
+  u.box('Display face',0,-.043,.922,.612,.022,.354,['346083','856679','47839f'][j],'SmoothPlastic')
+  u.box('Transport strip',0,-.06,.941,.604,.017,.046,'253147')
+ q.box('Control keys',-.208,-.263,.787,.441,.159,.033,'eae6dd')
+ q.box('Audio console',.593,-.205,.788,.695,.325,.097,'363842','Metal')
+ for i in range(10):
+  x=.321+.06*i
+  q.box('Fader',x,-.215,.884,.026,.207,.015,'929694')
+  q.box('Fader cap',x,-.297+.033*(i%5),.899,.039,.033,.027,'ddddda')
+  q.box('Meter',x,-.091,.884,.026,.037,.019,'70c4b0' if i%3 else 'efa24c','Neon')
+
+def teaching_station(t):
+ # Compact presenter workstation visible at the open end of the
+ # immersion studio. Keep the display low enough to see the projection.
+ t.box('Presenter desk',0,0,.728,1.354,.71,.059,'bcb6a5','SmoothPlastic',solid=True)
+ t.box('Console panel',0,.303,.057,1.311,.058,.704,'444240','Metal')
  for d in (-1,1):
-  for k in (-1,1):
-   q=t.child(2.726+k*.528,3.326+d*.534,d)
-   q.rod('Headphone band',(-.102,0,.867),(.102,0,.867),.034,ink)
-   for side in (-1,1):
-    q.box('Headphone pad',.11*side,0,.787,.084,.143,.101,'292b31','Fabric')
- wall(t,(-.181,1.614),(5.763,1.614),z=1.928,h=1.522)
- t.box('Monitor shelf',2.766,1.52,.732,2.572,.413,.056,'5c5351','Wood')
- for x in (2.156,3.363):
-  t.box('Control display',x,1.511,1.027,.728,.102,.462,ink)
-  t.box('Display face',x,1.571,1.074,.659,.016,.371,'2e4458','Glass')
- t.box('Audio console',2.768,1.489,.791,.914,.382,.134,'494950','Metal')
- for i in range(12):
-  t.box('Fader',2.362+.074*i,1.48,.926,.026,.208,.015,'a9aba9')
-  t.box('Fader cap',2.362+.074*i,1.394+.034*(i%5),.944,.046,.037,.027,'ddddda')
+  t.box('Console side',d*.622,0,.052,.061,.627,.682,'494749','Metal')
+  t.box('Console foot',d*.622,0,.023,.087,.683,.06,'252528','Metal')
+ t.box('Lectern riser',-.476,.194,.779,.36,.079,.539,'484442','Metal')
+ t.box('Lectern slope',-.472,.147,1.293,.465,.466,.055,'242329','SmoothPlastic')
+ t.box('Presenter base',.197,.142,.787,.321,.233,.033,ink,'Metal')
+ t.cylinder('Presenter post',.197,.163,.8,.053,.36,steel)
+ t.box('Console display',.197,.116,.943,.665,.061,.411,'252632')
+ t.box('Preview screen',.197,.083,.966,.636,.017,.358,'28304c','SmoothPlastic')
+ t.box('Preview window',.052,.069,1.124,.29,.018,.164,'66547a','Neon')
+ for j in range(5):
+  t.box('Timeline',.195,.068,1.083-.021*j,.517-.043*(j%3),.017,.015,'8392ad' if j!=2 else 'd39560','SmoothPlastic')
+ t.box('Console keyboard',.129,-.132,.787,.456,.177,.033,'29282e')
+ t.ball('Console mouse',.488,-.129,.806,.076,.118,.051,'232227','SmoothPlastic')
+ t.cylinder('Microphone foot',-.244,.058,.787,.093,.028,ink)
+ t.rod('Gooseneck',(-.244,.058,.805),(-.244,.058,1.158),.018,ink)
+ t.rod('Gooseneck',(-.244,.058,1.158),(-.244,-.055,1.213),.023,ink)
+ t.rod('Mic',(-.244,-.055,1.213),(-.244,-.146,1.248),.045,ink)
+ t.box('Touch panel',-.471,-.048,.796,.311,.041,.165,ink)
+ t.box('Touch preview',-.471,-.077,.809,.286,.018,.136,'46719b','Neon')
 
 def studio_row(s):
  # The three rooms follow the angled exterior in lib4, with a common
@@ -534,43 +612,79 @@ def studio_row(s):
  for x in limits:wall(r,(x,0),(x,depth))
  wall(r,(0,depth),(limits[-1],depth))
  for left,right,label in zip(limits,limits[1:],('431   /   PRODUCTION','429   /   INSTRUCTION','427   /   IMMERSION')):
-  x=(left+right)/2
-  door=x if left!=limits[1] else left+1.016
+  x=door=(left+right)/2
   wall(r,(left,0),(door-.852,0))
   wall(r,(door+.852,0),(right,0))
-  studio_portal(r,door,0,label,1.704)
+  studio_portal(r,door,0,label,1.704,True)
   r.box('Studio flooring',x,depth/2,.018,right-left-.152,depth-.142,.027,'55575b','Fabric')
-  kit.glow(r.box('Studio light',x,2.451,3.243,1.854,.457,.053,'fff7ee','Neon'),.737,18)
+  if left!=limits[2]:kit.glow(r.box('Studio light',x,2.451,3.243,1.854,.457,.053,'fff7ee','Neon'),.737,18)
  # Studio 431: six interchangeable rolls on the back wall and light stands.
  p=r.child(2.109,0)
- for j,c in enumerate(['edece7','babbb6','36393e','638049','444e7c','9a6553']):
-  p.rod('Backdrop roll',(-1.687,4.513+.139*j,2.831),(1.687,4.513+.139*j,2.831),.117,c,'Fabric')
- p.box('Backdrop',0,4.495,.077,3.414,.062,2.723,'deded9','Fabric')
- p.box('Sweep',0,3.817,.037,3.414,1.388,.04,'deded9','Fabric')
- camera_stand(p,0,1.386,0)
+ # UCF's production photo shows two banks of background paper, the
+ # yellow sweep in use, a red side flag and posing stools on casters.
+ p.box('Backdrop wall',0,5.418,.041,4,.055,3.211,'1e3241','Fabric')
+ p.box('Production soffit',0,2.745,3.311,4.009,5.26,.061,'21252a','Metal')
+ for d in (-1,1):p.box('Studio lining',d*2.006,2.739,.061,.046,5.289,3.224,'213746','Fabric')
+ for i,c in enumerate(('f4c335','ae403f','545467','c6cbcb','426084','edece5')):
+  x=.827 if i<3 else -.986
+  y=4.98+.142*(i%3)
+  p.rod('Backdrop roll',(x-.924,y,2.83),(x+.924,y,2.83),.13,c,'Fabric')
+ p.box('Backdrop',.827,4.982,.405,1.857,.041,2.421,'edba2e','Fabric')
+ p.box('Gray drop',-.986,5.023,1.045,1.655,.036,1.771,'a9a69b','Fabric')
+ p.box('Studio flag',-1.931,3.689,.102,.054,1.453,2.477,'7a383b','Fabric')
+ # Tangent strips keep the seamless paper curved down onto the floor.
+ for j in range(6):
+  def point(k):
+   a=k*pi/12
+   return .827,4.62+.362*cos(a),.425-.362*sin(a)
+  p.rod('Paper cove',point(j),point(j+1),.032,'efbd35','Fabric',False,1.857)
+ p.box('Sweep',.827,3.945,.048,1.857,1.352,.032,'f4c340','Fabric')
+ for x,y,z in ((.79,3.94,.083),(-.673,2.069,.046)):
+  stool=p.child(x,y,z=z)
+  stool.cylinder('Posing stool',0,0,.57,.363,.065,'23242a','SmoothPlastic')
+  stool.box('Posing seat',0,0,.57,.313,.313,.068,ink,solid=True,cls='Seat',Transparency=1)
+  stool.cylinder('Stool piston',0,0,.068,.057,.517,ink)
+  for j in range(5):
+   v=.236*polar(j*1.256637)
+   stool.rod('Stool foot',(0,0,.122),(*xy(v),.041),.045,ink)
+ camera_stand(p,.386,1.443,0)
  for d in (-1,1):
-  q=p.child(1.638*d,2.366,polar(d*.669))
+  q=p.child(1.638*d,2.516,polar(d*.669))
   q.cylinder('Light stand',0,0,.061,.056,1.858,ink)
   q.cylinder('Foot',0,0,.026,.492,.064,ink)
   q.box('Softbox',0,0,1.707,.737,.32,.771,'29282a','Fabric')
   q.box('Diffusion',0,.164,1.743,.663,.039,.691,'fcf8e6','Fabric')
- # 429 has 24 places. Split the furniture into six mobile tables.
- for y in (1.052,2.771,4.483):
-  for x in (6.642,8.503):
-   t=r.child(x,y)
-   t.box('Instruction surface',0,0,.724,1.713,.631,.055,'d3d4cf','SmoothPlastic',solid=True)
+ # 429: white mobile tables near the walls, 24 pale chairs, multiple
+ # flat panels and an central aisle.
+ r.box('Teaching soffit',6.958,2.767,3.309,5.301,5.344,.059,'345175','Metal')
+ for side in (-1,1):
+  for j in range(3):
+   y=.944+1.817*j
+   t=r.child(6.958+side*1.509,y,1j)
+   t.box('Instruction surface',0,0,.724,1.457,.788,.055,'e5e5e2','SmoothPlastic',solid=True)
    for d in (-1,1):
-    t.box('Trestle',d*.73,0,.03,.064,.542,.687,'646970','Metal')
-    for k in (-1,1):seat(t,d*.403,k*.575,-k,'476778')
- screen(r,7.063,5.371,1.022,2.638,-1,True)
+    t.box('Trestle',d*.591,0,.03,.058,.645,.687,'7c8080','Metal')
+    for k in (-1,1):seat(t,d*.379,k*.703,-k,'d2d3d2')
+   if j!=1:screen(r,6.958+side*2.597,y,1.483,1.367,1j*side)
+ screen(r,6.959,5.375,1.328,1.759,-1)
  # Three projection walls, open viewing direction and a presentation camera.
  q=r.child(11.805,0)
  for side in (-1,1):
-  q.box('Projection wing',side*1.94,2.839,.24,.071,4.917,2.739,'d3d8dc','SmoothPlastic')
+  q.box('Projection left' if side<0 else 'Projection right',side*1.94,2.839,.24,.071,4.917,2.739,'d3d8dc','SmoothPlastic')
   q.box('Screen trim',side*1.894,2.839,.089,.072,4.911,.152,'33383e')
   q.box('Speaker',side*1.671,4.997,2.821,.261,.232,.461,'2b3036')
-  for y in (2.457,3.812):
-   seat(q,side*.817,y,1,'465565')
+  q.box('Projection batten',side*1.566,2.796,3.103,.065,4.884,.075,ink,'Metal')
+  for y in (1.285,3.872):
+   q.cylinder('Track mount',side*1.566,y,2.965,.047,.155,ink)
+   q.box('Tracking camera',side*1.566,y,2.865,.18,.164,.144,'1e2024')
+ # UCF's DEC immersion photo shows an open viewing floor, a presenter
+ # station, patterned carpet and dark overhead rigging.
+ q.box('Immersion carpet',0,2.784,.045,3.784,5.121,.019,'4b414d','Fabric')
+ q.box('Rig soffit',0,2.763,3.319,3.861,5.357,.057,'25232a','Metal')
+ for y in (.85,2.28,3.79,5.089):
+  q.box('Rig rail',0,y,3.175,3.827,.059,.071,'16161b','Metal')
+ teaching_station(q.child(-1.124,1.547))
+ seat(q,-1.116,.81,1,ink,True)
  q.box('Projection wall',0,5.389,.235,3.832,.077,2.747,'d3d8dc')
  q.box('Black base',0,5.344,.059,3.811,.056,.182,'34363b')
  for x in (-1.342,0,1.342):
@@ -738,8 +852,13 @@ def instruction(s):
     r=t.child(*xy(.81*a),a*1j)
     r.box('Training desk',0,0,.722,1.222,.618,.077,'deded9','SmoothPlastic',solid=True)
     for d in [-1,1]:r.cylinder('Desk support',d*.471,0,.036,.054,.689,'909389')
-    chair(r,0,-.702,1,'70976a' if j%2 else '468897','Instruction seat')
- screen(s,4.389,85.109,1.14,2.297)
+    chair(r,0,-.702,1,'a2b955' if j%2 else '4793a0','Instruction seat',True)
+ # The paired screens, instructor desk and the blue structural pier
+ # follow UCF Libraries' LIB170.2 teaching room photograph.
+ for x in (1.96,6.86):screen(s,x,85.109,1.14,1.69)
+ screen(s.child(10.108,92.235,1j),0,0,1.1,1.826)
+ teaching_station(s.child(9.375,93.545,1))
+ chair(s,9.375,92.85,1,'393e41','Instructor seat',True)
  s.box('Teaching carpet',4.675,89.76,.003,10.756,9.42,.027,'786e69','SmoothPlastic')
  pier(s,4.412,89.602)
  wall(s,(13.261,91.588),(13.261,99.196),glass=True)
@@ -753,10 +872,21 @@ def instruction(s):
  s.box('Projector',18.241,98.16,2.783,.556,.527,.158,'d6d6cd','SmoothPlastic')
  s.rod('Projector lens',(18.372,98.405,2.852),(18.372,98.461,2.852),.101,'444744')
  s.box('Computer classroom carpet',18.181,96.686,.013,9.51,9.784,.036,'5b5356','Fabric')
+ # LIB175.2. The pier previously pinched the western bank off from
+ # the glass aisle. Leave a full cross aisle behind each bank of screens.
+ w=s.child(18.048,91.723)
+ w.cylinder('Clock bezel',0,0,2.326,.041,.065,ink)
+ w.rod('Clock case',(0,-.034,2.418),(0,.042,2.418),.419,'504a47')
+ w.rod('Clock face',(0,.045,2.418),(0,.066,2.418),.38,'eeede5')
+ for x,z in ((.099,2.482),(-.024,2.568)):
+  w.rod('Clock hand',(0,.079,2.418),(x,.079,z),.018,'312b28')
  for j in range(5):
-  for x in (15.913,20.304):
-   t=s.child(x,93.027+j*1.512)
-   t.box('Computer row',0,0,.763,3.424,.64,.064,'e5e4df','SmoothPlastic',solid=True)
+  for bank,x in enumerate((16.15,20.492)):
+   t=s.child(x,93.36+j*1.888)
+   for dx in (-.859,.859):
+    t.box('Desk modesty panel',dx,.237,.344,1.619,.043,.424,'cfcbc9','SmoothPlastic')
+    t.box('Cable tray',dx,.233,.709,1.58,.124,.081,'4b494b','Metal')
+   t.box('Computer row',0,0,.763,3.424,.574,.064,'e5e4df','SmoothPlastic',solid=True)
    for d in (-1,1):t.box('Table trestle',d*1.519,0,.023,.072,.555,.761,'5b5d5e','Metal')
    for i in range(4):
     a=t.child((i-1.5)*.829,0)
@@ -764,7 +894,10 @@ def instruction(s):
     a.box('Teaching display',0,.127,1.047,.657,.079,.389,'292c2c')
     a.box('Display face',0,.086,1.066,.613,.025,.343,'273645','Glass')
     a.box('Keyboard',0,-.137,.829,.395,.174,.038,ink)
-    chair(a,0,-.602,1,ink,'Instruction 175 seat',True)
+    a.ball('Lab mouse',.273,-.128,.848,.074,.111,.048,'252729','SmoothPlastic')
+    a.box('Monitor bracket',0,.203,.94,.147,.066,.241,'272728','Metal')
+    a.rod('Display cable',(0,.239,1.009),(.133,.29,.833),.021,'29292a')
+    chair(a,0,-.544,1,'9fb74d' if (bank+i+j)%3==1 else '5197a4','Instruction 175 seat',True)
  for x in (4.466,18.239):
   y=89.784 if x<9 else 96.593
   line_lights(s,x,y,9.462,9.62,3.254)

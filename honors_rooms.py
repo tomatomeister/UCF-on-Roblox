@@ -402,7 +402,7 @@ def administration(s):
  wall(t,12.221+3.892j,12.221+8.095j)
  wall(t,5.85+9.104j,10.44+8.423j)
  closed(t.child(8.715,6.665),0,0)
- for x in (-2.85,2.85):closed(t.child(x,4.001,-1),0,0)
+ # The two chambers beside the passage already have doors at -3.901 and 3.788.
  # Paired offices open off the passage to the southern meeting area.
  for d in (-1,1):
   wall(t,complex(d*2.107,0),complex(d*2.107,-.915))
@@ -416,9 +416,9 @@ def administration(s):
  advising(t)
  # Wall-mounted directory avoids the former freestanding desk across the hall.
  h=t.child(-4.831,7.41,1j)
- h.box('Directory',0,0,1.085,1.724,.101,1.232,'453834','Wood')
- for j,line in enumerate(['BURNETT HONORS COLLEGE','Learning Lab    121','Reading Room    122','Study    126','Classrooms    127 – 131']):
-  h.label('Directory',line,0,-.077,2.014-j*.198,1.474,.12,gold if not j else 'f9f4e2',face='Back')
+ h.box('Directory',0,0,1.013,1.724,.101,1.336,'453834','Wood')
+ for j,line in enumerate(['BURNETT HONORS COLLEGE','Honors Research    107','Learning Lab    121','Reading Room    122','Silent Study    126','Classrooms    127 – 131']):
+  h.label('Directory',line,0,-.077,2.112-j*.196,1.474,.12,gold if not j else 'f9f4e2',face='Back')
  for x,y in [(-4.32,10.992),(5.143,8.046)]:broadleaf(t,x,y,.023,.303,1.478,'ae9276',int(x*11))
 
 def build(put,parts,fill,g):

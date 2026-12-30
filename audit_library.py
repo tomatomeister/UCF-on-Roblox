@@ -66,7 +66,11 @@ def overlaps(objs):
 def study_access(f,main,items):
  # Targets just inside the doors, independent of the fixture generators.
  # The library plan marks staff and archive areas as closed.
- if f==2:
+ if f==1:
+  targets={'170':(9.55,87.631),'175':(14.05,99.67),'175 centre':(18.33,96.71)}
+  workstations=[p for n,p,ch in items if ch and n=='Instruction 175 seat']
+  assert len(workstations)==40 and all(p.distance(main)<.78 for p in workstations)
+ elif f==2:
   targets={'223':(19.8,38.28),'Games':(18.81,24.05),'Art wall':(1.54,26.72),
            '230 frontage':(23.29,29.087),'224 frontage':(14.124,30.531),
            'west tables':(-18.09,25.49),'lift approach':(6.028,38.52)}
@@ -89,9 +93,12 @@ def study_access(f,main,items):
   targets={'450':(5.147,35.01),'470':(1.44,4.943),'gallery':(15.357,96.455),
            'north lifts':(-4.143,83.011),'solarium':(6.115,93.247)}
   # Check through the DEC entrance and the studio doors, not just up to the wall.
-  targets.update({'425':(-14.641,58.379),'427':(-18.81,67.88),'429':(-23.51,63.29),
+  targets.update({'425':(-14.641,58.379),'427':(-18.81,67.88),'429':(-22.34,64.56),
                   '431':(-25.83,61.19),'Hitt Maker':(-16.44,57.26),
                   'Sound booth 1':(-21.85,54.51),'Sound booth 2':(-21.85,57.13)})
+  # Centres of the clear floor in 427 and the rear of the aisle in 429.
+  for label,x in [('429 rear',6.958),('427 floor',11.805)]:
+   targets[label]=(-26.76+(x-4.47)*.70710678,59.134+(x+4.47)*.70710678)
   for n,y in [(493,30.046),(487,20.439),(481,9.786)]:targets[str(n)]=(-24.834,y-1.591)
   for i,n in enumerate((457,459,461,463,465,467,469,471)):
    targets[str(n)]=(-15.132 if i<6 else -16.027,30.65-i*3.815)

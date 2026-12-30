@@ -90,7 +90,7 @@ end
 local palette={
  ["Computer classroom carpet"]=1,["Silent study carpet"]=1,["Study commons carpet"]=1,
  ["Study carpet"]=1,["Conference carpet"]=1,["Fifth floor carpet"]=1,["Carpet tile"]=1,
- ["Solarium carpet"]=1,["Teaching carpet"]=1,["Heather carpet"]=1,
+ ["Solarium carpet"]=1,["Teaching carpet"]=1,["Immersion carpet"]=1,["Podcast carpet"]=1,["Studio flooring"]=1,["Heather carpet"]=1,
  ["Mulberry carpet"]=2,["Reading room aisle"]=2,
 }
 return function(building,preview)

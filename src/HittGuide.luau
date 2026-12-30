@@ -82,8 +82,8 @@ return function(position)
    if along>0 and along<13.912 and depth>0 and depth<5.529 then
     studio=along<4.219 and "Production Studio · 431" or along<9.697 and "Instruction Room · 429" or "Immersion Studio · 427"
    elseif x>=-19.819 and x<=-13.875 and y>=51.277 and y<=57.881 then
-    studio="Hitt Maker Podcast Studio"
-   elseif x< -22.392 and x> -24.714 and y>53.255 and y<58.385 then
+    studio=y<52.891 and "Hitt Maker Control Room" or "Hitt Maker Podcast Studio"
+   elseif x> -22.392 and x< -20.07 and y>53.255 and y<58.385 then
     studio=y<55.82 and "Sound Booth 1" or "Sound Booth 2"
    end
    return label,studio,"Leave through the computer area to return to quiet study and the lifts."
