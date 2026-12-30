@@ -165,6 +165,32 @@ Path("src/Network.luau").write_text("return [=[\n"+"\n".join(net)+"\n]=]")
 stops=[]
 log=[]
 safeCoords=s.points([xy[n] for n in safe])
+# Alternate walking arrivals are existing doorways. Keep the primary visit
+# point for teleport and camera framing. Restrict choices to public entries.
+approach_doors={
+ 'a315870026':[('East Plaza entrance',(328.47,523.41))],
+ 'a308490528':[('North terrace',(-25.18,25.59)),('West lobby',(-74.59,30.84))],
+ 'a308490448':[('West terrace',(-229.75,31.33))],
+ 'a308490548':[('Pond entrance',(-160.21,-208.89))]
+}
+def alternatives(area,frames,inside):
+ result=[]
+ for label,location in approach_doors.get(area,[]):
+  door=min(frames,key=lambda p:math.dist(p,location))
+  assert math.dist(door,location)<.09,(area,label,door)
+  for n in sorted(seen,key=lambda n:math.dist(xy[n],door)):
+   distance=math.dist(xy[n],door)
+   if distance<2:continue
+   if distance>7:raise ValueError((area,label,'No clear approach'))
+   origin=xy[n]
+   end=tuple(a+(b-a)*1.2/distance for a,b in zip(door,origin))
+   line=s.LineString([origin,end])
+   if inside.contains(Point(origin)) or checker.check([line],.54)[0]:continue
+   result.append('{name='+json.dumps(label)+',point='+vec(origin)+',target='+vec(door)+
+                 ',entry=true,ground='+str(round(walk_height(origin)*3.57,3))+',vertex='+str(ids[n])+'}')
+   break
+ return ',approaches={'+','.join(result)+'}' if result else ''
+
 def stop(name,goal,g,area=None,store=None,entry_focus=None):
  p=xy[goal]
  lon,lat=proj.transform(*p,direction="INVERSE")
@@ -187,6 +213,7 @@ def stop(name,goal,g,area=None,store=None,entry_focus=None):
    rings=[list(r.coords)[:-1] for poly in s.get_parts(inside.buffer(-.32)) for r in s.get_rings(poly)]
    assert rings and not inside.buffer(-.32).contains(Point(p)),name
    entry=',entry=true,rings={'+','.join('{'+','.join(map(vec,r))+'}' for r in rings)+'}'
+   entry+=alternatives(area,[(a[0]/3.57,-a[2]/3.57) for a in frames],inside)
  stops.append('{name='+json.dumps(name,ensure_ascii=False)+',point='+vec(p)+',target='+vec(look)+entry+',ground='+str(round(grades.height(*p)*3.57,3))+',elevation='+str(elevation)+',node='+str(ids[goal])+'}')
  log.append([len(stops),name,*p,round(g.distance(Point(p)),2),elevation])
 last=None

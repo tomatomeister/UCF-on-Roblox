@@ -136,6 +136,16 @@ def build(s,transform,data,local):
   a=one-3.945
   b=two+4.075
   assert 0<a<b<way.length
+  # Ramped ends meet the existing concrete apron. The tactile fields
+  # sit on the pedestrian side of the paint, outside the traffic lanes.
+  for distance,side in ((a,-1),(b,1)):
+   at=walk(distance+side*.525)
+   tangent=walk(distance+.116)-walk(distance-.116)
+   q=ongrade(at,tangent/abs(tangent)*1j)
+   q.box('Warning pad',0,0,.121,2.912,.578,.033,'aa5942','Pavement')
+   for row in range(4):
+    for col in range(20):
+     q.cylinder('Raised dot',(col-9.5)*.142,(row-1.5)*.128,.15,.071,.019,'c8805d','Concrete')
   count=round((b-a)/.957)
   for j in range(count):
    mid=a+(j+.5)*(b-a)/count
@@ -145,6 +155,20 @@ def build(s,transform,data,local):
    waypoints=[u]+[way.project(S.Point(p)) for p in way.coords[1:-1] if u<way.project(S.Point(p))<v]+[v]
    for d,e in zip(waypoints,waypoints[1:]):
     graded('Curb ramp',walk(d),walk(e),4.031,.063,.101,'d3c9b8','Concrete',.415)
+ # The northeast approach turns sharply toward the corner. Fit the
+ # paved fan between the sidewalk and the existing ramp, keeping the
+ # mast out of the pedestrian strip and the turning lane clear.
+ corner=complex(38.553,-50.58)
+ goal=complex(39.039,-56.14)
+ graded('Corner landing',corner,goal,4.36,.071,.105,'d0c7b4','Concrete',.167)
+ tangent=(goal-corner)/abs(goal-corner)
+ for j in range(1,4):
+  mid=corner+(goal-corner)*j/4
+  graded('Corner joint',mid-2.115j*tangent,mid+2.115j*tangent,.031,.126,.019,'a89886','Concrete',0,True)
+ # A slim band links the scored sidewalk to the crossing.
+ for side in (-1,1):
+  shift=2.12j*side*tangent
+  graded('Landing border',corner+shift,goal+shift,.185,.128,.018,'b1967c','Pavement',.051,True)
  sections=[band(-45.42+86*i/43) for i in range(44)]
  for (a,w),(b,h) in zip(sections,sections[1:]):
   u=1j*(b-a)/abs(b-a)
@@ -179,7 +203,7 @@ def build(s,transform,data,local):
   (-53.867-34.199j,polar(-1.238),'West Plaza Dr',11.271,[3.184,6.342,9.688]),
   (52.56-29.108j,polar(-1.762),'East Plaza Dr',11.574,[3.376,6.728,9.954]),
   (-43.26-54.659j,polar(1.834),'West Plaza Dr',10.637,[3.356,6.644,9.729]),
-  (39.317-51.907j,polar(1.48),'East Plaza Dr',11.814,[3.665,7.374,10.552]),
+  (36.194-52.446j,polar(1.48),'East Plaza Dr',11.814,[3.665,7.374,10.552]),
   (-55.264-49.547j,polar(3.427),'Gemini Blvd N',10.77,[3.461,7.711]),
   (50.949-43.751j,polar(-.257),'Gemini Blvd N',11.078,[3.397,7.67])]:
   adjust=-1 if 'Plaza' in label else 1

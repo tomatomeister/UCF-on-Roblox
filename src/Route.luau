@@ -7,13 +7,22 @@ for line in require(script.Parent:WaitForChild("Network")):gmatch("[^\n]+") do
  table.insert(vertices,Vector3.new(tonumber(fields[1]),tonumber(fields[3])+.65,tonumber(fields[2])))
  table.insert(edges,links)
 end
-local function solve(position,destination)
+local function solve(position,destination,alternatives)
  local start,best=1,math.huge
  for i,v in vertices do
   local d=(v-position).Magnitude
   if d<best then best=d start=i end
  end
  local target=vertices[destination]
+ local function estimate(n)
+  local distance=(vertices[n]-target).Magnitude
+  if alternatives then
+   for _,arrival in alternatives do
+    distance=math.min(distance,(vertices[n]-vertices[arrival.vertex]).Magnitude)
+   end
+  end
+  return distance
+ end
  local heap={{0,start}}
  local cost={[start]=0}
  local parent={}
@@ -31,10 +40,16 @@ local function solve(position,destination)
    end
    heap[j]=tail
   end
-  if here==destination then
+  local arrival
+  if alternatives then
+   for _,candidate in alternatives do
+    if candidate.vertex==here then arrival=candidate break end
+   end
+  end
+  if here==destination or arrival then
    local path={}
    while here do table.insert(path,vertices[here]) here=parent[here] end
-   return path,cost[destination]
+   return path,cost[here],arrival
   end
   if done[here] then continue end
   done[here]=true
@@ -42,7 +57,7 @@ local function solve(position,destination)
    local g=cost[here]+(vertices[n]-vertices[here]).Magnitude
    if g>=(cost[n] or math.huge) then continue end
    parent[n]=here cost[n]=g
-   local f=g+(vertices[n]-target).Magnitude
+   local f=g+estimate(n)
    local j=#heap+1
    while j>1 and heap[math.floor(j/2)][1]>f do
     heap[j]=heap[math.floor(j/2)] j=math.floor(j/2)

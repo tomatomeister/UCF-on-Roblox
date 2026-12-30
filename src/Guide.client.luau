@@ -186,7 +186,7 @@ local function choose(i)
  selected.Text=st.name
  local char=player.Character
  if char then
-  local path,length=route(char:GetPivot().Position,st.node)
+  local path,length=route(char:GetPivot().Position,st.node,st.approaches)
   drawMapPath(path)
   local meters=math.round(length/3.57)
   metrics.Text=string.format("%d m   ·   %d min walk   ·   Elev. ~%d m",meters,math.ceil(meters/84),math.round(st.elevation))
@@ -238,6 +238,7 @@ local trail=new("Folder",workspace,{Name="Walking route"})
 local onTour=false
 local walking=false
 local lastPos=nil
+local walkingArrival
 local function position()
  return player.Character and player.Character:GetPivot().Position or Vector3.zero
 end
@@ -259,7 +260,8 @@ local buildingAt=require(rs:WaitForChild("BuildingAt"))
 local function update()
  local st=stops[current]
  local pos=position()
- local dest=Vector3.new(st.point[1],pos.Y,st.point[2])
+ local arrival=walkingArrival or st
+ local dest=Vector3.new(arrival.point[1],pos.Y,arrival.point[2])
  local inside=buildingAt(pos)
  if walking and inside then
   trail:ClearAllChildren()
@@ -287,19 +289,25 @@ local function update()
  if reached then
   trail:ClearAllChildren()
   if not map.Visible or choice==current then mapPath:ClearAllChildren() end
-  if st.entry then mark(st,true) end
+  if arrival.entry then mark(arrival,true) end
   cancel.Visible=onTour and title.Visible
   walking=false towards=nil dir.Text=""
   sub.Text=st.retail and "Use the glass doors under the shop sign. The Tower III lobby has a separate entrance." or notes[current] or "You’re near the building. Exterior model only."
+  if walkingArrival then
+   sub.Text=walkingArrival.name.." · Follow the entrance marker to "..st.name.."."
+  end
   kicker.Text=onTour and string.format("TOUR   /   %02d OF 13     •     ARRIVED",current) or "UCF   /   ARRIVED"
   if onTour and current==13 then nextButton.Text="Finish tour" end
   return
  end
  if not walking or (lastPos and (lastPos-pos).Magnitude<12) then return end
  lastPos=pos
- local path,length=route(pos,st.node)
+ local path,length,option=route(pos,st.node,st.approaches)
+ walkingArrival=option
+ arrival=option or st
+ dest=Vector3.new(arrival.point[1],pos.Y,arrival.point[2])
  trail:ClearAllChildren()
- mark(st)
+ mark(arrival)
  if map.Visible and choice==current then drawMapPath(path) end
  towards=dest
  for j=#path,1,-1 do
@@ -308,7 +316,7 @@ local function update()
  local distance=math.round(length/3.57)
  local minutes=math.max(1,math.ceil(distance/84))
  kicker.Text=string.format("%d M    /    %d MIN WALK",distance,minutes)
- sub.Text="Follow the gold line to the outdoor stop."
+ sub.Text=option and ("Follow the gold line to the "..option.name..".") or "Follow the gold line to the outdoor stop."
  if #path>0 and (pos-path[#path]).Magnitude>40 then sub.Text="Return to the nearest outdoor path to join the route." end
  for j=#path,2,-1 do
   local a,b=path[j],path[j-1]
@@ -364,6 +372,7 @@ local cameraRequest=0
 rs:WaitForChild("Visit").OnClientEvent:Connect(function(i,char)
  local st=stops[i]
  if not st or char~=player.Character then return end
+ walkingArrival=nil
  cameraRequest+=1
  local ticket=cameraRequest
  local root=char:FindFirstChild("HumanoidRootPart")
@@ -395,6 +404,7 @@ end)
 local function selectStop(i,touring,teleport)
  previous=nil
  current=i onTour=touring
+ walkingArrival=nil
  showMap(false)
  trail:ClearAllChildren()
  title.Text=stops[i].name
