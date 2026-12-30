@@ -357,3 +357,40 @@ def planting(put,parts):
   for obj in parts[start:]:
    if obj['Properties'].get('CanCollide'):
     obj['Properties'].update(CanCollide=False,CanTouch=False,CanQuery=False)
+
+def interior_windows(put,parts,a,b,height,brick):
+ # BHC tour 0:54–1:10. The old applied panes had a full brick wall
+ # behind them. Use the same wall path and garden bay spacing. Only
+ # replace the wall spans seen from the arcade and the round lounge.
+ p=(a+b)/2
+ hall=29.2<p.imag<29.4 and abs(a-b)>48 and p.real>-210
+ if not hall and not (-232.5<p.real<-217.9 and p.imag>41.7):return False
+ length=abs(a-b)
+ count=12 if hall else 1
+ w=length/count
+ # Work from west to east on the walk. The bay runs clockwise.
+ u=(b-a)/length
+ if hall and u.real<0:u=-u
+ t=Site(put,parts,p,u)
+ sill=.325 if hall else .573
+ head=3.43
+ t.box('Masonry sill',0,0,0,length+.08,.28,sill,brick,'Brick',solid=True)
+ t.box('Window head',0,0,head,length+.08,.28,height-head,brick,'Brick',solid=True)
+ if hall:t.box('Coping',0,0,height,length+.1,.53,.42,'eee5ce')
+ frame='262528'
+ for j in range(count):
+  q=t.child((j+.5)*w-length/2,0)
+  opening=w*.79 if hall else w-.372
+  for k in (-1,1):
+   q.box('Brick reveal',k*(w+opening)/4,0,sill,(w-opening)/2+.064,.316,head-sill,brick,'Brick',solid=True)
+   if not hall:q.box('Lounge pier',k*(w+opening)/4,-.18,.15,(w-opening)/2+.073,.107,3.699,'e3ded5')
+  q.box('Garden light' if hall else 'Reading light',0,0,sill,opening,.083,head-sill,'92a9a6','Glass',
+        Transparency=.73,Reflectance=.052,CastShadow=False,solid=True)
+  cols=3 if hall else 2
+  for i in range(cols+1):
+   q.box('Bronze jamb',opening*(i/cols-.5),0,sill,.075,.262,head-sill,frame,'Metal')
+  for z in (sill,1.31,2.427,head-.035):
+   q.box('Bronze sash',0,0,z,opening+.078,.228,.066,frame,'Metal')
+  q.box('Sill',0,0,sill-.081,opening+.105,.431,.091,'cdbfae')
+  if hall:q.box('Head flashing',0,-.147,head,opening+.137,.18,.053,'887b68','Metal')
+ return True

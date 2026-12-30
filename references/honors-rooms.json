@@ -1,11 +1,149 @@
 {
- "building":"a308490448",
- "sources":[
-  ["https://honors.ucf.edu/wp-content/uploads/sites/6/2025/10/HUT-Handbook-2025.pdf#page=13","Honors Research is in 107. Listed on the directory only. The old plan does not identify the door."],
-  ["https://stars.library.ucf.edu/researchsymposium/2009rsprogram.pdf#page=18","Symposium plan, printed page 18. Six equal teaching bays 126–131 open into three paired recesses on the garden-side hallway. Round north lounge, twin restroom core, west lab-size bay and administration plan registered to existing shell."],
-  ["https://honors.ucf.edu/wp-content/uploads/sites/2/2017/05/14-15facultyguide.pdf","Pages 19 and 23 identify five 30-place teaching rooms, BHC 121 computer lab and 122 Reading Room. Historic computer count is not used as a present-day count."],
-  ["https://honors.ucf.edu/wp-content/uploads/sites/6/2026/09/Burnett-Honors-College-Strategic-Plan-2025-2030.pdf#page=20","BHC 126 converted to silent study in 2025. Reading Room received collaborative furnishings."],
-  ["https://honors.ucf.edu/resources/learning-lab/","Current 121 location and functions. IMG_1918 shows long gray counters, slotted swivel chairs, two wall displays, a printer bank and gray carpet. IMG_1895, 1900 and 1961 show printer details."]
+ "building": "a308490448",
+ "sources": [
+  [
+   "https://honors.ucf.edu/wp-content/uploads/sites/6/2025/10/HUT-Handbook-2025.pdf#page=13",
+   "Honors Research is in 107. Listed on the directory only. The old plan does not identify the door."
+  ],
+  [
+   "https://stars.library.ucf.edu/researchsymposium/2009rsprogram.pdf#page=18",
+   "Symposium plan, printed page 18. Six equal teaching bays 126–131 open into three paired recesses on the garden-side hallway. Round north lounge, twin restroom core, west lab-size bay and administration plan registered to existing shell."
+  ],
+  [
+   "https://honors.ucf.edu/wp-content/uploads/sites/2/2017/05/14-15facultyguide.pdf",
+   "Pages 19 and 23 identify five 30-place teaching rooms, BHC 121 computer lab and 122 Reading Room. Historic computer count is not used as a present-day count."
+  ],
+  [
+   "https://honors.ucf.edu/wp-content/uploads/sites/6/2026/09/Burnett-Honors-College-Strategic-Plan-2025-2030.pdf#page=20",
+   "BHC 126 converted to silent study in 2025. Reading Room received collaborative furnishings."
+  ],
+  [
+   "https://honors.ucf.edu/resources/learning-lab/",
+   "Current 121 location and functions. IMG_1918 shows long gray counters, slotted swivel chairs, two wall displays, a printer bank and gray carpet. IMG_1895, 1900 and 1961 show printer details."
+  ],
+  [
+   "https://honors.ucf.edu/about/building-tour/",
+   "BHC Building Tour (2021), https://www.youtube.com/watch?v=ua6ugHIoZiA . Preview frames 0:14–0:26 show twin yellow screens, shelving, desk and framed work. 0:30–0:50 shows the equipment and desk rows. 0:54–1:04 shows dark glazed leaves, divided lights, sofas and lamps. 1:06–1:14 shows the tile grid, blue seating and luminous ceiling strip. Historical, especially the seating."
+  ],
+  [
+   "https://honors.ucf.edu/wp-content/uploads/sites/6/2026/09/Burnett-Honors-College-Strategic-Plan-2025-2030.pdf#page=21",
+   "Pages 16 and 21. Lime advising chairs, dark table and placard. Lab displays and workstation wall, black rack, blue enclosure, equipment poster, red bins, pale carrel partitions, mesh chairs, blue seat pads and wooden worktop."
+  ],
+  [
+   "https://fp.ucf.edu/wp-content/uploads/projects/costs/2025/25095001%20Burnett%20Honors%20College%20Rooms%20126-131%20Multimedia%20Refresh%20Plan%20Upgrade%20-%20Tech%20Fee-Multimedia.pdf#page=1",
+   "2025 multimedia refresh photo. Paired front boards, entrance return, cart, rail, framed prints, flag, slotted black chairs, gray grouped tables, acoustic grid. Room number not shown."
+  ]
  ],
- "assumptions":"Plan predates renovations. 121 and 122 inferred from room sequence, north lounge and available dimensions. Table counts, teaching wall orientation, office functions, finish palette, meeting table at round south end and precise door widths are interpretations. Private rooms are closed. Equipment is decorative."
+ "assumptions": "Plan predates renovations. 121 and 122 inferred from room sequence, north lounge and available dimensions. Table counts, teaching wall orientation, office functions, finish palette, meeting table at round south end and precise door widths are interpretations. Private rooms are closed. Equipment is decorative. Reception and gallery widths, display contents and exact locations, lounge group arrangement after the 2025 change, window heights, tile spacing, desk orientations and distribution of carrels are estimated. The advising photo identifies the furniture, not its room. Its glazed backdrop is unverified at the modeled location. No changes to the exterior other than removing the opaque infill behind confirmed window runs and framing them.",
+ "review_views": {
+  "Hall": [
+   [
+    -212.62,
+    30.49,
+    1.59
+   ],
+   [
+    -198,
+    30.78,
+    1.37
+   ]
+  ],
+  "Lobby": [
+   [
+    -226.09,
+    30.07,
+    1.6
+   ],
+   [
+    -225.68,
+    23.32,
+    1.43
+   ]
+  ],
+  "Reading": [
+   [
+    -225.1,
+    40.19,
+    1.62
+   ],
+   [
+    -225.12,
+    47.62,
+    1.39
+   ]
+  ],
+  "Windows": [
+   [
+    -228.25,
+    43.08,
+    1.59
+   ],
+   [
+    -223.31,
+    48.08,
+    1.31
+   ]
+  ],
+  "Lab": [
+   [
+    -232.11,
+    38.13,
+    1.53
+   ],
+   [
+    -239.07,
+    40.56,
+    1.05
+   ]
+  ],
+  "Equipment": [
+   [
+    -240.93,
+    34.66,
+    1.57
+   ],
+   [
+    -242.78,
+    35.06,
+    1.19
+   ]
+  ],
+  "Silent": [
+   [
+    -211.27,
+    36.48,
+    1.57
+   ],
+   [
+    -213.36,
+    37.7,
+    1.01
+   ]
+  ],
+  "Class": [
+   [
+    -205.28,
+    40.73,
+    1.58
+   ],
+   [
+    -202.35,
+    32.76,
+    1.39
+   ]
+  ],
+  "Advising": [
+   [
+    -225.18,
+    10.65,
+    1.49
+   ],
+   [
+    -225.18,
+    6.59,
+    1.09
+   ]
+  ]
+ },
+ "review_note": "Per view, camera and aim in metres east, north, above the 0.395 m floor. These are repeatable visual comparisons. Camera positions and source lens angles were inferred, not surveyed."
 }

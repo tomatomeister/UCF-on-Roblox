@@ -217,3 +217,9 @@
 ## 1.31-AG · Prior session handoff
 
 - Washington south passage and three mapped beds (a1659080112, a2936226740/42), limestone seats, Tower III East Plaza exit directions and selectable bench cushions. Finishes, planting, seats and signage inferred. Washington candidate i2i09y2e plus Tower candidate qsbqwn30. Final binary fad29630 verified. 601,618 parts, 15,676 links, 132 stops. Clear offline routes and seat approaches, tmp/AG comparison views. Graphify refreshed. Studio play outstanding. Next focus solely on Honors interior reference matching.
+
+## 1.31-AH · Burnett interior reconstruction in progress
+
+- Source checkpoint only. AG remains the packaged map until the next entry. Changed the Honors wall generator and interiors. [Evidence and nine repeatable sightlines](references/honors-rooms.json) cover reception, lobby, window bay, teaching wing, advising, quiet study and lab.
+- Studio Edit in a local Honors extract with campus lighting showed opaque windows, hidden lights and generic seating in AG. Matched captures in ignored `tmp/AH/` use `before` and `pass2` prefixes. Rechecked the counter, carrels, tile, seats and classroom cart after earlier views. Entrance rays, shell fit and seat overlap checks passed. Play validation pending.
+- Next adjust the obscured reception desk and advising finishes, review seating and walk results, package, refresh the model and finish the private gallery. Current lounge furniture locations and the advising room remain unverified.

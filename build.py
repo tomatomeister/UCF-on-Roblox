@@ -356,7 +356,8 @@ for i,(tags,g) in B.items():
    else:
     part('Upper atrium',p,(height+11.1)/2,(L,height-11.1,.34),'ead7ae','Concrete',u)
    continue
-  if k=='95' and honors.west_side(part,parts,a,b):continue
+  if k=='95' and (honors.west_side(part,parts,a,b) or
+                  honors.interior_windows(part,parts,a,b,height,col)):continue
   if k=='132' and tower_shell.edge(part,parts,a,b,g,holes):continue
   if k=='132' and residence.wall_span(a,b):
    residence.frontage(part,parts,a,b)
