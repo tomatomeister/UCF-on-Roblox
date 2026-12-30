@@ -55,7 +55,7 @@ def light(s,x,y,axis=1,lit=True):
 
 def board(t,x,y,w=3.16):
  t.box('Whiteboard surround',x,y,.849,w,.063,1.396,metal,'Metal')
- t.box('Dry erase',x,y-.042,.89,w-.076,.028,1.318,'ebece5','SmoothPlastic')
+ t.box('Dry erase',x,y-.042,.89,w-.076,.028,1.318,'f7f7f7','SmoothPlastic')
  t.box('Marker tray',x,y-.089,.833,w,.151,.041,metal,'Metal')
  for j,c in enumerate(('3f6379','9f463e','2f3638')):
   t.box('Marker',x-.199+j*.153,y-.116,.877,.127,.022,.022,c)
@@ -120,10 +120,10 @@ def multimedia(t,n):
  f.cylinder('Pole',0,0,.052,.031,2.581,'ac8c51')
  f.ball('Finial',0,0,2.641,.074,.076,.088,gold,'Metal')
  for i in range(13):
-  a=i*.022
+  a=i*.026
   f.rod('Flag fold',(d*a,.022*(i%2),2.461-a*.28),(d*(a+.032),.031*(i%2),1.162+a*.241),
-        .034,'a52f39' if i%2==0 else 'eee5d7','Fabric',False,.03)
- f.box('Canton',d*.072,.046,1.982,.173,.048,.481,'353955','Fabric')
+        .034,'a52f39' if i%2==0 else 'eee5d7','SmoothPlastic',False,.032)
+ f.box('Canton',d*.072,.046,1.982,.173,.048,.481,'353955','SmoothPlastic')
  for i in range(4):
   f.box('Embroidery',d*.082,.076,2.047+i*.097,.103,.016,.015,'e1ded3')
  t.box('Projector bracket',0,5.751,3.336,.087,.082,.441,metal,'Metal')
@@ -286,7 +286,7 @@ def task_seat(s,x,y,axis=1,name='Learning Lab seat'):
   u.rod('Shell bridge',(-.191,-.159,.487),(.191,-.159,.487),.045,rim)
  else:
   for i in range(8):
-   u.box('Mesh rib',0,-.207-.0075*i,.594+i*.045,.468-.009*i,.035,.029,rim,'SmoothPlastic')
+   u.box('Mesh rib',0,-.207-.0075*i,.594+i*.045,.468-.009*i,.031,.025,rim,'SmoothPlastic')
 
 def station(t,x,i):
  # Desktops alternate between black PC cases and silver all-in-ones.
@@ -321,10 +321,17 @@ def lab(s):
  portal(t,12.994,3.376,1.728,1j)
  plaque(t.child(13.083,2.089,1j),0,0,'121',.653)
  b('Lab carpet',6.444,4.209,.002,12.846,8.36,.021,'8c8074','Carpet')
+ # Alternating low-contrast carpet squares visible between the rows.
+ for i in range(12):
+  for j in range(i%2,8,2):
+   b('Carpet module',.965+i*.994,.728+j*.994,.012,.994,.994,.016,
+     '847b71' if (i+j)%4==0 else '93867a','Carpet',axis=1j)
  # Painted lining on the blind lab walls, below the brick parapet. The
  # south glazed bays remain open to the court.
  b('Lab lining',6.473,8.445,.022,12.988,.104,3.777,'e6e1d7')
  b('Lab lining',.026,4.246,.023,.086,8.463,3.769,'e6e1d7')
+ b('Cove base',.078,4.246,.023,.044,8.463,.124,'393839')
+ b('Cove base',6.473,8.382,.023,12.988,.048,.124,'393839')
  for y in (2.836,6.209):light(t,8.09,y,1j)
  # Desk-height windows are left unobstructed. The taller media panels
  # belong on the solid return opposite them.
@@ -340,9 +347,9 @@ def lab(s):
    for x in (.571,2.856):
     row.box('Media casing',x,-.387,1.85,1.26,.122,.736,'282827')
     row.box('Media glass',x,-.319,1.88,1.184,.018,.679,'222d33','Glass')
-   row.box('Periodic table',-1.69,-.379,1.885,1.182,.033,.651,'a65334')
+   row.box('Lab chart',-1.69,-.379,1.885,1.182,.033,.651,'a65334')
    for j in range(9):
-    row.box('Element group',-2.203+j*.128,-.357,1.934,.099,.021,.389+.06*(j%3),'e8b660','Metal')
+    row.box('Chart detail',-2.203+j*.128,-.357,1.934,.099,.021,.389+.06*(j%3),'e8b660','Metal')
    for x in (-3.66,-1.76,.621,1.61,3.871):
     row.box('Lab notice',x,-.376,1.507,.226,.021,.306,'f8f5ea')
     for k in range(3):row.box('Notice line',x,-.356,1.563+.062*k,.17,.015,.022,'59636a')
@@ -464,6 +471,9 @@ def reading(s):
   for x,y in [(2,5.807),(3.578,2.15)]:light(t,side*x,y)
  side_table(t,0,6.281,True)
  light(t,0,2.561)
+ # Drop blocks at the lights are visible just above the Reading Room leaves.
+ for x,y in [(0,2.561),(-2,5.807),(2,5.807),(-3.578,2.15),(3.578,2.15)]:
+  t.box('Ceiling raft',x,y,3.552,2.18,1.417,.113,'e4e1d9','SmoothPlastic')
  # Two small support enclosures along the passage to the lab.
  for y,h in [(32.695,2.45),(36.99,4.39)]:
   x=-230.144;X=-226.885
@@ -497,12 +507,16 @@ def advising(t):
    for d in (-1,1):
     c.rod('Chair arm',(d*.23,-.229,.533),(d*.293,-.197,.683),.049,'678a31')
     c.rod('Armrest',(d*.293,-.201,.683),(d*.277,.127,.682),.054,'87aa39')
-  seminar_chair(u,side*2.641,0,1j*side,'8eb445','Honors advising chair')
-  light(t,side*1.774,-7.835)
+  seminar_chair(u,side*2.641,0,1j*side,'79a53d','Honors advising chair')
+  c=u.child(side*2.641,0,1j*side)
+  for d in (-1,1):
+   c.rod('Chair arm',(d*.215,-.221,.527),(d*.283,-.112,.674),.048,'678a31')
+   c.rod('Armrest',(d*.283,-.112,.674),(d*.258,.153,.673),.05,'79a53d')
+  light(t,side*1.774,-7.835,1j)
  for i in range(6):
   u.box('Wood grain',0,-.566+i*.224,.773,4.383,.198,.016,
         ['69594c','67594e','635548','6a5848','5b4e42','645247'][i],'Wood')
- h=u.child(.37,0,-1)
+ h=u.child(.18,.252,-1)
  h.box('Laptop base',0,0,.791,.339,.241,.024,'575a5e','Metal')
  h.box('Keyboard',0,-.015,.811,.291,.114,.016,'303337')
  h.rod('Laptop lid',(0,.112,.811),(0,.182,1.036),.023,'666862','Metal',False,.339)
@@ -537,19 +551,22 @@ def advising(t):
 def reception(s):
  # 0:14–0:26, looking down the administrative wing. Keep the through
  # passage and west door accessible. Counter length and niche estimated.
- u=s.child(-227.168,24.011)
+ u=s.child(-226.827,24.959)
  walnut='52362c'
- u.box('Welcome plinth',0,0,.027,2.385,.768,.135,'30221e',solid=True)
- u.box('Reception desk',0,0,.132,2.437,.821,.941,walnut,'Wood',solid=True)
- u.box('Counter nosing',0,0,1.066,2.52,.898,.054,'372625','Wood')
- u.box('Counter cap',0,0,1.118,2.55,.905,.032,'644339','Wood')
- for x in (-1.176,-.394,.394,1.176):
+ u.box('Welcome plinth',0,0,.027,1.802,.768,.135,'30221e',solid=True)
+ u.box('Reception desk',0,0,.132,1.869,.821,.941,walnut,'Wood',solid=True)
+ u.box('Counter nosing',0,0,1.066,1.934,.898,.054,'372625','Wood')
+ u.box('Counter cap',0,0,1.118,1.974,.905,.032,'644339','Wood')
+ for x in (-.904,-.305,.305,.904):
   u.box('Panel bead',x,.419,.159,.019,.026,.897,'38241d','Wood')
- for x in (-.822,.822):
+ for x in (-.57,.57):
   u.box('Monitor foot',x,-.13,1.15,.283,.196,.026,dark)
   u.box('Monitor stand',x,-.201,1.165,.073,.061,.226,dark)
   u.box('Display back',x,-.133,1.277,.562,.086,.35,'272626')
   u.box('Vent',x,-.079,1.55,.405,.023,.029,'161819')
+ u.box('Counter stand',.538,.309,1.15,.291,.112,.025,'413639')
+ u.box('Counter card',.538,.307,1.172,.264,.022,.238,'efbd47')
+ u.label('Reception card','HONORS',.538,.333,1.258,.219,.064,'29201b')
  u.box('Paper stack',.23,.194,1.159,.312,.224,.038,'f1eddb',axis=polar(.164))
  u.cylinder('Pen cup',-.547,.268,1.15,.102,.123,'1f2224')
  for i in (-1,0,1):
@@ -570,7 +587,7 @@ def reception(s):
    v.box('Golden folding panel',-side*(.209+j*.137),.506,.052,.18,.046,2.352,'dea52d','Wood',axis=polar(.615*(-1)**j))
   v.box('Pocket track',0,.454,2.426,2.39,.127,.073,metal,'Metal')
   for k in (-1,1):
-   v.box('Niche return',1.192*k,.133,.029,.166,1.038,2.684,cream)
+   v.box('Niche return',1.192*k,.133,.029,.166,1.038,2.684,cream,solid=True)
   v.box('Case head',0,.444,2.45,2.441,.395,.281,cream)
   v.box('Case glass',side*.49,.478,.089,1.162,.018,2.301,'758086','Glass',Transparency=.795)
  s.box('Lobby soffit',-225.128,24.499,2.633,10.02,3.232,1.023,'ebe7de','SmoothPlastic')
@@ -633,12 +650,39 @@ def administration(s):
   h.label('Directory',line,0,-.077,2.112-j*.196,1.474,.12,gold if not j else 'f9f4e2',face='Back')
  for x,y in [(-4.43,12.201),(5.143,8.046)]:broadleaf(t,x,y,.023,.303,1.478,'ae9276',int(x*11))
 
+def lining(s,g):
+ # Copy the wall polyline, keeping all trim on the inside of the shell.
+ # Only the advising table is located by use. Its room and colour match
+ # are estimates. The photo does not justify cutting a new outside door.
+ from shapely.geometry import Point
+ ring=list(g.simplify(.18).exterior.coords)
+ for a,b in zip(ring,ring[1:]):
+  a,b=complex(*a),complex(*b)
+  m=(a+b)/2
+  lounge=-232.5<m.real<-217.9 and m.imag>41.7
+  if not lounge and not (m.imag<10 and -232<m.real<-219):continue
+  axis=(b-a)/abs(b-a)
+  if not g.contains(Point(*xy(m+.32j*axis))):axis=-axis
+  u=s.child(*xy(m),axis)
+  w=abs(b-a)
+  if lounge:
+   u.box('Lounge apron',0,.166,.021,w+.038,.061,.398,'d9d1c4')
+   u.box('Window stool',0,.179,.406,w+.046,.115,.048,'76523c','Wood')
+   u.box('Lounge bulkhead',0,.175,3.274,w+.057,.097,.39,'dedbd5')
+  else:
+   rust=-227<m.real<-223 and m.imag<3
+   u.box('Advising lining',0,.17,.023,w+.039,.069,3.597,'994e39' if rust else cream,'SmoothPlastic')
+   u.box('Cove base',0,.195,.02,w+.043,.065,.117,'3b3532')
+   if not rust:u.box('Chair rail',0,.212,.842,w+.049,.062,.112,'a96b40','Wood')
+ for x in (-228.61,-221.782):light(s,x,7.893,1j)
+
 def build(put,parts,fill,g):
  from shapely.geometry import box
  fill(g,4,.21,'f6f1eb','SmoothPlastic',.32)
  for region,tone in [(box(-232.44,41.39,-217.923,50.4),'726d6a'),(box(-230.1,18.36,-219.42,27.063),'786d62')]:
   fill(g.buffer(-.101).intersection(region),.176,.026,tone,'Carpet',.021)
  s=Site(put,parts,0j,1,.15)
+ lining(s,g)
  classrooms(s)
  reading(s)
  lab(s)

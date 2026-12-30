@@ -26,7 +26,14 @@ def planting(put,parts,areas,C,exclude):
     r=rng.uniform(.76,1.21)*radius
     add('Oak foliage',a,z,(r*1.19,r*.61,r*.97),rng.choice([tone,'4b6733','405c39','526937']),Shape='Ball')
     dy=z-h*.39;L=math.hypot(t,dy);si=dy/L;co=t/L
-    add('Limb',(q+a)/2,(h*.39+z)/2,(L,.17,.19),'64563d','Wood',Shape='Cylinder',rot=[v.real*co,-v.real*si,v.imag,si,co,0,-v.imag*co,v.imag*si,v.real])
+    # The crown is fitted separately. Stop the branch at the north
+    # masonry of BHC 121 so it cannot pierce the Learning Lab ceiling.
+    mid,level=(q+a)/2,(h*.39+z)/2
+    if -243.24<q.real<-230.14 and 41.55<q.imag<43 and a.imag<41.55:
+     reach=(q.imag-41.55)/(q.imag-a.imag)
+     mid,level=q+v*t*reach/2,h*.39+dy*reach/2
+     L*=reach
+    add('Limb',mid,level,(L,.17,.19),'64563d','Wood',Shape='Cylinder',rot=[v.real*co,-v.real*si,v.imag,si,co,0,-v.imag*co,v.imag*si,v.real])
     if abs(q-(233+519j))<175 or abs(q)<340:
      side=v*(.18+.29j*(-1)**j)
      add('Oak foliage',a+side*r,z+(.09 if j%2 else -.13)*r,(.72*r,.39*r,.63*r),tone if j%2 else '395536',Shape='Ball')
