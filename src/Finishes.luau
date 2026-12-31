@@ -2,7 +2,47 @@
 -- with different sizes. The original floors remain solid if no image can be made.
 local service=game:GetService("AssetService")
 local N=256
-local function carpet(purple)
+-- Knowledge Commons, Borrelli pp. 2–3. One repeat holds sixteen
+-- quarter-turned tiles. Long bars break at different points in each row.
+local yarn={
+ {208,166,49},{185,143,44},{220,190,93},{174,158,104},{145,133,82},
+ {134,130,108},{147,149,139},{168,166,142},{129,120,85},{200,174,98}
+}
+local covers={
+ {113,43,28, 196,115,63}, -- rust
+ {55,65,66, 135,152,149}, -- slate
+ {88,48,54, 176,137,104}, -- wine
+}
+local function commons(index,x,y,grain)
+ if index==4 then
+  -- The much quieter, sand-colored passage under the column desks.
+  return 187+grain,166+grain,137+grain
+ end
+ if index>=5 then
+  -- The two faces share one cloth. Bake the yarn colors into the map
+  -- so they survive the mesh texture overriding the material tint.
+  local c=covers[index-4]
+  local u=(x+math.floor(y/32)*7)%32
+  local v=(y+math.floor(x/64)*5)%32
+  local line=u<3 or v<3 or (u==16 and v>8) or (v==15 and u>7)
+  local a=line and 3 or 0
+  local f=grain*.7
+  return c[a+1]+f,c[a+2]+f,c[a+3]+f
+ end
+ local i,j=math.floor(x/64),math.floor(y/64)
+ local u,v=x%64,y%64
+ if (i+j)%2==0 then u,v=v,u end
+ local row=math.floor(v/8)
+ local phase=(i*19+j*7+row*23)%48
+ local base=(i*13+j*23+row*7+row*row*3)%10
+ local band=(base+math.floor((u+phase)/41)*3)%10
+ if row%3==0 and (u+phase)%46<8 then band=(band+4)%10 end
+ local c=yarn[band+1]
+ local fleck=grain-17+(v%2==0 and 5 or -5)-(v%8==0 and 8 or 0)
+ return c[1]+fleck,c[2]+fleck,c[3]+fleck
+end
+
+local function carpet(index)
  local pixels=buffer.create(N*N*4)
  local rng=Random.new(94605)
  local function channel(c) return math.clamp(math.floor(c),0,255) end
@@ -22,7 +62,9 @@ local function carpet(purple)
    local fleck=noise(x,y,6,13)
    local grain=rng:NextNumber(-21,21)+thread+fleck*29+zone*19
    local r,g,b
-   if purple then
+   if index>=3 then
+    r,g,b=commons(index,x,y,grain)
+   elseif index==2 then
     r=126+grain
     g=65+grain*.708
     b=99+grain*.89
@@ -88,6 +130,8 @@ local function plane(nx,nz)
 end
 
 local palette={
+ ["Commons weave"]=3,["Commons sand"]=4,
+ ["Rust weave"]=5,["Slate weave"]=6,["Wine weave"]=7,
  ["Computer classroom carpet"]=1,["Silent study carpet"]=1,["Study commons carpet"]=1,
  ["Study carpet"]=1,["Conference carpet"]=1,["Fifth floor carpet"]=1,["Carpet tile"]=1,
  ["Solarium carpet"]=1,["Teaching carpet"]=1,["Immersion carpet"]=1,["Podcast carpet"]=1,["Studio flooring"]=1,["Heather carpet"]=1,
@@ -101,7 +145,7 @@ return function(building,preview)
  local function install(p)
   if not p.Parent or p:FindFirstChild("Carpet finish") then return end
   local index=palette[p.Name]
-  if textures[index]==nil then textures[index]=carpet(index==2) or false end
+  if textures[index]==nil then textures[index]=carpet(index) or false end
   local tex=textures[index]
   if not tex then status.fallback=true return end
   local x,z=math.max(1,math.round(p.Size.X/8)),math.max(1,math.round(p.Size.Z/8))
@@ -112,6 +156,11 @@ return function(building,preview)
   overlay.Size=Vector3.new(p.Size.X,.043,p.Size.Z)
   overlay.CFrame=p.CFrame*CFrame.new(0,p.Size.Y/2-.006,0)
   overlay.TextureContent=tex
+  if index>=5 then
+   local reverse=overlay:Clone()
+   reverse.CFrame=p.CFrame*CFrame.Angles(math.pi,0,0)*CFrame.new(0,p.Size.Y/2-.006,0)
+   reverse.Parent=p
+  end
   overlay.Parent=p
   status.areas+=1
  end

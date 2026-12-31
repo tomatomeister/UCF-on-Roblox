@@ -36,7 +36,60 @@ def computer(t,x,y):
  t.box('Keyboard',x,y-.31,.781,.433,.147,.022,ink)
  t.ball('Mouse',x+.28,y-.305,.797,.072,.11,.039,ink,'SmoothPlastic')
 
-def bench(t,n=3,both=True,pc=False):
+def commons_seat(t,x,y,u,col=grey,swivel=False):
+ # Borrelli pp. 2–3. Keep the same Seat footprint, pivot and facing as
+ # the visitor-plan chairs. The two types have different frames and backs.
+ q=t.child(x,y,u)
+ shell='252428'
+ back,colour={grey:('Slate weave','47585a'),mustard:('Wine weave','6d3940'),red:('Rust weave','913c29')}[grey if swivel else col]
+ pad='4a2d33' if swivel else ('a7b128' if col!=red else '55262a')
+ q.box('Commons chair',0,0,.433,.473,.473,.062,pad,'SmoothPlastic',solid=True,cls='Seat')
+ q.rod('Waterfall edge',(-.201,.222,.456),(.201,.222,.456),.071,pad,'SmoothPlastic')
+ if swivel:
+  q.cylinder('Chair swivel',0,0,.085,.058,.351,shell)
+  for j in range(5):
+   a=q.child(0,0,polar(j*2*pi/5+.5))
+   a.rod('Caster arm',(0,0,.149),(0,.303,.088),.036,shell,'Metal',False,.048)
+   a.rod('Roller',(-.019,.301,.055),(.019,.301,.055),.074,shell,'SmoothPlastic')
+  q.rod('Mesh back',(0,-.222,.493),(0,-.316,.991),.026,'29282b','Fabric',False,.46,Transparency=.33)
+  q.rod('Head rail',(-.232,-.316,.986),(.232,-.316,.986),.037,shell)
+  q.rod('Lumbar',(-.219,-.256,.66),(.219,-.256,.66),.038,shell,'SmoothPlastic',False,.049)
+  for k in (-1,1):
+   q.rod('Mesh frame',(k*.22,-.214,.449),(k*.238,-.317,.99),.034,shell)
+   q.rod('Elbow',(k*.21,-.06,.427),(k*.267,-.045,.64),.032,shell)
+   q.box('Arm rest',k*.266,-.03,.628,.056,.338,.036,shell,'SmoothPlastic')
+ else:
+  # Inclined center with turned-in wings and an exposed silver seat rail.
+  q.rod(back,(0,-.221,.48),(0,-.293,.921),.049,colour,'SmoothPlastic',False,.363)
+  q.rod('Upholstered roll',(-.21,-.293,.918),(.21,-.293,.918),.047,colour,'SmoothPlastic')
+  q.rod('Seat rail',(-.213,-.206,.434),(.213,-.206,.434),.031,'b3aaa1')
+  for k in (-1,1):
+   a=q.child(k*.204,.021,polar(k*.31))
+   a.rod('Curved edge',(-k*.086,-.223,.476),(-k*.079,-.297,.916),.056,colour,'SmoothPlastic',False,.082)
+   q.rod('Front leg',(.219*k,.226,.022),(.187*k,.174,.459),.026,'b7b5ac')
+   q.rod('Back leg',(.226*k,-.262,.022),(.187*k,-.177,.46),.028,'b7b5ac')
+   q.rod('Tubular return',(.203*k,-.21,.425),(.192*k,.191,.425),.033,'c2bfb4')
+
+def workstation(t,x,y):
+ # The LCD is angled back on a riser above the keyboard tray.
+ t.box('Monitor base',x,y,.779,.361,.208,.025,'272628','Metal')
+ t.rod('Riser',(x,y+.02,.8),(x,y+.079,1.043),.044,ink,'Metal',False,.108)
+ def panel(name,dx,dz,w,h,d,c,m='SmoothPlastic',front=0):
+  z=.883+dz
+  a=y+.167*dz-front
+  t.rod(name,(x+dx,a,z),(x+dx,a+.167*h,z+h),d,c,m,False,w,overlap=0)
+ panel('Monitor',0,0,.555,.358,.054,'1d1d21')
+ panel('Monitor glass',0,.027,.514,.306,.016,'b9d2d3',front=.033)
+ panel('Desktop menu',0,.295,.512,.033,.016,'33627c',front=.038)
+ panel('Login panel',-.052,.081,.288,.169,.016,'e1e2d8',front=.038)
+ panel('Account',.161,.126,.076,.076,.016,'ac763e',front=.038)
+ t.box('Keyboard',x,y-.319,.781,.432,.163,.022,'16171b')
+ t.box('Key field',x-.053,y-.32,.8,.294,.119,.015,'383739','Metal')
+ t.ball('Mouse',x+.287,y-.312,.801,.072,.11,.04,ink,'SmoothPlastic')
+
+def bench(t,n=3,both=True,pc=False,*,study=False):
+ seat=commons_seat if study else chair
+ display=workstation if study else computer
  # The long groups on the map are banks of separate paired worktops.
  w=1.241*n
  d=1.376 if both else .731
@@ -44,39 +97,66 @@ def bench(t,n=3,both=True,pc=False):
   x=(i-(n-1)/2)*1.241
   t.box('Laminate top',x,0,.724,1.233,d,.054,paper if not pc else 'b99d79','SmoothPlastic',solid=True)
   for k in ((1,-1) if both else (1,)):
-   if pc:computer(t.child(x,0,k),0,-.132 if both else .143)
-   chair(t,x,-k*(d*.5+.317),k,(red,grey,mustard)[(n+i+k)%3] if not pc else '474948',pc)
+   if pc:display(t.child(x,0,k),0,-.132 if both else .143)
+   seat(t,x,-k*(d*.5+.317),k,(red,grey,mustard)[(n+i+k)%3] if not pc else '474948',pc)
  for x in (-w/2+.078,w/2-.078):
-  t.box('End panel',x,0,.046,.057,d-.033,.683,steel,'Metal')
+  if study:
+   for k in (-1,1):
+    t.rod('Table leg',(x,k*(d/2-.048),.039),(x,k*(d/2-.094),.725),.044,'9b978c')
+   t.rod('Foot rail',(x,-d/2+.068,.104),(x,d/2-.068,.104),.044,'9b978c')
+  else:t.box('End panel',x,0,.046,.057,d-.033,.683,steel,'Metal')
+ if study:t.box('Table edge',0,0,.699,w-.015,d-.018,.026,'706550','Metal')
  t.box('Apron',0,0,.609,w-.129,.149,.12,steel,'Metal')
  if both:
   t.box('Power strip',0,0,.775,w-.146,.119,.039,'76756b','Metal')
   for j in range(n):t.box('Power tap',(j-(n-1)/2)*1.241,0,.797,.189,.116,.041,ink)
 
 def study_pod(t,pc):
- # Y-shaped work cluster. Each of three occupants faces a different direction.
- t.cylinder('Service hub',0,0,.02,.343,.929,steel)
+ # Three radial privacy screens and a frosted inverted reflector at
+ # the computing pods. Non-PC pods use the open group tables on lib2.
+ t.cylinder('Service hub',0,0,.02,.237,.929 if pc else .73,steel)
  t.cylinder('Cable chase',0,0,.698,1.364,.072,'a18a6b' if pc else 'cccbbf','SmoothPlastic')
+ if pc:
+  t.cylinder('Uplight mast',0,0,.766,.088,1.833,'706c5f')
+  t.cylinder('Reflector socket',0,0,2.434,.17,.192,'635e58')
+  t.ball('Bowl',0,0,2.764,1.442,1.442,.364,'dbd4c2','SmoothPlastic',Transparency=.143)
+  t.cylinder('Diffuser',0,0,2.764,1.451,.042,'fff5dc','Neon')
  for i in range(3):
   q=t.child(0,0,polar(i*2*pi/3))
-  q.box('Petal',0,-.662,.719,1.165,.635,.058,'bf9c72' if pc else 'd9d7cb','SmoothPlastic',solid=True)
+  q.box('Petal',0,-.662,.719,1.165,.635,.058,'896649' if pc else 'e3e0d4','SmoothPlastic',solid=True)
   q.box('Pedestal',0,-.54,.028,.103,.127,.703,steel,'Metal')
   q.box('Foot',0,-.54,.024,.652,.244,.054,steel,'Metal')
-  if pc:computer(q,0,-.487)
-  chair(q,0,-1.272,1,'46484a' if pc else '417089',pc)
+  if pc:workstation(q,0,-.515)
+  commons_seat(q,0,-1.272,1,(grey,red,mustard)[i],pc)
   q.rod('Desk spine',(0,0,.791),(.891,-.511,.791),.052,'665e4d')
   if pc:
-   q.rod('Frosted partition',(0,0,1.059),(.905,-.523,1.059),.484,'cfbf94','SmoothPlastic',False,.028)
+   r=q.child(0,0,polar(-pi/6))
+   r.rod('Mast fork',(0,0,2.517),(.312,0,2.683),.032,steel)
+   r.cylinder('Screen post',1.132,0,.034,.059,1.439,steel)
+   r.cylinder('Glide',1.132,0,.02,.172,.028,steel)
+   r.box('Privacy panel',.577,0,.218,1.075,.038,1.193,'c39542' if i else '887e91','SmoothPlastic',Transparency=.115)
+   for h in (.18,1.409):r.box('Screen rail',.563,0,h,1.131,.05,.043,'877e6f','Metal')
 
-def column_table(t,workstations=True):
- t.box('Column',0,0,0,.676,.676,3.444,'97826d',solid=True)
- t.cylinder('Yellow halo',0,0,3.046,3.677,.273,'d1a631','SmoothPlastic')
- t.cylinder('Drum underside',0,0,3.037,3.58,.023,'edd69f','SmoothPlastic')
- t.cylinder('Wraparound table',0,0,.719,2.302,.06,ash,'Wood',solid=True)
+def column_table(t):
+ # A continuous radiused walnut counter with a deep bronze apron.
+ t.box('Column',0,0,0,.846,.846,3.444,'755436','Marble',solid=True)
+ t.box('Column foot',0,0,.012,.877,.877,.114,'392d26','Metal')
+ t.box('Bronze sleeve',0,0,.121,.86,.86,.739,'644832','Metal')
+ t.cylinder('Yellow halo',0,0,2.865,3.473,.335,'ae801a','SmoothPlastic')
+ t.cylinder('Drum underside',0,0,2.855,3.456,.024,'a17941','Metal')
+ t.cylinder('Drum suspension',0,0,3.19,1.294,.254,'988358')
+ t.cylinder('Wraparound table',0,0,.721,2.323,.058,'533020','Wood',solid=True)
+ t.cylinder('Counter edging',0,0,.69,2.319,.036,'49301d','Wood')
  for i in range(4):
   u=t.child(0,0,polar(i*pi/2))
-  if workstations:computer(u,0,-.592)
-  chair(u,0,-1.413,1,'3f4140',True)
+  u.rod('Table brace',(0,-.429,.413),(0,-.932,.713),.046,'514334','Metal',False,.076)
+  if i==1:
+   u.box('Pier sconce',0,-.443,2.17,.406,.079,.239,'a07948','Metal')
+   b=u.box('Amber diffuser',0,-.487,2.201,.367,.069,.176,'ffe3a7','Neon')
+   b['Children']=[dict(ClassName='PointLight',Name='Wall wash',Properties=dict(Range=7.2,Brightness=.64,Color=[1,.72,.37]))]
+  workstation(u,0,-.62)
+  u.box('Mouse mat',.29,-.918,.78,.189,.187,.016,'ce8d38','SmoothPlastic')
+  commons_seat(u,0,-1.413,1,swivel=True)
 
 def stacks(s):
  # Six long diagonal aisles of Curriculum Materials, rather than six short
@@ -120,8 +200,11 @@ def stacks(s):
    u=t.child(.106*(1-abs(k)),k*1.598,polar(.118 if k>=0 else -.118))
    u.box('Book display',0,0,.017,.549,1.603,1.27,ash,'Wood',solid=True)
    for r in range(3):
-    for h in range(4):
-     u.box('New books',0,-.59+.394*h,.129+r*.381,.596,.372,.312,rng.choice(palette))
+    # Split the former single-color blocks into varied book sets.
+    for h in range(12):
+     y=-.715+.13*h
+     u.box('New books',0,y,.129+r*.381,.596,.126,rng.uniform(.222,.335),rng.choice(palette),'SmoothPlastic')
+     if (h+r)%3==1:u.box('Catalog strip',0,y,.178+r*.381,.601,.092,.038,'ebe5d5')
     u.box('Book ledge',0,0,.096+.381*r,.673,1.607,.033,'e2d4b3')
   t.box('End plate',0,-4.018,.543,.518,.069,.638,'21577a')
   t.label('Display title',('Graphic\nNovels','New\nBooks')[j],0,-4.074,.701,.466,.318,paper,face='Back')
@@ -162,33 +245,68 @@ def commons(s):
  stacks(s)
  # Map 201A. The three straight six-seat tables step north, plus a row
  # of four places and two angled banks looking across the main aisle.
- for x,y in [(614,399),(699,367),(761,349)]:bench(place(s,x,y,pi/2))
- bench(place(s,810,343,pi/2),4,False)
+ for x,y in [(614,399),(699,367),(761,349)]:bench(place(s,x,y,pi/2),study=True)
+ bench(place(s,810,343,pi/2),4,False,study=True)
  for x,y in [(583,655),(710,533),(1103,262)]:
-  bench(place(s,x,y,pi/4 if x<1000 else -pi/4))
+  bench(place(s,x,y,pi/4 if x<1000 else -pi/4),study=True)
  for x,y in [(566,123),(558,178),(576,230),(595,288),(636,254),(679,279),(717,246),(862,257),(902,221),(945,240)]:
   study_pod(place(s,x,y),False)
  for x,y in [(553,818),(620,719),(655,677),(730,599),(764,557),(849,489),(888,446),(970,374),(1006,331)]:
   study_pod(place(s,x,y,pi/4),True)
  for x,y in [(672,742),(783,624),(900,512),(1017,403)]:
-  bench(place(s,x,y,pi/4),4,False,True)
+  bench(place(s,x,y,pi/4),4,False,True,study=True)
  for x,y in [(565,714),(760,487),(873,363)]:
   column_table(place(s,x,y,pi/4))
  # Study bar against the diagonal wall. Segmented at the map's breaks.
  for x,y in [(718,767),(792,692),(865,619)]:
-  bench(place(s,x,y,pi/4),3,False)
- for x,y in [(627,519),(707,442),(1024,237)]:
+  bench(place(s,x,y,pi/4),3,False,study=True)
+ # Four independent round-ended tables to a cluster, plus the diagonal
+ # two-place group between the first two clusters (visitor map 201A).
+ for x,y,n in [(627,519,4),(707,442,4),(1024,237,4),(671,481,2)]:
   t=place(s,x,y)
-  for j in range(4):
-   q=t.child(0,0,polar(j*pi/2+.78))
-   q.ball('Study petal',0,-.472,.748,.87,.851,.079,'be946f','Wood')
-   q.cylinder('Table stem',0,-.472,.032,.077,.696,steel)
-   chair(q,0,-1.138,1,'705046')
- # Short bands of ochre and gray carpet tile match the design case study.
- for x,y in [(628,401),(698,371),(761,351),(624,513)]:
-  t=place(s,x,y)
-  for j in range(9):
-   t.box('Carpet tile',.421*(j-4),0,.007,.419,4.343,.019,('a8a68b','b4ac72','ada273','c0b179','969683')[j%5],'Fabric')
+  t.cylinder('Table link',0,0,.713,.429,.061,'493421','Wood')
+  for j in range(n):
+   q=t.child(0,0,polar(j*2*pi/n+pi/4))
+   q.cylinder('Study petal',0,-.468,.716,.658,.064,'795237','Wood',solid=True)
+   q.box('Study return',0,-.306,.717,.317,.291,.062,'795237','Wood',solid=True)
+   q.cylinder('Table stem',0,-.468,.036,.085,.688,steel)
+   q.cylinder('Pedestal shoe',0,-.468,.023,.546,.033,'585251')
+   commons_seat(q,0,-1.183,1,(red,grey)[j%2])
+ commons_finishes(s)
+
+def commons_finishes(s):
+ # The band of computer stations follows the diagonal window wall.
+ # Tan on the column line, quarter-turned tile across the study field.
+ t=place(s,760,487,pi/4)
+ s.box('Commons sand',14,67,0,25.5,42,.015,'bcaa8c','Fabric',CastShadow=False)
+ for start,end,left,right in [(-10,12,1.97,7.46),(-5.48,12,7.46,11.93),
+                              (-1,12,11.93,16.366),(3.4,9.94,16.366,20.7)]:
+  t.box('Commons weave',(start+end)/2,(left+right)/2,.015,end-start,right-left,
+        .015,'b3a463','Fabric',CastShadow=False)
+ # The map marks two more bare square piers in the table field.
+ for x,y in [(654,364),(531,477)]:
+  q=place(s,x,y,pi/4)
+  q.box('Study pier',0,0,0,.798,.798,3.438,'baa171',solid=True)
+  q.box('Study plinth',0,0,.011,.81,.81,.112,'685948','Metal')
+ # Suspended grid and inset lamp wells. Keep the library's own light
+ # sources at their original positions below the acoustic ceiling.
+ q=s.child(12.5,67)
+ w,d=28.5,42
+ q.box('Acoustic panels',0,0,3.414,w,d,.029,'ad9f84','Concrete')
+ for k in range(int(w/1.5)+1):
+  q.box('Ceiling runner',-w/2+k*1.5,0,3.386,.026,d,.036,'746853','Metal')
+ for j in range(int(d/1.5)):
+  yy=-d/2+1.5*j
+  q.box('Cross rail',0,yy,3.39,w,.026,.028,'6d6457','Metal')
+  for side in (-1,1):
+   q.box('Panel seam',0,yy+.75+.234*side,3.404,w,.015,.018,'817766')
+  if j%2==0:
+   for k in range(1+j%4,int(w/1.5),3):
+    xx=-w/2+.75+1.5*k
+    q.box('Recess frame',xx,yy+.75,3.374,1.452,.505,.043,'877d69','Metal')
+    q.box('Louvered light',xx,yy+.75,3.364,1.328,.362,.022,'ffefd9','Neon')
+    for a in (-1,1):
+     q.box('Baffle',xx+.248*a,yy+.75,3.354,.022,.371,.03,'d0cabd','Metal')
 
 def south_study(s):
  # UCF lib2.png, southern crop (153, 2200)–(1293, 2990). Fit the

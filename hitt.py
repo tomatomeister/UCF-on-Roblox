@@ -375,6 +375,9 @@ def interior(put,parts,fill,g):
     if f in (3,4) and x>4 and 8<y<37:continue
     if slab.contains(q.buffer(1.721)):
      light(x,y,3.343 if f<5 else 4.118)
+     # In 201A the recessed fittings replace the surface-mounted bars.
+     # Keep their existing light sources and ceiling coverage.
+     if f==2 and 0<x<27 and 46<y<88:parts[-1]['Properties']['Transparency']=1
      # Commons and LibTECH share overlapping pools of light. Avoid
      # washing out the laminate and letting it spill across the LCDs.
      study=f==2 and (41<=y<=86 or (x< -9 and y<24))

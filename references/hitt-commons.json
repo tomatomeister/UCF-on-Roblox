@@ -6,5 +6,10 @@
   ["https://library.ucf.edu/about/john-c-hitt-library/","Current program and floor numbers."],
   ["https://assets.ctfassets.net/7obzj0odnsj4/1OYYnH6MeNnm664IZczfji/588778b8c031221d279c4e6bc359f6a8/UCF_Library_Knowledge_Commons.pdf","Borrelli and Partners case study, pages 2 and 3. Warm yellow and gray carpet, contrasting molded seats, screens, desk groupings around a pier under a yellow halo, diagonal shelving and computing spaces. Design-era photography predates later renovations."]
  ],
- "limits":"Local registration, not surveyed. Some table groups offset for clearance. Paired group symbols interpreted as two banks. Monitor counts, colors, materials, printer island function and stock are illustrative. The public diagram simplifies interiors and omits some clearance."
+ "study_field":{
+  "layout":"Follow the map for current table groups and the short runs of Graphic Novels and New Books. Two extra square column symbols at (654,364) and (531,477), paired table at (671,481). Do not transplant the long stack beside the computer aisle from the older photo.",
+  "finishes":"Case study p.2 lower view shows alternating strips of ochre and gray carpet, wine, slate and rust upholstery, lime pads and silver legs. Page 3 shows the simpler tan floor along the computer line, bronze pier cladding, dark rounded worktop, gold drum, caster chairs, mast-mounted white reflectors, yellow screens and recessed fixtures. Color and pattern synthesized locally.",
+  "studio_views_m":{"Arc":[[14.77,70.933,1.453],[12.747,64.398,1.574]],"Stack":[[7.451,68.012,1.426],[14.395,73.846,1.122]],"Pods":[[16.82,64.124,1.413],[12.997,59.53,1.322]]}
+ },
+ "limits":"Local registration, not surveyed. Some table groups offset for clearance. Paired group symbols interpreted as two banks. Screen placement on the computing pods, carpet boundaries, furniture profiles, monitor counts, colors, materials, printer island function and stock are approximate. The photos do not verify present-day finishes or the current window wall. The public diagram omits some clearance."
 }
