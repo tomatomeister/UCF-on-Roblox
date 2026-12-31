@@ -1,0 +1,13 @@
+{
+ "building":"a308490548",
+ "room":"405 · Grant Reading Room",
+ "sources":[
+  ["references/lib4.png","Visitor plan, crop starts at (756,116). Wedge fitted to the existing glass perimeter. Central and window tables shifted slightly for a workable gallery aisle."],
+  ["https://library.ucf.edu/library-spaces/","235 seats on level 4."],
+  ["https://www.ucf.edu/news/ucf-libraries-4th-floor-renovation/","Grant Reading Room, three sides of daylight and 235 seats."],
+  ["https://www.ucf.edu/news/a-sneak-peek-inside-the-john-c-hitt-library-renovation/","2020 UCF photographs by Nick Leyva. Staggered long maple tables, ladder chairs, linen lamps, patterned high booths, dark tub chairs, plum carpet, clerestory, suspended panels and rings, recessed coves and wood cases."]
+ ],
+ "placement":"The plan shows three stepped main rows with 8, 10 and 12 chairs to a side, three shorter tables, six booths, groups of three and four seats, single window seats and two curved corner groups. Combined with the official capacity, the reconstruction assigns 60 long-table seats, 36 short-table seats, 24 booth seats, 24 bucket chairs at round tables, 48 lounge seats in quartets, 26 at windows and 17 on curved runs.",
+ "limits":"Exact seats per bench, colors, table profiles, angular ends, display contents, front opening, pattern scale, lamp count and present furniture are inferred. The architectural photos predate subsequent renovations. Only the interior was fitted to the existing game footprint.",
+ "views_m":{"End":[[1.901,-9.697,1.218],[1.28,-3.353,2.302]],"Room":[[-1.74,-16.934,1.508],[0.31,-4.214,1.467]],"Seats":[[-1.736,-12.221,1.456],[5.438,-4.135,1.375]]}
+}

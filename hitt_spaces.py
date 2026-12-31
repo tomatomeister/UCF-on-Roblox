@@ -16,11 +16,11 @@ def sign(s,text,x,y,z,w,front=False):
 
 def glow(part,intensity=.84,radius=22):
  part['Children']=[dict(ClassName='PointLight',Name='Warm light',Properties=dict(Brightness=intensity*.62,Range=radius,Color=[1,.961,.898]))]
-def lamp(s,x,y,h):
- s.cylinder('Reading lamp foot',x,y,h,.195,.019,'695747')
- s.cylinder('Lamp stem',x,y,h,.029,.392,'806d56')
- s.cylinder('Linen shade',x,y,h+.323,.29,.284,'f7ecd2','SmoothPlastic')
- s.cylinder('Light pool',x,y,h+.317,.266,.019,'fff1c7','Neon')
+def lamp(t,x,y,z):
+ t.cylinder('Reading lamp foot',x,y,z,.185,.022,'46382d')
+ t.cylinder('Lamp stem',x,y,z,.023,.478,'6c5b49')
+ t.cylinder('Grant linen',x,y,z+.391,.346,.236,'ecdccd','SmoothPlastic')
+ t.cylinder('Linen diffuser',x,y,z+.385,.329,.019,'ffe6bf','Neon')
 
 def chair(s,x,y,axis=1,tone=ash,ladder=True,seat=False):
  t=s.child(x,y,axis)
@@ -65,67 +65,205 @@ def bistro(s,x,y,r=.51,h=.704):
  s.cylinder('Tulip stem',x,y,.032,.081,h-.032,'615e58')
  s.cylinder('Circular table',x,y,h,2*r,.058,ash,'Wood',solid=True)
 
-def library405(site):
- """Fit 235 reading positions within the wedge visible on plan 4. Angles follow the facade."""
- s=site.child(17.1,130.4,polar(14*pi/180))
- s.box('Heather carpet',-.691,-.047,.003,23.801,25.782,.025,'796661','Fabric')
- s.box('Mulberry carpet',.16,-.34,.025,17.68,18.544,.022,'75375c','Fabric')
- s.box('Reading room aisle',-1.72,-11.424,.028,2.03,5.53,.022,'75375c','Fabric')
- for side in [-1,1]:
-  x=-12.899 if side<0 else 11.211
-  for i in range(6 if side<0 else 7):
-   y=-13+i*4.898
-   s.box('Millwork pier',x,y,0,.476,1.178,3.429,'ab744e','Wood')
-   s.box('Maple trim',x-side*.24,y,.082,.033,.73,3.191,'bf8e68','Wood')
-   if i==5 and side<0:continue
-   s.box('Maple sill',x+side*.013,y+2.449,.595,.347,3.72,.071,'bf8b5a','Wood')
-   for j in range(3):s.box('Window mullion',x-side*.116,y+1.451+j*.991,.698,.172,.054,2.568,'ded5bd','Metal')
- # The central field has five long tables with blonde wood ladder chairs and fabric shades.
- for i in range(5):
-  x=-7.091+i*3.629
-  s.box('Long reading table',x,-.337,.735,1.284,17.05,.077,'cda374','Wood',solid=True)
-  s.box('Table apron',x,-.337,.598,1.062,16.923,.152,'ac7443','Wood')
+# Grant Reading Room. See lib4.png and hitt-405.json. The three table
+# lengths and seating types are significant wayfinding cues in this room.
+def grant_table(t,n,pitch=.974,short=False):
+ length=n*pitch+.148
+ top='b07a48';frame='81502d'
+ d=.964 if short else 1.28
+ t.box('Group table' if short else 'Long reading table',0,0,.728,d,length,.056,top,'Wood',solid=True)
+ t.box('Edge band',0,0,.706,d-.004,length-.003,.026,'89562f','Wood')
+ for k in (-1,1):
+  t.box('Apron',k*(d/2-.12),0,.596,.059,length-.18,.113,frame,'Wood')
+  t.box('End apron',0,k*(length/2-.086),.611,d-.164,.062,.104,frame,'Wood')
+ for j in range(n//3+1):
+  y=(j/(n//3)-.5)*(length-.22)
+  for k in (-1,1):t.box('Table leg',k*(d/2-.11),y,.048,.088,.088,.671,frame,'Wood')
+ for j in range(n//2):
+  y=(2*j+1-n/2)*pitch
+  t.box('Power plate',0,y+.259,.781,.179,.102,.017,'5c4a3a','Metal')
+  if not short:
+   lamp(t,0,y,.784)
+   if j in (0,n//2-1):glow(t.parts[-1],.82,6)
+ for side in (-1,1):
+  for j in range(n):
+   q=t.child(side*(d/2+.331),(j-(n-1)*.5)*pitch,1j*side)
+   q.box('Reading seat',0,0,.403,.482,.466,.062,'945637','Wood',solid=True,cls='Seat')
+   for k in (-1,1):
+    q.rod('Raked stile',(k*.215,-.239,.048),(k*.215,-.19,.434),.041,frame,'Wood',False,.04)
+    q.rod('Ladder stile',(k*.215,-.19,.434),(k*.233,-.326,1.034),.049,'955f35','Wood',False,.04)
+    q.rod('Front leg',(k*.209,.209,.048),(k*.209,.175,.423),.039,frame,'Wood',False,.04)
+   for k in range(6):
+    h=.29+k*.139
+    y=-.209 if k==0 else -.191-.226*(h-.434)
+    q.rod('Ladder back',(-.217,y,h),(.217,y,h),.044,'985c2e','Wood',False,.048+.005*k)
+
+def low_seat(t,col):
+ t.box('Reading seat',0,0,.368,.536,.506,.086,col,'SmoothPlastic',solid=True,cls='Seat',Transparency=1,CastShadow=False)
+ t.ball('Soft edge',0,.038,.398,.643,.616,.146,col,'SmoothPlastic')
+ t.box('Grant shell',0,-.229,.418,.604,.099,.378,col,'SmoothPlastic')
+ for k in (-1,1):
+  t.rod('Chair runner',(.239*k,.208,.057),(.057*k,0,.389),.042,'4d362c','Wood',False,.063)
+  t.rod('Chair runner',(.239*k,-.208,.057),(.057*k,0,.389),.042,'4d362c','Wood',False,.063)
+
+def grant_group(t,n):
+ # Three-sided tables with crossed timber legs and pale lounge quartets.
+ t.cylinder('Group disk',0,0,.65,.929 if n==3 else .662,.039,'774930','Wood',solid=True)
+ for j in range(n):
+  q=t.child(0,0,polar(j*2*pi/n))
+  q.rod('Star leg',(0,-.33,.043),(0,.294,.652),.069,'4b2c1a','Wood',False,.092)
+  low_seat(q.child(0,-.964 if n==3 else -.849),'25384e' if n==3 else '8e776d')
+
+def grant_booth(t):
+ # The patterned backs stand well above the heads of seated readers.
+ t.box('Study booth table',0,0,.703,1.415,.807,.061,'c59f79','Wood',solid=True)
+ for k in (-1,1):
+  t.cylinder('Booth support',k*.468,0,.046,.076,.661,'584636')
+  q=t.child(0,-k*.869,k)
+  for j in (-1,1):
+   q.box('Reading seat',j*.346,.002,.329,.672,.516,.124,'4c626d','SmoothPlastic',solid=True,cls='Seat')
+   q.cylinder('Pin leg',j*.612,-.146,.038,.029,.302,'3e3a38')
+   q.cylinder('Pin leg',j*.612,.194,.038,.029,.302,'3e3a38')
+   r=q.child(j*.637,-.033,1j*j)
+   r.rod('Circle fabric',(0,-.049,.322),(0,-.049,1.323),.089,'66687b','SmoothPlastic',False,.547)
+  q.rod('Circle fabric',(0,-.271,.334),(0,-.339,1.326),.111,'555969','SmoothPlastic',False,1.392)
+  q.box('Bolster',0,-.173,.433,1.237,.137,.287,'53677a','SmoothPlastic')
+  q.rod('Booth cord',(-.661,-.338,1.319),(.661,-.338,1.319),.063,'515264','SmoothPlastic')
+  q.rod('Seat rail',(-.68,-.242,.315),(.68,-.242,.315),.035,'4a4441')
+
+def grant_lounge(s):
+ # Visitor map crop (756,116), oriented with the long glazing. Anchors
+ # are fitted to the clear distance between the two window walls.
+ def loc(x,y):
+  return (((x-105)*.9703+(745-y)*.24192)/18.97-13.2,((745-y)*.9703-(x-105)*.24192)/20.4-14.65)
+ for x,y in [(260,115),(92,414),(418,328),(457,491),(258,626),(384,598)]:
+  grant_booth(s.child(*loc(x,y),polar(-.328)))
+ for x,y in [(365,103),(321,150),(163,224),(108,280),(179,302),(440,412),(101,496),(334,655)]:
+  a,b=loc(x,y)
+  if y==655:a=.202  # leave the gallery approach clear
+  grant_group(s.child(a,b,polar(.007)),3)
+ for x,y in [(273,188),(377,179),(233,256),(408,252),(77,338),(131,566),
+             (320,570),(474,564),(499,640),(387,684),(219,692),(146,691)]:
+  grant_group(s.child(*loc(x,y),polar(pi/4)),4)
+ # Window seats, with the small side tables between paired seats.
+ for points,axis in [
+  ([(112,133),(175,94),(197,79),(252,44)],-polar(.31)),
+  ([(401,77),(408,98),(418,141),(431,198),(441,235),(456,299),(478,378),
+    (494,450),(506,494),(519,534),(533,600),(540,639),(550,667),(556,707)],1j),
+  ([(553,763),(512,762),(439,755),(400,755),(194,733),(152,733)],polar(-.314)),
+  ([(102,636),(88,591)],-1j)]:
+  for j,(x,y) in enumerate(points):
+   a,b=loc(x,y)
+   low_seat(s.child(a,b,axis*polar(.195 if j%2 else -.195)),'98684c' if j%3 else '435d69')
+ for x,y in [(130,120),(217,63),(416,116),(441,200),(459,281),(488,399),(506,467),
+             (520,512),(540,619),(548,686),(530,767),(422,761),(172,741),(87,617)]:
+  a,b=loc(x,y)
+  s.cylinder('Window table',a,b,.446,.362,.042,'916340','Wood')
+  s.cylinder('Pedestal',a,b,.048,.062,.398,'474140')
+ # Four curved runs at the two corners, away from the window study bar.
+ for x,y,a,n in [(-10.25,9.844,1.465,4),(-8.072,11.25,.889,4),(6.304,15.744,-1.952,4),(9.152,16.054,1.793,5)]:
+  for j in range(n):
+   v=polar(a+(j-(n-1)*.5)*.492)
+   q=s.child(x+1.284*v.real,y+1.284*v.imag,v*1j)
+   q.box('Reading seat',0,0,.268,.488,.511,.169,'8a4543','SmoothPlastic',solid=True,cls='Seat')
+   q.box('Curved lounge',0,0,.129,.641,.604,.298,'8a4543','SmoothPlastic')
+   q.box('Lounge back',0,-.281,.398,.789,.164,.479,'783839','SmoothPlastic')
+   q.cylinder('Foot',0,0,.03,.299,.107,'4f4239')
+
+def reading_lights(s):
+ # UCF photographs show the light well uninterrupted by low cross beams.
+ # Keep the existing roof, clerestory and exterior glass. Fit the floating
+ # panel field between the clerestory walls and hang the rings below it.
+ s.box('Lantern reveal',0,0,4.574,12.914,17.263,.063,'27252a','SmoothPlastic')
+ for j in range(10):
+  x=(j-4.5)*1.283
+  s.box('Cloud panel',x,0,4.518,1.218,17.142,.069,'d9d5d4','SmoothPlastic')
   for k in range(6):
-   y=-8.617+k*3.293
-   for side in [-1,1]:s.box('Table leg',x+side*.477,y,.031,.101,.101,.724,'b58455','Wood')
-  for k in range(9):
-   y=-7.842+k*1.875
-   s.box('Power plate',x,y+.395,.806,.221,.146,.021,'59554d','Metal')
-   lamp(s,x,y,.813)
-  for side in (-1,1):
-   for k in range(18):chair(s,x+side*.996,-8.344+k*.942,1j*side,ash,True,True)
- for i in range(9):
-  for x,direction in [(-11.722,-1),(10.133,1)]:
-   club(s,x,-8.12+i*2.087,1j*direction,('85566b','616c70','6a5a64')[i%3],seat=True)
-   if i%2==0:bistro(s,x,-7.337+i*2.087,.268,.474)
-  x=-11.161+2.578*i;y=11.219+.329*(x+13)
-  club(s,x,y,-polar(.314),'936062' if i%2 else blue,seat=True)
-  if i%2==0:bistro(s,x+.442,y-.808,.328,.535)
- for x,y in [(-11,-11.52),(-7.65,-11.52),(-4.21,-11.52),(2.238,-11.52),(5.614,-11.52),(9.081,-11.52),(7.388,11.023)]:
-  bistro(s,x,y,.583)
-  for j in range(4):
-   v=polar(j*pi/2+pi/4)
-   club(s,x+v.real*1.06,y+v.imag*1.06,v*1j,'476574' if j%2 else '7b4a5c',seat=True)
- # Linear perimeter wash, a clerestory well and ring pendants. Upper glass is below the lantern roof.
- for x in [-9.37,8.997]:
-  s.box('Slate soffit',x,-.776,3.187,4.462,25.87,.23,'506068','Concrete')
-  for a in [-1,1]:
-   s.box('Perimeter cove',x+a*1.629,-.776,3.152,.093,25.87,.052,'fff0cd','Neon')
-  for y in (-9.103,8.519):s.box('Pier',x,y,.032,.323,.419,3.398,'829096','Metal')
+   s.box('Ceiling joint',x,(k-2.5)*2.45,4.507,1.224,.035,.017,'423c3c','Metal')
+ for side in (-1,1):
+  s.box('Sky beam',side*6.881,0,3.131,.317,19.16,.514,'5b7688','Metal')
+  s.box('Sky beam',0,side*9.284,3.131,13.592,.291,.514,'5b7688','Metal')
+  for j in (-1,1):
+   s.rod('Skylight brace',(6.611*side,9.258*j,3.557),(3.956*side,9.258*j,5.109),.102,'759399','Metal',False,.107)
+ for x,y in [(-6.92,3.09),(-6.85,-5.16),(5.14,7.17),(5.08,-9.09)]:
+  s.box('Reading pier',x,y,.025,.742,.756,3.516,'658093','SmoothPlastic',solid=True)
+  s.box('Pier shoe',x,y,.032,.752,.766,.113,'48494c','Metal')
  for y in (-6.22,-.104,6.015):
   for x in (-4.75,.105,4.95):
-   s.ring('Reading pendant',x,y,2.989,.672,.064,.087,'fff1cf','Neon',n=18)
+   s.ring('Reading pendant',x,y,3.112,.917,.079,.094,'fff1d7','Neon',n=26)
+   s.cylinder('Ring canopy',x,y,4.464,.261,.061,'c1bcbc','SmoothPlastic')
    for j in range(3):
-    v=polar(j*2*pi/3)*.645
-    s.cylinder('Pendant drop',x+v.real,y+v.imag,3.068,.018,1.272,'7c817d')
-   light=s.cylinder('Indirect light',x,y,3.119,.134,.029,white,'SmoothPlastic',Transparency=1)
-   light['Children']=[dict(ClassName='PointLight',Name='Soft light',Properties=dict(Brightness=.623,Range=26,Color=[1,.958,.899]))]
- for y in (-9.516,-3.005,3.023,9.497):
-  s.box('Clerestory beam',0,y,3.221,14.84,.338,.434,'d4d1c6')
- for x in (-10.138,.394,9.291):
-  for y in (-11.136,11.156):
-   glow(s.cylinder('Ceiling wash',x,y,2.969,.263,.06,'fff5e2','Neon'),.93,29)
- sign(s,'405   /   READING ROOM',-1.62,-14.457,2.361,6.21)
+    v=polar(j*2*pi/3)*.878
+    s.rod('Pendant drop',(x+v.real,y+v.imag,3.192),(x+.087*v.real,y+.087*v.imag,4.48),.015,'999c98')
+   glow(s.cylinder('Indirect light',x,y,3.193,.134,.029,white,'SmoothPlastic',Transparency=1),.925,25)
+ # Acoustical tile and recessed oval coves beyond the lantern.
+ for x,y,w,d in [(-10.01,-.476,5.974,24.601),(9.073,-.216,4.129,24.081),(-.92,-11.893,14.132,5.001),(.19,10.959,14.343,3.142)]:
+  s.box('Slate soffit',x,y,3.164,w,d,.225,'495568','SmoothPlastic')
+  for i in range(int(d/1.6)):
+   s.box('Acoustic seam',x,y-d/2+.65+1.6*i,3.154,w,.025,.016,'34404c','Metal')
+   if i%2==0:s.box('Perimeter wash',x,y-d/2+.924+1.6*i,3.139,min(2.636,w-.421),.068,.029,'fff3de','Neon')
+ for x,y,d in [(-10.094,-6.164,4.22),(-9.634,3.82,4.878),(8.624,4.92,4.159),(2.541,-11.886,4.436)]:
+  s.cylinder('Light rim',x,y,3.102,d,.081,'ffe9c3','Neon')
+  s.cylinder('Cove',x,y,3.067,d-.182,.088,'dbd1bf','SmoothPlastic')
+  for i in (-1,0,1):s.box('Cove seam',x+.93*i,y,3.059,.033,d-.211-.546*abs(i),.019,'393638','Metal')
+  glow(s.cylinder('Ceiling wash',x,y,3.043,.162,.033,'fff6d7','Neon'),.723,19)
+
+def library405(site):
+ s=site.child(17.1,130.4,polar(14*pi/180))
+ # Cover the diagonal floor all the way from the gallery to the north glass.
+ for i in range(12):
+  x=-12.144+2.025*i
+  bottom=-18.586-.319*x
+  top=16.626+.329*x
+  s.box('Grant carpet',x,(bottom+top)/2,.003,2.025,top-bottom,.022,'655a58','SmoothPlastic')
+ for x,y,w,d in [(-3.669,-.842,4.466,11.553),(.375,-.958,3.622,13.176),(4.034,-1.065,3.696,14.674)]:
+  s.box('Grant plum',x,y,.024,w,d,.023,'702453','SmoothPlastic')
+ # Freestanding lamps inside the group seating, clear of the main route.
+ for x,y in [(1.727,-10.867),(-5.826,5.196),(6.284,2.684)]:
+  s.cylinder('Reading floor lamp',x,y,.038,.422,.033,'a38b6b')
+  s.cylinder('Brass standard',x,y,.069,.026,1.769,'b39c73')
+  s.cylinder('Grant linen',x,y,1.458,.592,.408,'eee1c5','SmoothPlastic')
+  glow(s.cylinder('Linen diffuser',x,y,1.453,.541,.021,'ffe8bd','Neon'),.37,9)
+ # Table lengths step out from the center of the field.
+ for x,y,n in [(-4.061,-1.007,8),(.126,-1.037,10),(3.739,-1.011,12)]:
+  grant_table(s.child(x,y),n)
+ for x,y,a in [(-.341,10.612,0),(-7.953,-9.456,-.947),(5.316,-15.516,.313)]:
+  grant_table(s.child(x,y,polar(a)),6,.692,True)
+ grant_lounge(s)
+ reading_lights(s)
+ grant_walls(s)
+
+def grant_walls(s):
+ # Red reveals between the lit wood display piers. No changes to the
+ # floor-to-ceiling exterior glass or the perimeter window positions.
+ for side,x,ys in [(-1,-12.763,[-12.385,-4.895,1.627,7.963]),(1,11.016,[-18.76,-11.634,-4.108,3.902,9.64,15.413])]:
+  for i,y in enumerate(ys):
+   q=s.child(x,y,1j*side)
+   q.box('Merlot return',0,-.136,.052,2.357,.093,3.449,'682937','SmoothPlastic')
+   q.box('Author case',0,0,.036,1.231,.258,3.428,'965d36','Wood')
+   q.box('Case reveal',0,.142,.472,1.018,.034,1.007,'3e2d26','Wood')
+   for k in range(3):
+    q.box('Display shelf',0,.184,.475+.331*k,1.047,.232,.026,'a97549','Wood')
+    for j in range(6):
+     q.box('Publication',-.413+.132*j,.197,.503+.331*k,.116,.132,.231+.023*((i+k+j)%4),('624638','877053','314555','ba9c6c','494b4c')[(i+j+2*k)%5],'SmoothPlastic')
+   q.box('Return vent',0,.141,2.245,.599,.033,.237,'382d29')
+   light=q.box('Case light',0,.202,3.053,.88,.076,.041,'ffe1ac','Neon')
+   glow(light,.724,7.5)
+ for a,b in [((-12.88,-14.493),(-4.45,-17.351)),((-.639,-18.593),(11.066,-22.433))]:
+  v=complex(*b)-complex(*a)
+  t=s.child(*xy(complex(*a)+v*.5),v)
+  t.box('Reading room wall',0,0,.011,abs(v),.171,3.458,'733345','SmoothPlastic',solid=True)
+  t.box('Reading baseboard',0,.092,.037,abs(v),.043,.116,'51333a','Metal')
+  t.box('Picture rail',0,.09,2.992,abs(v),.068,.068,'bd9768','Wood')
+ q=s.child(-2.544,-17.972,polar(-.315))
+ q.box('Reading header',0,0,2.613,4.033,.282,.853,'6f303e','SmoothPlastic')
+ q.label('Reading room','405    READING ROOM',0,-.164,2.78,3.125,.314,'f1e2cf',face='Back')
+ q.box('Quiet sign',1.41,.927,.094,.633,.068,1.341,'231e26','SmoothPlastic')
+ q.label('Quiet message','Peace &\nQuiet &\nSilence &\nStudy.',1.41,.887,.528,.49,.668,'efeadb',face='Back')
+ for k in (-1,1):
+  q.box('Sign post',1.41+k*.309,.927,.025,.038,.049,1.423,'241f22','Metal')
+  q.box('Sign foot',1.41+k*.309,.927,.025,.063,.61,.044,'241f22','Metal')
+
 
 def arc_sofa(s,x,y,angle,count,*,outward=False):
  # The Union entrance has both wrap-around and concave upholstered bays.

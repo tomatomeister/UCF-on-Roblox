@@ -79,6 +79,24 @@ local function carpet(index)
     r=50+base+sweep*11
     g=38+base+loops*12
     b=55+base+loops*26
+   elseif index==10 then
+    r=78+grain*.82
+    g=21+grain*.54
+    b=61+grain*.76
+   elseif index==11 then
+    -- Offset medallions on the high-backed reading booths.
+    local u=x%42.67-21.335
+    local v=(y+math.floor(x/42.67)*21.335)%42.67-21.335
+    local c=if u*u+v*v<323 then 109 else 61
+    r=c+grain*.46
+    g=c+6+grain*.46
+    b=c+14+grain*.42
+   elseif index==12 then
+    local loop=math.abs(math.noise(x/31,y/35,7)-.12)<.11
+    local rift=loop and 17 or 0
+    r=85+grain*.76-rift*.35
+    g=68+grain*.76+rift*.5
+    b=70+grain*.76+rift
    elseif index>=3 then
     r,g,b=commons(index,x,y,grain)
    elseif index==2 then
@@ -103,6 +121,79 @@ local function carpet(index)
  local ok,c=service:CreateDataModelContentAsync(Content.fromObject(img))
  img:Destroy()
  if ok==Enum.CreateContentResult.Success then return c end
+end
+
+local function bake(mesh)
+ local ok,content=service:CreateDataModelContentAsync(Content.fromObject(mesh))
+ mesh:Destroy()
+ if ok~=Enum.CreateContentResult.Success then return end
+ local part=service:CreateMeshPartAsync(content,{CollisionFidelity=Enum.CollisionFidelity.Box})
+ part.CanCollide=false
+ part.CanTouch=false
+ part.CanQuery=false
+ part.Anchored=true
+ part.CastShadow=false
+ part.Color=Color3.new(1,1,1)
+ part.Material=Enum.Material.Fabric
+ part.Name="Carpet finish"
+ return part
+end
+
+-- Sweep the turned-over lip and flared back around a shallow bucket.
+-- All three chair colors share one mesh. The seat still works without it.
+local function shell()
+ local mesh=service:CreateEditableMesh()
+ if not mesh then return end
+ local profile={
+  {.67,0},{.82,.04},{.91,.24},{1,.91},{.994,.973},{.95,1},
+  {.905,.986},{.875,.924},{.79,.318},{.732,.19},{.67,.125}
+ }
+ local prev=nil
+ for i=0,28 do
+  local a=(i/14-1)*2.195
+  local h=.43+.57*(.5+.5*math.cos(a*math.pi/2.195))^1.8
+  local row={}
+  for j,p in profile do
+   -- MeshPart retains the mesh origin. Center the profile about
+   -- the seat so the shell meets the pad at its lower rim.
+   local v=Vector3.new(p[1]*math.sin(a),p[2]*h-.5,p[1]*math.cos(a)-.207)
+   row[j]=mesh:AddVertex(v)
+  end
+  if prev then
+   for j=1,#row do
+    local k=j%#row+1
+    mesh:AddTriangle(prev[j],row[j],row[k])
+    mesh:AddTriangle(prev[j],row[k],prev[k])
+   end
+  else
+   for j=2,#row-1 do mesh:AddTriangle(row[1],row[j+1],row[j]) end
+  end
+  prev=row
+ end
+ for j=2,#prev-1 do mesh:AddTriangle(prev[1],prev[j],prev[j+1]) end
+ return bake(mesh)
+end
+
+-- One closed, tapered shade for both the desk and floor lamps.
+local function shade()
+ local mesh=service:CreateEditableMesh()
+ if not mesh then return end
+ local top=mesh:AddVertex(Vector3.new(0,.5,0))
+ local base=mesh:AddVertex(Vector3.new(0,-.5,0))
+ local lastA,lastB
+ for i=0,32 do
+  local u=Vector3.new(math.sin(i*math.pi/16),0,math.cos(i*math.pi/16))
+  local a=mesh:AddVertex(u*.5-Vector3.yAxis*.5)
+  local b=mesh:AddVertex(u*.305+Vector3.yAxis*.5)
+  if lastA then
+   mesh:AddTriangle(lastA,a,b)
+   mesh:AddTriangle(lastA,b,lastB)
+   mesh:AddTriangle(top,lastB,b)
+   mesh:AddTriangle(base,a,lastA)
+  end
+  lastA,lastB=a,b
+ end
+ return bake(mesh)
 end
 
 local function plane(nx,nz,rounded)
@@ -153,22 +244,12 @@ local function plane(nx,nz,rounded)
   local center=mesh:AddVertex(Vector3.new(0,-.025,0))
   mesh:AddTriangle(rows[0][0],rows[0][nx],center)
  end
- local ok,content=service:CreateDataModelContentAsync(Content.fromObject(mesh))
- mesh:Destroy()
- if ok~=Enum.CreateContentResult.Success then return end
- local part=service:CreateMeshPartAsync(content,{CollisionFidelity=Enum.CollisionFidelity.Box})
- part.CanCollide=false
- part.CanTouch=false
- part.CanQuery=false
- part.Anchored=true
- part.CastShadow=false
- part.Color=Color3.new(1,1,1)
- part.Material=Enum.Material.Fabric
- part.Name="Carpet finish"
- return part
+ return bake(mesh)
 end
 
 local palette={
+ ["Grant shell"]=13,["Grant linen"]=14,
+ ["Grant plum"]=10,["Circle fabric"]=11,["Grant carpet"]=12,
  ["Candy stripe"]=8,["Lounge field"]=9,
  ["Commons weave"]=3,["Commons sand"]=4,
  ["Rust weave"]=5,["Slate weave"]=6,["Wine weave"]=7,
@@ -185,6 +266,25 @@ return function(building,preview)
  local function install(p)
   if not p.Parent or p:FindFirstChild("Carpet finish") then return end
   local index=palette[p.Name]
+  if index==13 or index==14 then
+   local create=if index==13 then shell else shade
+   if templates[index]==nil then templates[index]=create() or false end
+   if not templates[index] or not p.Parent then return end
+   local part=templates[index]:Clone()
+   part.Color=p.Color
+   part.Material=Enum.Material.SmoothPlastic
+   if index==13 then
+    part.Size=Vector3.new(.728,.508,.655)*3.57
+    part.CFrame=p.CFrame*CFrame.new(0,-.058,-.784)
+   else
+    part.Size=Vector3.new(p.Size.Y,p.Size.X,p.Size.Z)
+    part.CFrame=CFrame.new(p.Position)
+   end
+   part.Parent=p
+   p.LocalTransparencyModifier=1
+   status.areas+=1
+   return
+  end
   if textures[index]==nil then textures[index]=carpet(index) or false end
   local tex=textures[index]
   if not tex then status.fallback=true return end
@@ -196,7 +296,7 @@ return function(building,preview)
   overlay.Size=Vector3.new(p.Size.X,.043,p.Size.Z)
   overlay.CFrame=p.CFrame*CFrame.new(0,p.Size.Y/2-.006,0)
   overlay.TextureContent=tex
-  if index>=5 and index<=8 then
+  if (index>=5 and index<=8) or index==11 then
    local reverse=overlay:Clone()
    reverse.CFrame=p.CFrame*CFrame.Angles(math.pi,0,0)*CFrame.new(0,p.Size.Y/2-.006,0)
    reverse.Parent=p

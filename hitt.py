@@ -332,7 +332,7 @@ def lantern(put,parts):
  t.box('Reading lantern',0,0,north_height+1.672,14.603,19.529,.183,'a5b5b6','Metal',solid=True)
  t.box('Light well',0,0,north_height+1.608,14.111,18.996,.069,'d8e0de')
  for y in (-6.22,-.104,6.015):
-  t.box('Tie beam',0,y,north_height+.503,14.259,.272,.241,'ebe8e2')
+  t.box('Tie beam',0,y,north_height+1.043,14.259,.272,.241,'ebe8e2')
 def interior(put,parts,fill,g):
  from hitt_spaces import collective,sign
  from details import pair
