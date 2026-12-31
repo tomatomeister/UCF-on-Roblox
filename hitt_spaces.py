@@ -127,75 +127,173 @@ def library405(site):
    glow(s.cylinder('Ceiling wash',x,y,2.969,.263,.06,'fff5e2','Neon'),.93,29)
  sign(s,'405   /   READING ROOM',-1.62,-14.457,2.361,6.21)
 
-def arc_sofa(s,x,y,angle,n=10):
- tones=['a8465d','873d58','ca884c','783d51','a53b61','be5965','943d64']
- for j in range(n):
-  a=polar(angle+(j-(n-1)/2)*.279)
-  seat=s.child(x+a.real*1.941,y+a.imag*1.941,a*1j)
-  seat.box('Curved banquette',0,0,.139,.564,.789,.334,red,'SmoothPlastic',solid=True)
-  seat.box('Seat plinth',0,0,.083,.529,.714,.121,'53343b','Metal')
-  seat.box('Banquette back',0,-.336,.447,.654,.159,.544,'88394a','SmoothPlastic')
-  for t in range(5):
-   seat.box('Striped textile',-.252+t*.126,-.247,.485,.123,.024,.477,tones[(t+j*3)%len(tones)],'SmoothPlastic')
- bistro(s,x,y,.52,.524)
+def arc_sofa(s,x,y,angle,count,*,outward=False):
+ # The Union entrance has both wrap-around and concave upholstered bays.
+ # The backs share one curved line, even on the outside of the S.
+ for j in range(count):
+  v=polar(angle+(j-(count-1)*.5)*pi/7)
+  direction=1 if outward else -1
+  r=1.295+direction*.248
+  q=s.child(x+r*v.real,y+r*v.imag,-1j*direction*v)
+  width=.457*(r+.286)
+  q.box('Curved banquette',0,0,.155,.45*(r-.286),.536,.285,'71213b','SmoothPlastic',
+        solid=True,cls='Seat',CanTouch=False,Transparency=1,CastShadow=False)
+  q.box('Cushion',0,0,.176,width,.597,.264,'71213b','SmoothPlastic')
+  q.box('Upholstered deck',0,.004,.131,width-.016,.597,.162,'691934','SmoothPlastic')
+  q.cylinder('Sofa glide',0,.212,.042,.049,.116,'807769')
+  q.cylinder('Sofa glide',0,-.226,.042,.049,.116,'807769')
+  # Split the curved front and back into shorter chords. The rolled
+  # leading edge and narrow patterned faces continue between seats.
+  for k in (-1,1):
+   a=v*polar(k*pi/28)
+   u=s.child(x+1.295*a.real,y+1.295*a.imag,-1j*direction*a)
+   lip=.587
+   span=.226*(1.295+direction*lip)
+   u.box('Seat fascia',0,lip-.093,.161,span,.182,.26,'731b35','SmoothPlastic')
+   u.rod('Waterfall seam',(-span/2,lip-.022,.387),(span/2,lip-.022,.387),.096,'83243f','SmoothPlastic')
+   u.rod('Candy stripe',(0,.022,.413),(0,-.045,.929),.165,'782344','SmoothPlastic',False,.306)
+   u.rod('Burgundy piping',(-.148,-.045,.928),(.148,-.045,.928),.037,'6b1b38','SmoothPlastic')
+  if j in (0,count-1):
+   a=(-1 if j==0 else 1)*(-direction)
+   q.box('Low bolster',a*(width*.5-.064),.023,.428,.131,.561,.159,'812342','SmoothPlastic')
+   q.rod('Bolster welt',(a*(width*.5-.064),-.235,.584),(a*(width*.5-.064),.305,.584),.122,'922941','SmoothPlastic')
+
+def scoop(s,x,y,u,tone='9a984e'):
+ # Splayed legs and a low, continuous tub back, as in the UCF desk photo.
+ q=s.child(x,y,u)
+ q.box('Lounge seat',0,0,.369,.589,.499,.091,tone,'SmoothPlastic',solid=True,cls='Seat',CanTouch=False)
+ q.ball('Oval cushion',0,.018,.416,.781,.684,.147,tone,'SmoothPlastic')
+ q.ball('Upholstered shell',0,-.007,.362,.808,.695,.171,tone,'SmoothPlastic')
+ for a in (-1,1):
+  for b in (-1,1):
+   q.rod('Splayed leg',(.29*a,.259*b,.036),(.224*a,.19*b,.331),.042,'a47745','Wood')
+ for i in range(-3,4):
+  w=q.child(0,0,polar(i*.458))
+  top=.816-.013*i*i
+  w.rod('Tub shell',(0,-.305,.369),(0,-.389,top-.035),.098,tone,'SmoothPlastic',False,.195)
+  w.ball('Rolled upholstery',0,-.389,top-.039,.236,.115,.116,tone,'SmoothPlastic')
+
+def lobby_group(s,x,y,angle,n):
+ t=s.child(x,y,polar(angle))
+ t.cylinder('Lounge table',0,0,.53,.947,.045,'805431','Wood',solid=True)
+ t.cylinder('Table foot',0,0,.04,.518,.026,'41382e','Metal')
+ t.cylinder('Pedestal',0,0,.045,.074,.504,'493a31')
+ for i in range(n):
+  a=polar(2*pi*i/n)
+  scoop(t,a.real*1.05,a.imag*1.05,a*1j,'807637' if i%2 else '737238')
 
 def circulation(s):
- # Central clear aisle runs along x=0. Curved banquettes behind the entry.
+ # UCF visitor map at the Union entrance. Preserve the approach to
+ # the gates at x=0, with the S lounge and Access Services to the east.
  for x in (-2.55,2.55):
   s.box('Portal pedestal',x,107.445,.063,.104,.63,1.46,'b4bdc0','Metal',solid=True)
   s.box('Reader',x,107.424,1.204,.153,.559,.187,ink,'Metal')
   s.box('Lamp',x,107.443,1.531,.099,.398,.025,'f7f4db','Neon')
  s.box('Entry brick',-.107,108.857,.015,8.75,2.597,.028,'a47b5c','Brick')
- for x,y,a in [(5.56,104.366,0),(5.5,93.44,-1.57),(-2.411,101.819,pi)]:
-  s.cylinder('Lounge rug',x,y,.011,6.007,.027,'35424c','Fabric')
-  arc_sofa(s,x,y,a,9)
- for x,y in [(2.911,98.817),(3.121,101.312),(10.74,89.21),(-2.89,97.42)]:
-  club(s,x,y,polar(.7),amber)
-  club(s,x+2.02,y,-polar(.667),amber)
-  bistro(s,x+1.01,y+.15,.39,.548)
- # Scope of the desk and back shelving follows the curved service zone on floor 2.
- s.box('Circulation back wall',17.274,99.936,0,.281,18.517,3.375,'b79c74','Wood',solid=True)
- for i in range(11):
-  y=91.825+i*1.548
-  s.box('Case divider',16.93,y,0,.612,.055,2.455,ash,'Wood')
+ s.box('Lobby linoleum',5.683,97.782,.001,21.806,19.551,.017,'d5ba91','SmoothPlastic',CastShadow=False)
+ # Tapered rug ends under the ceiling clouds. The fine heathered
+ # pattern is applied in Finishes with a dark solid fallback.
+ for x,y,w,d in [(5.39,94.727,7.114,7.51),(5.56,102.935,6.919,7.048),(-2.671,100.421,5.31,9.709)]:
+  s.box('Lounge field',x,y,.019,w,d,.021,'342938','SmoothPlastic',Transparency=1,CastShadow=False)
+  # Underlay keeps the grouping legible on devices without image support.
+  s.ball('Lounge radius',x,y,.018,w*.776,d*.85,.037,'342938','SmoothPlastic',CastShadow=False)
+ # Two facing half circles turn into one another at the S. The
+ # upholstered exterior of the lower bend wraps the cobalt pier.
+ arc_sofa(s,4.613,94.771,pi*1.235,8,outward=True)
+ arc_sofa(s,6.786,96.122,pi*.219,7)
+ arc_sofa(s,5.941,103.947,.125,9)
+ arc_sofa(s,-2.418,102.703,pi*.941,7)
+ lobby_group(s,4.537,99.156,-.27,3)
+ lobby_group(s,7.22,101.327,.336,3)
+ lobby_group(s,-2.823,97.75,.54,2)
+ lobby_group(s,11.675,90.015,0,2)
+ for x,y in [(8.73,105.562),(-3.55,95.056),(4.613,94.771),(8.689,90.96),(21.39,102.435)]:
+  s.box('Blue pier',x,y,0,.698,.724,3.435,'103c93','SmoothPlastic',solid=True)
+  s.box('Pier base',x,y,0,.714,.746,.111,'2b2d39','Metal')
+ service_counter(s)
+ lobby_ceiling(s)
+
+def service_counter(s):
+ # Pale millwork, open holds shelving and a lower accessible section at
+ # the north end. The staff access leaf is closed and has no room behind it.
+ s.box('Circulation back wall',17.274,99.936,0,.281,18.517,3.405,'897d71','Concrete',solid=True)
+ s.box('Case backing',17.092,98.062,.099,.122,12.205,2.248,'573d26','Wood')
+ for i in range(12):
+  y=92.003+i*1.009
+  s.box('Case divider',16.805,y,.075,.547,.035,2.294,'926940','Wood')
+  for k in range(6):
+   s.box('Hold shelf',16.808,y+.505,.114+.443*k,.563,1.02,.033,'b78a54','Wood')
+   if k<5 and (i*7+k*3)%11<3:
+    for j in range(3+(i+k)%3):
+     s.box('Hold volume',16.774,y+.15+.084*j,.148+.443*k,.299,.079,.291+.036*((i+k+j)%3),('7b4f3e','314552','a99375','bdb19c','4d6262')[(i+2*k+j)%5])
+  s.box('Cubby marker',16.528,y+.035,1.807,.02,.115,.065,'e6dfc6')
+ s.box('Case divider',16.805,104.111,.075,.547,.035,2.294,'926940','Wood')
+ s.box('Staff frame',17.042,105.389,.012,.16,1.312,2.327,'232328','Metal')
+ s.box('Staff door',16.96,105.389,.036,.052,1.168,2.222,'686458','Wood')
+ s.box('Staff vision panel',16.923,105.389,.714,.027,.973,1.431,'849596','Glass',Reflectance=.085)
+ s.box('Lever',16.882,105.872,1.004,.114,.142,.042,'d2ccb8','Metal')
+ s.box('Service soffit',16.684,99.958,2.393,.867,18.367,.986,'908b82')
+ s.label('Service shadow','Circulation',16.231,99.396,2.409,6.72,.556,'493e36',axis=1j)
+ s.label('Service name','Circulation',16.214,99.42,2.428,6.72,.556,'f6f7fa',axis=1j)
+ # Chord widths follow the *outside* of the ellipse, closing the old gaps.
+ # Keep the worktop continuous across the grain changes in the boards.
+ def edge(j,offset):
+  a=pi+.99*pi*(j/24-.5)
+  return complex(16.761+(6.285+offset)*cos(a),99.838+(7.927+offset)*sin(a))
+ timber=('8e552d','965e38','915c35','a46d43','935d35','9c653a','8d562e')
+ for j in range(24):
+  a,b=edge(j,0),edge(j+1,0)
+  t=s.child(*xy((a+b)*.5),b-a)
+  w=abs(b-a)
+  h=.769 if j<4 else 1.069
+  t.box('Circulation counter',0,0,.045,w+.069,.814,h-.079,'73482c','Wood',solid=True)
+  t.box('Maple top',0,0,h-.048,w+.081,.957,.061,'a06e46','Wood')
+  t.box('Recessed toe',0,-.404,.024,w+.072,.032,.085,'604329','Wood')
   for k in range(5):
-   s.box('Hold shelf',16.925,y+.748,.123+.474*k,.652,1.52,.049,'caa77c','Wood')
-   if (k+i)%3!=1:
-    for j in range(7):
-     s.box('Hold volume',16.811,y+.147+.153*j,.172+.474*k,.314,.139,.258+.039*((i+k+j)%3),['665955','44606a','c6a170','bfb597','715746','586242'][(i+2*k+j)%6],'SmoothPlastic')
- s.box('Service soffit',16.586,99.958,2.529,.623,18.367,.793,'a7a49c')
- s.label('Service name','Circulation',16.239,99.672,2.638,5.556,.594,white,axis=1j)
- for j in range(19):
-  a=polar(pi+(.99*(j/18-.5)*pi))
-  q=complex(16.761,99.838)+6.285*a.real+7.927j*a.imag
-  v=complex(-6.285*a.imag,7.927*a.real);v/=abs(v)
-  t=s.child(*xy(q),v)
-  width=.165*abs(complex(-6.285*a.imag,7.927*a.real))
-  t.box('Circulation counter',0,0,.027,width+.02,.823,.965,'ae7644','Wood',solid=True)
-  t.box('Maple top',0,0,.978,width+.155,.987,.078,ash,'Wood')
-  t.box('Recessed toe',0,-.414,.024,width,.054,.098,ink,'Metal')
-  if j%4==1:
-   t.box('Desk stand',0,0,1.062,.208,.188,.239,'606460','Metal')
-   t.box('Desk monitor',0,.011,1.232,.727,.088,.421,ink)
-   t.box('Scanner',.433,-.142,1.062,.227,.307,.147,'3b4043')
- # Vary the profiles of the blue-green acoustic blades without closing the clear center aisle.
- for i in range(32):
-  x=-4.76+i*.665
-  y=99.237+.52*sin(i*.472)
-  d=18.144-1.72*cos(i*.5)
-  if i<4:d-=1.384
-  if x>12:d-=1.51
-  s.box('Felt baffle',x,y,3.087+.087*sin(i*.486),.058,d,.414,'3f6469' if i%4 else '547676','SmoothPlastic')
- for x,y in [(1.318,104.411),(6.141,95.07),(1.168,91.591),(11.1,101.447)]:
-  s.box('Acoustic raft',x,y,2.993,3.756,5.34,.137,'ece7d9')
-  glow(s.cylinder('Downlight',x,y,2.95,.178,.048,'fffbee','Neon'),1.26,32)
-  for dx in [-1.166,1.166]:
-   s.box('Recessed strip',x+dx,y,2.976,.085,3.912,.029,'fffce7','Neon')
- for x,y in [(3.76,98.574),(14.627,95.587),(16.133,104.724),(-2.44,101.568)]:
-  glow(s.cylinder('Lobby light',x,y,2.968,.18,.068,'fff3d8','Neon'),1.33,28)
- for x,y in [(8.73,105.562),(-3.55,95.056),(8.689,90.96),(21.39,102.435)]:
-  s.box('Blue pier',x,y,0,.656,.583,3.527,'195787','Concrete',solid=True)
-  s.box('Pier base',x,y,0,.676,.603,.158,'b8b5a8','Metal')
+   t.box('Maple stave',(k-2)*(w+.073)/5,-.409,.106,(w+.073)/5,.035,h-.153,timber[(j*2+k*3)%7],'Wood')
+  if j in (6,11,16,20):
+   t.box('Desk stand',0,.207,h,.209,.184,.201,'404147','Metal')
+   t.box('Desk monitor',0,.211,h+.184,.521,.063,.307,'1c2024')
+   t.box('Scanner',.374,.036,h+.015,.124,.181,.105,'303233')
+  if j==14:
+   t.box('Return surround',0,-.433,.794,.557,.028,.171,'4e3e28','Metal')
+   t.box('Book return slot',0,-.449,.814,.478,.019,.109,'181715')
+
+def lobby_ceiling(s):
+ # The dark plenum above the teal blades and the luminous, D-ended
+ # islands are prominent even from the entry turnstiles.
+ s.box('Open plenum',5.549,98.158,3.403,21.563,19.766,.04,'191b23','SmoothPlastic')
+ for i in range(36):
+  y=88.752+i*.537
+  x=5.384+.311*cos(i*.438)
+  w=20.45-.985*cos(i*.46)
+  if y>105:w-=1.8
+  z=3.057+.104*sin(i*.505)
+  s.box('Felt baffle',x,y,z,w,.043,3.406-z,'12313d' if i%5 else '132c37','SmoothPlastic')
+  if i%3==0:
+   for j in range(4):
+    xx=-2.232+j*4.871+(i%2)*1.044
+    s.cylinder('Track head',xx,y+.241,2.999,.123,.398,'282831')
+    s.cylinder('Track lens',xx,y+.241,2.991,.109,.018,'fff4dd','Neon')
+ for x in (-2.86,2.164,6.831,10.852,14.924):
+  s.box('Cross channel',x,98.241,3.306,.054,18.798,.048,'353941','Metal')
+ for x,y,w,d,side in [(5.51,94.205,4.831,3.051,-1),(3.953,103.779,7.651,3.455,1),
+                      (12.91,98.82,5.531,4.053,0),(12.678,105.677,4.953,2.689,0)]:
+  z=2.817
+  q=s.child(x,y)
+  q.box('Acoustic raft',0,0,z,w,d,.106,'e6e2db','SmoothPlastic')
+  if side:q.cylinder('Curved raft end',side*w/2,0,z+.002,d,.101,'e6e2db','SmoothPlastic')
+  glow(q.cylinder('Downlight',0,0,z-.021,.143,.026,'fffbee','Neon'),.53,20)
+  for k in (-1,1):
+   q.box('Recessed strip',0,k*d*.316,z-.012,w-.439,.073,.019,'fffdf6','Neon')
+   q.box('Raft joint',0,k*d*.146,z-.006,w,.016,.015,'918d83','Metal')
+   q.box('Vent frame',k*w*.312,.095,z-.018,.477,.391,.026,'adaaa1','Metal')
+   for j in (-1,0,1):
+    q.box('Air slot',k*w*.312,.095+j*.089,z-.025,.369,.027,.016,'706e67','Metal')
+ for x,y in [(3.76,98.574),(14.627,95.587),(15.177,102.724),(-2.44,101.568)]:
+  glow(s.cylinder('Lobby light',x,y,3.113,.157,.068,'fff3d8','Neon'),.701,23)
+
+
 def shelving(s,x,y,n=1,angle=0):
  for i in range(n):
   t=s.child(x,y,polar(angle)).child((i-(n-1)/2)*1.979,0)

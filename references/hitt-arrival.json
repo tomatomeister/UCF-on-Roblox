@@ -1,10 +1,13 @@
 {
  "building":"a308490548",
- "plan":"references/lib2.png. Public floor plan anchors the café and lending zone relative to the pond entrance.",
+ "plan":"references/lib2.png. Public floor plan anchors the café and lending zone relative to the pond entrance. The Union-side diagram shows the Access Services arc, S-shaped seating, chair groups and portal.",
  "observations":[
+  ["https://www.ucf.edu/news/a-sneak-peek-inside-the-john-c-hitt-library-renovation/","Nick Leyva's Circulation photograph. Burgundy curved seats around blue columns, striped backs, apple chairs, sinuous blue carpet, blades perpendicular to the desk, dark plenum and curved white islands."],
+  ["https://fp.ucf.edu/wp-content/uploads/projects/072220%20Neighborhood%20Meetingx.pdf#page=26","July 2020 Phase 1A photograph. Narrow maple boards on the rounded desk, lower accessible section, return slot, open cubbies, staff door and triangular splayed chair legs."],
   ["https://library.ucf.edu/about/john-c-hitt-library/","Second-floor service and café names."],
   ["https://www.barniescoffee.com/blogs/blog/big-things-brewing-at-barnies","Design rendering, not a survey. Bean pattern with inset title, paired pale menus, brass dome pendants, white counter, light woods, plants and a two-level coffee display."],
   ["https://zsr.wfu.edu/inside/2023/aserl-fall-meeting-2023/","IMG_0988.jpg, 2023 visit. Three overhead screens with equipment graphics and welcome panel, four dark charging carts, neutral background."]
  ],
- "estimates":"Service counter dimensions, inventory, illustrated menu and equipment categories, chairs, terminal locations, lighting and entrance hardware. Screens are static. No pricing, live availability or purchase functions."
+ "lobby_views_m":{"Hall":[[-0.735,94.18,1.236],[10.18,95.159,2.338]],"Desk":[[5.016,101.654,1.502],[12.29,98.154,1.601]]},
+ "estimates":"The photos predate current use. Circulation lettering follows the photographed counter. The visitor map labels the area Access Services. Pier alignment, rug shapes, textile repeats, exact banquette lengths and staff door position are approximate. Service counter dimensions, inventory, illustrated menu and equipment categories, chairs, terminal locations, lighting and entrance hardware. Screens are static. No pricing, live availability or purchase functions."
 }
