@@ -98,8 +98,8 @@ def grant_table(t,n,pitch=.974,short=False):
     y=-.209 if k==0 else -.191-.226*(h-.434)
     q.rod('Ladder back',(-.217,y,h),(.217,y,h),.044,'985c2e','Wood',False,.048+.005*k)
 
-def low_seat(t,col):
- t.box('Reading seat',0,0,.368,.536,.506,.086,col,'SmoothPlastic',solid=True,cls='Seat',Transparency=1,CastShadow=False)
+def low_seat(t,col,name='Reading seat'):
+ t.box(name,0,0,.368,.536,.506,.086,col,'SmoothPlastic',solid=True,cls='Seat',Transparency=1,CastShadow=False)
  t.ball('Soft edge',0,.038,.398,.643,.616,.146,col,'SmoothPlastic')
  t.box('Grant shell',0,-.229,.418,.604,.099,.378,col,'SmoothPlastic')
  for k in (-1,1):

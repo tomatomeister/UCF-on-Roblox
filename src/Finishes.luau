@@ -1,7 +1,6 @@
 -- Local carpet materials. Each image is synthesized once and reused by rooms
 -- with different sizes. The original floors remain solid if no image can be made.
 local service=game:GetService("AssetService")
-local N=256
 -- Knowledge Commons, Borrelli pp. 2–3. One repeat holds sixteen
 -- quarter-turned tiles. Long bars break at different points in each row.
 local yarn={
@@ -47,7 +46,9 @@ end
 local stripes={{88,19,49},{173,43,73},{207,178,142},{43,87,116},{24,32,52},
  {116,21,52},{170,35,68},{73,19,48},{205,182,160},{159,55,75},{85,23,55},
  {182,135,51},{65,93,111},{27,33,48},{162,33,73},{128,20,52}}
+local ocean={{16,40,71},{17,64,92},{41,92,129},{41,109,127},{77,133,149},{106,137,157}}
 local function carpet(index)
+ local N=if index==15 then 512 else 256
  local pixels=buffer.create(N*N*4)
  local rng=Random.new(94605)
  local function channel(c) return math.clamp(math.floor(c),0,255) end
@@ -71,6 +72,19 @@ local function carpet(index)
     local c=stripes[1+math.floor(y/16)]
     local f=grain*.55-(y%16==0 and 17 or 0)
     r,g,b=c[1]+f,c[2]+f,c[3]+f
+   elseif index==16 then
+    -- Patchwork on the outside of the high booths. Local X is vertical.
+    local band=math.floor(x/25.6)
+    local patch=math.floor((y+band*25)/86)
+    local c=ocean[1+(patch*5+band*2+math.floor(band/3))%6]
+    local threadTone=grain*.46+(y%3==0 and 6 or -3)
+    r,g,b=c[1]+threadTone,c[2]+threadTone,c[3]+threadTone
+   elseif index==15 then
+    local bend=math.noise(x/12,y/21,5)
+    local loop=math.abs(bend-.121)<.126
+    r=82+grain*.74
+    g=67+grain*.74+(loop and 12 or 0)
+    b=65+grain*.74+(loop and 25 or 0)
    elseif index==9 then
     -- Looping blue threads in the dark carpet below the banquettes.
     local sweep=math.noise(x/10,y/13,3)
@@ -248,6 +262,7 @@ local function plane(nx,nz,rounded)
 end
 
 local palette={
+ ["Gallery island"]=15,["Ocean weave"]=16,
  ["Grant shell"]=13,["Grant linen"]=14,
  ["Grant plum"]=10,["Circle fabric"]=11,["Grant carpet"]=12,
  ["Candy stripe"]=8,["Lounge field"]=9,
@@ -289,14 +304,15 @@ return function(building,preview)
   local tex=textures[index]
   if not tex then status.fallback=true return end
   local x,z=math.max(1,math.round(p.Size.X/8)),math.max(1,math.round(p.Size.Z/8))
-  local shape=if index==9 then "island" else x.."x"..z
-  if templates[shape]==nil then templates[shape]=plane(x,z,index==9) or false end
+  local rounded=index==9 or index==15
+  local shape=if rounded then "island" else x.."x"..z
+  if templates[shape]==nil then templates[shape]=plane(x,z,rounded) or false end
   if not templates[shape] or not p.Parent then return end
   local overlay=templates[shape]:Clone()
   overlay.Size=Vector3.new(p.Size.X,.043,p.Size.Z)
   overlay.CFrame=p.CFrame*CFrame.new(0,p.Size.Y/2-.006,0)
   overlay.TextureContent=tex
-  if (index>=5 and index<=8) or index==11 then
+  if (index>=5 and index<=8) or index==11 or index==16 then
    local reverse=overlay:Clone()
    reverse.CFrame=p.CFrame*CFrame.Angles(math.pi,0,0)*CFrame.new(0,p.Size.Y/2-.006,0)
    reverse.Parent=p

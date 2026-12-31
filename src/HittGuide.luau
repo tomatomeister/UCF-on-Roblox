@@ -72,8 +72,17 @@ return function(position)
   end
   return label,title,"Explore the study suites on the west or the Commons on the east. Both exits are on floor 2."
  elseif n==4 then
-  if y>112 then return label,"Reading room · 405","Return through the gallery to the north lift. Both exits are on floor 2." end
-  if x<9.26 and y>92.32 then return label,"Solarium · 402","Leave through the opening by the catering counter. The gallery leads to room 405." end
+  if y>112 then return label,"Grant Reading Room · 405","Take the aisle beside the gallery to the north lifts. Both exits are on floor 2." end
+  if x<9.26 and y>92.32 then return label,"Solarium · 402","Leave by the catering counter. Turn toward the study booths for the aisle to room 405." end
+  if x>=9.27 and x<=12.94 and y>=92.295 and y<=108.724 then
+   return label,"Gallery · 403","Leave through the side doorway. Turn left for the reading room or right for the study booths."
+  end
+  if x>=9.26 and y>=91 then
+   return label,"Gallery study area","The aisle between the gallery and the blue chairs leads to the Grant Reading Room."
+  end
+  if x>=0 and x<24 and y>=84 and y<89 then
+   return label,"Study booths","Follow the curve toward the Gallery sign for room 405. The north lifts are at the west end."
+  end
   if x>3.22 and y>9.236 and y<36.63 then return label,"Silent study · 450","The northwest opening leads to the elevators. Use floor 2 to exit." end
   if x< -10.7 and y>44 and y<77.2 then
    local studio="Digital Exploration Center · 425"
@@ -103,7 +112,7 @@ return function(position)
   end
   if room then return label,"Study room · "..room,"The west aisle leads to the south lifts. Use floor 2 for the exits." end
   if x>0 and y<9.2 then return label,"Quiet study · 470","The silent study area is behind the booths. The south lifts serve all five floors." end
-  return label,y>91 and "Gallery · 403" or "Quiet study","Find room 405 beyond the gallery or room 450 toward the pond."
+  return label,"Quiet study","Find room 405 beyond the gallery or room 450 toward the pond."
  end
  local title="Quiet study · 520"
  if x>=-10.75 and x<4 and y>16.94 and y<37.39 then title="Special Collections · 501"

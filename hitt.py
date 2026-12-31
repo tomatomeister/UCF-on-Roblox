@@ -380,7 +380,7 @@ def interior(put,parts,fill,g):
      if f==2 and 0<x<27 and 46<y<88:parts[-1]['Properties']['Transparency']=1
      # Commons and LibTECH share overlapping pools of light. Avoid
      # washing out the laminate and letting it spill across the LCDs.
-     study=f==2 and (41<=y<=86 or (x< -9 and y<24))
+     study=(f==2 and (41<=y<=86 or (x< -9 and y<24))) or (f==4 and 0<x<27 and 82<y<110)
      parts[-1]['Children'][0]['Properties'].update(Range=27.5 if study else 31.5,Brightness=.493 if study else 1.026,Color=[1,.939,.863])
  legacy(put,parts)
  lantern(put,parts)

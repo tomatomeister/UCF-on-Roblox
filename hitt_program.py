@@ -84,34 +84,56 @@ def booth(s,x,y,axis):
  chair(t,0,.257,-1,ink,'Booth stool')
 
 def gallery(s):
- # The fourth-floor gallery sits between the Solarium and the reading room.
+ # The entrance in lib4 is on the east side of 403. Fit the display cases
+ # against the walls, leaving a through route beside the gallery to 405.
  wall(s,(9.27,92.295),(9.27,108.724),glass=True)
- wall(s,(20.78,92.296),(20.78,110.188),glass=True)
- for side,x in [(-1,10.482),(1,19.38)]:
+ wall(s,(9.27,92.295),(12.941,92.295),finish='a2683f',material='Wood')
+ wall(s,(9.27,108.724),(12.941,108.724),glass=True)
+ for a,b in [(92.295,94.174),(96.938,100.753),(100.753,108.724)]:
+  wall(s,(12.941,a),(12.941,b),glass=a>100,finish='925b31',material='Wood')
+ wall(s,(12.941,94.174),(12.941,96.938),z=2.455,h=.989,finish='925b31',material='Wood')
+ # Flush transitions and vertical-grain fascia on the aisle side.
+ front=s.child(13.041,95.556,-1j)
+ for k in range(28):
+  x=-5.08+k*.3
+  h=2.455 if abs(x)<1.51 else .041
+  front.box('Oak reveal',x,0,h,.299,.042,3.431-h,('986239','9b683e','88532e','a87039')[k%4],'Wood')
+ for k in (-1,1):
+  front.box('Gallery jamb',k*1.376,0,.018,.084,.245,2.458,'372c28','Metal')
+ front.box('Lintel',0,0,2.423,2.84,.245,.096,'382d26','Metal')
+ front.label('Gallery shade','Gallery',.021,.05,2.521,2.138,.566,'57371e')
+ front.label('Gallery letters','Gallery',0,.073,2.55,2.138,.566,'f5eee6')
+ for x in (-1.288,-.415,.415,1.288):
+  front.cylinder('Gallery downlight',x,.469,2.995,.105,.032,'fff7dd','Neon')
+ s.box('Gallery floor',11.095,100.509,.001,3.536,16.446,.027,'8c6c52','Wood')
+ for side,x in [(-1,10.013),(1,12.167)]:
   for j in range(4):
-   y=94.785+j*4.071
+   y=(94.63+j*3.804) if side<0 else (98.486+j*2.868)
    t=s.child(x,y,1j*side)
-   t.box('Display pedestal',0,0,.031,2.516,.978,.916,'39332e','Wood',solid=True)
-   t.box('Plinth cap',0,0,.945,2.632,1.062,.094,'ece3ce','Marble')
-   t.box('Protective glass',0,0,1.051,2.434,.881,.543,'b3d1dc','Glass',Transparency=.774)
+   t.box('Display pedestal',0,0,.031,2.516,.757,.916,'39332e','Wood',solid=True)
+   t.box('Plinth cap',0,0,.945,2.632,.84,.094,'ece3ce','Marble')
+   t.box('Protective glass',0,0,1.051,2.434,.804,.543,'b3d1dc','Glass',Transparency=.774)
    for k in (-1,1):
     t.box('Volume',k*.516,.012,1.038,.662,.493,.098,'96582f','Wood',axis=polar(k*.167))
     t.box('Conservation mat',k*.588,.021,1.137,.556,.397,.022,'ede4bf',axis=polar(k*.167))
     t.box('Object card',k*.964,.282,1.037,.282,.163,.022,'eeebe1')
-   t.box('Picture frame',0,-1.076,1.462,1.571,.094,1.086,'604f41','Wood')
-   t.box('Art mount',0,-1.018,1.517,1.462,.041,.975,'e2d4b8')
-   t.box('Study in ochre',0,-.992,1.597,1.267,.018,.814,['62564e','546d73','6c5945','624c39'][j])
+   if side>0 and j>0:
+    t.box('Exhibit backing',0,-.706,.122,2.47,.067,2.869,'785436','Wood')
+    t.box('Exhibit perimeter',0,-.747,.271,2.291,.023,2.519,'5c3824','Wood')
+   t.box('Picture frame',0,-.625,1.462,1.571,.094,1.086,'604f41','Wood')
+   t.box('Art mount',0,-.567,1.517,1.462,.041,.975,'e2d4b8')
+   t.box('Study in ochre',0,-.541,1.597,1.267,.018,.814,['62564e','546d73','6c5945','624c39'][j])
    for i in range(6):
-    t.box('Landscape',-.51+i*.2,-.973,1.65,.206,.022,.197+.18*(1+sin(i*1.9+j)),'9f774e' if (j+i)%2 else 'ceb381')
+    t.box('Landscape',-.51+i*.2,-.522,1.65,.206,.022,.197+.18*(1+sin(i*1.9+j)),'9f774e' if (j+i)%2 else 'ceb381')
    t.cylinder('Spotlight',0,-.096,3.114,.167,.222,'484444')
    t.cylinder('Spot lens',0,-.096,3.094,.136,.024,'fff4de','Neon')
   s.box('Lighting track',x,100.639,3.32,.076,16.432,.095,'343136','Metal')
- # Chamfered ceiling with rails, hanging gallery sign and the central aisle left open.
- for j in range(12):
-  a=(j-5.5)*.855
-  z=3.361-.32*(a/5)**2
-  s.box('Vault rib',15.069+a,100.672,z,.859,16.741,.138,'e4e1dc')
- kit.sign(s,'403   /   GALLERY',15.05,92.417,2.442,5.577)
+ for j in range(6):
+  a=(j-2.5)*.587
+  s.box('Vault rib',11.098+a,100.48,3.371-.187*(a/1.7)**2,.59,16.42,.096,'e4e1dc')
+ for y in (96.1,101.337,106.501):
+  s.box('Gallery light',11.089,y,3.287,.138,3.438,.062,'ffefdc','Neon')
+ s.label('Gallery identifier','403   /   GALLERY',11.113,92.189,2.187,2.834,.378,'f6f3e7',face='Back')
 
 def solarium(s):
  # Double-height section across the glazed connector, with a catering bar on the inner side.
@@ -730,6 +752,91 @@ def digital_front(s):
  studio_row(s)
  podcast(s)
 
+def gallery_booth(t):
+ # Paired high backs with a shared return. The striped upholstery wraps
+ # the outer faces, while the cushions and inside are plain pale green.
+ t.box('Study booth top',0,0,.716,1.424,.806,.061,'89502a','Wood',solid=True)
+ t.box('Table shadow',0,0,.691,1.405,.797,.029,'523725','Wood')
+ for k in (-1,1):
+  t.cylinder('Desk leg',k*.483,0,.056,.078,.64,'333338')
+  q=t.child(0,-k*.825,k)
+  q.box('Booth foot',0,0,.049,1.349,.516,.162,'212531','Metal')
+  q.rod('Ocean weave',(0,-.301,.054),(0,-.319,1.512),.098,'285572','SmoothPlastic',False,1.537)
+  q.box('Loveseat',0,0,.193,1.408,.582,.225,'5e827c','SmoothPlastic')
+  q.rod('Outside seam',(-.755,-.319,1.509),(.755,-.319,1.509),.033,'1c3a51','SmoothPlastic')
+  q.rod('Front piping',(-.679,.261,.389),(.679,.261,.389),.076,'829a8c','SmoothPlastic')
+  for j in (-1,1):
+   q.box('Gallery booth seat',j*.359,.013,.382,.698,.534,.081,'829a8c','SmoothPlastic',solid=True,cls='Seat')
+   q.rod('Mint cushion',(j*.351,-.197,.453),(j*.351,-.251,.899),.128,'729893','SmoothPlastic',False,.691)
+   q.rod('Seat welt',(j*.351-.302,-.25,.891),(j*.351+.302,-.25,.891),.126,'769994','SmoothPlastic')
+ t.rod('Ocean weave',(-.734,0,.047),(-.734,0,1.513),.086,'285572','SmoothPlastic',False,2.332)
+ t.box('Outlet',-.665,0,.81,.038,.213,.103,'282c2b','Metal')
+
+def gallery_study(s):
+ from hitt_knowledge import bench
+ # Broad arc on the south approach, seven table symbols across the plan.
+ # Aim the open ends toward the gallery. Preserve the north lift path.
+ for x,y,angle in [(2.316,86.824,-.429),(5.468,86.691,-.246),(8.649,85.769,-.144),
+                   (11.762,85.574,.032),(14.931,85.691,.163),(18.106,86.233,.282),(21.418,87.11,.373)]:
+  gallery_booth(s.child(x,y,polar(angle+pi/2)))
+ # Former computer banks relocated off the booth arc into the study bay.
+ for x,y,a in [(19.901,92.818,.47),(18.783,106.475,-.453),(24.511,90.19,-.677)]:
+  bench(s.child(x,y,polar(a)),2,True,True,study=True)
+ # The visitor diagram has individual chairs surrounding a central
+ # low table, a paired writing desk, and small tables by the east glass.
+ t=s.child(19.918,101.09)
+ kit.bistro(t,0,0,.431,.478)
+ for j in range(6):
+  v=polar(pi*j/3+.27)
+  kit.low_seat(t.child(v.real*1.631,v.imag*1.631,1j*v),'195485','Gallery chair')
+ for x,y in [(24.344,96.433),(24.521,100.871),(24.374,105.042)]:
+  kit.bistro(s,x,y,.574,.695)
+  for a in (.641,2.5,4.716):
+   v=polar(a)
+   kit.low_seat(s.child(x+1.031*v.real,y+1.031*v.imag,1j*v),'285986','Gallery chair')
+ bench(s.child(19.582,96.503,1j),1,study=True)
+ # Dark carpet field on the curve. Ivory paths continue under the portal.
+ for x,y,w,d in [(11.732,85.289,24.69,6.852),(19.823,100.726,12.686,16.946)]:
+  s.box('Gallery island',x,y,.018,w,d,.021,'5b4850','SmoothPlastic',Transparency=1,CastShadow=False)
+  s.ball('Island underlay',x,y,.02,w*.813,d*.821,.037,'514148','SmoothPlastic',CastShadow=False)
+ s.box('Gallery promenade',11.754,86.761,.001,28.145,10.798,.017,'d4bc99','SmoothPlastic')
+ s.box('Study linoleum',19.818,101.066,.001,13.543,17.815,.017,'d4bc99','SmoothPlastic')
+ for x,y in [(1.893,90.35),(11.287,82.786),(16.83,89.837),(23.124,94.848),(16.886,103.672)]:
+  s.box('Cobalt column',x,y,.005,.591,.606,3.441,'103980','SmoothPlastic',solid=True)
+  s.box('Column base',x,y,.031,.613,.621,.137,'35425a','Metal')
+ # White suspended panel runs in a dark plenum continue the entrance
+ # palette, with teal blades between the bands above the paired booths.
+ for x,y,w,d,n in [(11.73,86.988,28.048,10.4,6),(19.84,101.146,13.462,17.872,3)]:
+  s.box('Study plenum',x,y,3.398,w,d,.044,'191d25','SmoothPlastic')
+  step=w/n
+  for i in range(n):
+   q=s.child(x-w/2+step*(i+.5),y)
+   q.box('Study raft',0,0,3.026,step-.37,d-.096,.131,'b3aea4','SmoothPlastic')
+   for k in (-1,1):
+    q.box('Strip lamp',k*step*.252,0,3.009,.079,d-.48,.023,'fff7e9','Neon')
+    q.box('Cloud seam',k*step*.144,0,3.021,.023,d-.15,.016,'98928c','Metal')
+   for j in range(1,int(d/1.314)):
+    q.box('Raft joint',0,j*1.314-d/2,3.013,step-.389,.018,.022,'8d8987','Metal')
+   if i%2==1:
+    q.box('Cooling grille',0,-.63,2.999,.507,.49,.044,'797876','Metal')
+    for k in range(4):q.box('Diffuser',0,-.809+k*.12,2.992,.47,.067,.022,'bab7b1','Metal')
+ # Exposed blue-green acoustic blades with a dark reveal and track heads.
+ for x,y,w,d in [(11.763,86.381,27.961,2.368),(18.614,102.168,10.864,1.739)]:
+  s.box('Baffle reveal',x,y,2.969,w,d,.047,'151d28','SmoothPlastic')
+  for k in range(int(w/.474)):
+   xx=x-w/2+k*.474+.164
+   h=.217+.094*sin(k*.632)
+   s.box('Gallery blade',xx,y,2.983-h,.036,d-.176,h,'214450','SmoothPlastic')
+   if k%4==2:
+    s.cylinder('Spot head',xx+.221,y,2.778,.107,.201,'252d38')
+    s.cylinder('Spot aperture',xx+.221,y,2.761,.083,.023,'fff2d4','Neon')
+ # Mark the stair approach, keeping the gallery and solarium unmarked.
+ x,y=-1.2,85.7
+ s.box('Exit housing',x,y,2.517,.521,.09,.231,'9d3234','Metal')
+ s.label('Exit text','EXIT',x,y+.063,2.537,.393,.179,'fff0e8')
+ s.cylinder('Exit rod',x,y,2.736,.032,.307,'555052')
+
+
 def quiet_north(s):
  digital_front(s)
  # The visitor map shows two curved bays between the digital studios
@@ -752,12 +859,13 @@ def quiet_north(s):
   bench(s.child(x,y,polar(pi/4)),2)
  for x,y in [(1.635,45.449),(1.589,71.61),(8.053,81.82),(13.416,82.04),(17.709,81.81),(22.659,82.266)]:
   quiet_pod(s,x,y)
- for x,y,a in [(-4.87,77.37,-.55),(.126,80.357,-.41),(4.553,83.67,-.19),(9.84,87.808,.08),(15.22,87.446,.19),(20.328,87.372,.52)]:
+ for x,y,a in [(-4.87,77.37,-.55),(.126,80.357,-.41),(4.553,83.67,-.19)]:
   bench(s.child(x,y,polar(a)),2,True,True)
- for x,y in [(21.468,71.713),(22.051,77.353),(25.813,82.937),(24.506,98.17),(24.613,104.257)]:
+ for x,y in [(21.468,71.713),(22.051,77.353),(25.813,82.937)]:
   for d in (-1,1):
    kit.club(s,x+d*.794,y,1,'426480',name='Quiet chair',seat=True)
   kit.bistro(s,x,y+.601,.328,.512)
+ gallery_study(s)
  kit.sign(s,'470    /    QUIET STUDY',.237,6.444,2.57,4.69,True)
 
 def commons360(s):

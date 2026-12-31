@@ -44,6 +44,13 @@ for f=1,5 do
   count+=1
  end
 end
+-- Crossing the gallery aisle must not register as entering the exhibit.
+for _,stop in {{11.76,85.57,"Study booths"},{11.12,95.42,"Gallery · 403"},
+ {14.61,95.42,"Gallery study area"},{19.92,101.09,"Gallery study area"},
+ {3,97,"Solarium · 402"},{16.5,124,"Grant Reading Room · 405"}} do
+ local _,room=guide(at(stop[1],stop[2],4))
+ check(room==stop[3],"expected "..stop[3]..", got "..tostring(room))
+end
 check(seats==235,"capacity")
 for name,num in seating do check(types[name]==num,name.." capacity") end
 check(doors==4,"door count")

@@ -1,0 +1,10 @@
+{
+ "building":"a308490548",
+ "area":"Fourth floor, Gallery 403 and adjacent study bay",
+ "evidence":[
+  ["references/lib4.png","Entrance on the east flank of 403. The aisle passes the gallery on the way to 405. Seven paired booth symbols in an arc, tables near the glass, six chairs at a low table, a paired desk and workstations."],
+  ["https://www.ucf.edu/news/a-sneak-peek-inside-the-john-c-hitt-library-renovation/","Nick Leyva, 2020. Gallery photograph shows the wood surround, sign, cobalt supports, patterned carpet, writing tables and woven task chairs. LEED photograph shows paired blue-green booths, pale seat pads, wood tables and curved carpet below exposed baffles."]
+ ],
+ "limits":"Fitted to existing perimeter. Room depth and door width, exact booth widths, pier centers, carpet edges, number of computers and desk alignment are approximate. Existing computers retained and moved clear of the booths. Exhibits are representative, not a specific installation. Later layout changes have not been verified.",
+ "views_m":{"Curve":[[5.569,89.81,1.313],[13.815,86.235,1.596]],"Portal":[[21.82,98.692,1.543],[13.13,95.756,1.411]]}
+}
