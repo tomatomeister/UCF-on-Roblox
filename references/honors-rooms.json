@@ -32,6 +32,10 @@
   [
    "https://fp.ucf.edu/wp-content/uploads/projects/costs/2025/25095001%20Burnett%20Honors%20College%20Rooms%20126-131%20Multimedia%20Refresh%20Plan%20Upgrade%20-%20Tech%20Fee-Multimedia.pdf#page=1",
    "2025 multimedia refresh photo. Paired front boards, entrance return, cart, rail, framed prints, flag, slotted black chairs, gray grouped tables, acoustic grid. Room number not shown."
+  ],
+  [
+   "https://www.youtube.com/watch?v=ua6ugHIoZiA&t=66s",
+   "Original UCF Honors 2021 tour at 1080p. At 1:06–1:09 the classroom openings face a gallery wall with framed works, sconces, glazed door pair, strong recesses, strip lights and a glazed terminus. Diagonal floor inserts alternate with straight courses. At 1:09–1:14 the blue bases support glass display cases. Light blue and charcoal connected seats have curved fronts, chrome feet and low rectangular wood inserts. Supersedes the initial preview interpretation."
   ]
  ],
  "assumptions": "Plan predates renovations. 121 and 122 inferred from room sequence, north lounge and available dimensions. Table counts, teaching wall orientation, office functions, finish palette, meeting table at round south end and precise door widths are interpretations. Private rooms are closed. Equipment is decorative. Reception and gallery widths, display contents and exact locations, lounge group arrangement after the 2025 change, window heights, tile spacing, desk orientations and distribution of carrels are estimated. The advising photo identifies the furniture, not its room. Its glazed backdrop is unverified at the modeled location. No changes to the exterior other than removing the opaque infill behind confirmed window runs and framing them.",
@@ -145,5 +149,68 @@
    ]
   ]
  },
- "review_note": "Per view, camera and aim in metres east, north, above the 0.395 m floor. These are repeatable visual comparisons. Camera positions and source lens angles were inferred, not surveyed."
+ "review_note": "Per view, camera and aim in metres east, north, above the 0.395 m floor. These are repeatable visual comparisons. Camera positions and source lens angles were inferred, not surveyed.",
+ "corridor_limits": "The view looks along the garden walk toward the east. Bay spacing, light levels, room assignment of the photographed recess, door position and continued presence of the dispenser are estimates. The game uses a sliding assembly for the glazed pair. Sculpture silhouettes and sepia studies are original stand-ins. No temporary COVID notices.",
+ "corridor_views": {
+  "Entry": [
+   [
+    -210.47,
+    30.515,
+    1.455
+   ],
+   [
+    -196.6,
+    30.965,
+    0.063
+   ]
+  ],
+  "Vitrine": [
+   [
+    -206.43,
+    30.49,
+    1.51
+   ],
+   [
+    -192.2,
+    31.51,
+    0.58
+   ]
+  ],
+  "Seats": [
+   [
+    -199.988,
+    29.69,
+    1.36
+   ],
+   [
+    -202.092,
+    31.36,
+    0.548
+   ]
+  ],
+  "Garden": [
+   [
+    -203.19,
+    31.079,
+    1.58
+   ],
+   [
+    -205.967,
+    29.343,
+    1.403
+   ]
+  ],
+  "Walk": [
+   [
+    -212.62,
+    30.49,
+    1.59
+   ],
+   [
+    -198,
+    30.78,
+    1.37
+   ]
+  ]
+ }
 }

@@ -457,7 +457,9 @@ for i,(tags,g) in B.items():
   if k=='52':student_union.doors(part,parts,parts[-1],q,u)
   for x in (-1.29,1.29):part('Jamb',q+u*x,1.53,(.11,3.05,.42),'28373c','Metal',u)
   if (k=='95' and q.real<-220) or k in ('1','2','50','52') or k=='132' and (d in shops or abs(tower_shell.loc(q).real)>40):continue
-  part('Transom',q-.78j*u,3.32,(4.6,.2,2.3),'508677','Metal',u)
+  # Keep the garden entrance canopy out of the Honors window reveal.
+  span=2.871 if k=='95' else 4.6
+  part('Transom',q-.78j*u,3.32,(span,.2,2.3),'508677','Metal',u)
   if k=='95':
    if q.real>-220:details.kit(part,parts,q,u)[1]('GARDEN',0,-1.96,3.12,2.64)
   elif k!='132' or abs(q-(351.35668+509.65365j))>1:details.kit(part,parts,q,u)[1](shops.get(d,name).upper(),0,-2.4 if d in shops else -1.99,3.08,5.8)

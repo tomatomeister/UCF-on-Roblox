@@ -358,39 +358,148 @@ def planting(put,parts):
    if obj['Properties'].get('CanCollide'):
     obj['Properties'].update(CanCollide=False,CanTouch=False,CanQuery=False)
 
+def corridor_end(put,parts,a,b,height,brick):
+ # The glazed end of the east walk is visible at 1:06–09. Keep the
+ # original two classroom-side bays on the remainder of this edge.
+ if a.imag>b.imag:a,b=b,a
+ length=abs(b-a)
+ u=(b-a)/length
+ t=Site(put,parts,a,u)
+ t.box('Coping',length/2,0,height,length+.10,.53,.42,'eee5ce')
+ t.box('Facade',(length+2.616)/2,0,0,length-2.536,.28,height,brick,'Brick',solid=True)
+ for i in (1,2):
+  x=length*(i+.5)/3
+  t.box('Glazing',x,0,1.225,length*.79/3,.33,1.65,'355b6b','Glass',solid=True)
+  glazing(put,parts,a+u*x,u,length*.79/3)
+  t.box('Sill',x,0,1.105,length*.81/3,.46,.13,'e8dcc1',solid=True)
+ t.box('End parapet',1.32,0,3.77,2.69,.28,height-3.77,brick,'Brick',solid=True)
+ t.box('End sill',1.32,0,0,2.69,.31,.229,brick,'Brick',solid=True)
+ t.box('East daylight',1.32,0,.209,2.6,.076,3.566,'bad1d3','Glass',
+       Transparency=.752,Reflectance=.008,CastShadow=False,solid=True)
+ for x in (.154,1.87,2.567):
+  t.box('End mullion',x,0,.193,.068,.18,3.597,'272324','Metal')
+ for i in range(8):
+  t.box('End transom',1.336,0,.216+i*.502,2.542,.158,.062,'2b2624','Metal')
+ return True
+
+def garden_passage(q):
+ # Crossbar and paired door leaves at 1:06. Keep the same prompt and
+ # moving hardware contract as the other entrances. Location inferred.
+ frame='29262a'
+ q.box('Stone threshold',0,-.282,.102,2.11,.954,.065,'c7bfb0',solid=True)
+ door=q.box('Corridor garden doors',0,-.059,.169,2.01,.068,2.346,'8a9999','Glass',
+            Transparency=.863,CastShadow=False,solid=True)
+ fittings=[dict(ClassName='ProximityPrompt',Name='Open',Properties=dict(
+  ActionText='Open',ObjectText='Meditation Garden',MaxActivationDistance=10,RequiresLineOfSight=False))]
+ start=len(q.parts)
+ for x in (-.974,0,.974):
+  q.box('Door stile',x,-.059,.171,.079,.114,2.34,frame,'Metal')
+ for z,h in [(.176,.19),(1.109,.119),(2.418,.098)]:
+  q.box('Door rail',0,-.059,z,2.006,.111,h,frame,'Metal')
+ for k in (-1,1):
+  q.box('Panic bar',k*.487,.048,1.144,.795,.091,.072,'585559','Metal')
+  q.box('Latch',k*.154,.04,1.097,.138,.097,.135,frame,'Metal')
+  q.rod('Exterior pull',(k*.164,-.176,1.01),(k*.164,-.176,1.427),.036,frame)
+  q.box('Closer',k*.734,.045,2.389,.344,.124,.089,'82817b','Metal')
+  q.rod('Closer link',(k*.735,.103,2.441),(k*.528,.16,2.532),.024,'aeaaa1')
+ fittings.extend(q.parts[start:])
+ del q.parts[start:]
+ door['Children']=fittings
+ q.box('Transom',0,-.081,2.503,2.037,.071,.526,'657176','Glass',Transparency=.53,solid=True)
+ q.box('Transom rail',0,-.056,2.501,2.125,.155,.06,frame,'Metal')
+ q.box('Transom stile',0,-.056,2.507,.066,.149,.518,frame,'Metal')
+ q.box('Alarm',-1.264,.235,1.197,.136,.086,.158,'96291e','SmoothPlastic')
+ q.box('Pull station',-1.264,.283,1.256,.081,.017,.046,'d3c3ac','Metal')
+
+def gallery_pair(t):
+ # Two matted sepia works on the long masonry pier. The prints are
+ # tonal architectural studies, not identified works.
+ for k in (-1,1):
+  p=t.child(.386*k,.229)
+  p.box('Picture frame',0,0,1.286,.646,.043,.843,'775133','Wood')
+  p.box('Ivory mount',0,.027,1.311,.592,.018,.792,'eee4ce','SmoothPlastic')
+  p.box('Sepia field',0,.044,1.443,.449,.017,.492,'cbc0a6')
+  for j in range(6):
+   x=(j-2.5)*.066
+   z=1.513+.037*((j*k+2)%4)
+   p.box('Sepia study',x,.056,z,.053,.015,.161+.061*((k*j)%3),'96866e' if j%2 else 'ad9f89')
+  p.box('Print rule',0,.061,1.523,.391,.015,.02,'837461')
+
+def garden_wall(put,parts,a,b,height,brick):
+ # Camera looking east at 1:06. Full-height runs of brick interrupt
+ # recessed bronze windows. Glazing widths follow the teaching bays.
+ if a.real>b.real:a,b=b,a
+ length=abs(b-a)
+ t=Site(put,parts,a,(b-a)/length)
+ masonry='796051'
+ frame='292425'
+ head=3.015
+ t.box('Coping',length/2,0,height,length+.1,.53,.42,'eee5ce')
+ t.box('Window head',length/2,0,head,length+.08,.339,height-head,brick,'Brick',solid=True)
+ # Span centres are given relative to the west end of the wall.
+ gaps=[(.443,6.62,False),(10.265,12.353,True),(14.074,18.202,False),
+       (20.067,24.371,False),(26.462,30.793,False),(33.148,37.604,False),
+       (39.56,43.641,False),(45.592,length-.383,False)]
+ cursor=0
+ for index,(l,r,door) in enumerate(gaps+[(length,length,False)]):
+  x=(l+cursor)/2
+  w=l-cursor
+  t.box('Garden pier',x,0,0,w+.015,.347,head+.005,brick,'Brick',solid=True)
+  t.box('Gallery brick',x,.117,.15,w+.024,.171,3.679,masonry,'Brick')
+  if index in (1,4):gallery_pair(t.child(x,0))
+  if w>1.5:
+   t.box('Sconce back',l-.31,.217,2.528,.217,.069,.576,'615444','Metal')
+   t.box('Sconce glass',l-.31,.276,2.556,.17,.098,.516,'fff3d5','Neon')
+   t.box('Sconce arm',l-.31,.242,2.437,.047,.099,.166,'8d7e6c','Metal')
+  if r<=l:break
+  q=t.child((r+l)/2,0)
+  width=r-l
+  cursor=r
+  for k in (-1,1):
+   q.box('Recess jamb',k*(width/2-.021),-.078,.165,.074,.174,head-.155,frame,'Metal')
+  q.box('Recess head',0,-.074,head-.058,width,.18,.076,frame,'Metal')
+  if door:
+   garden_passage(q)
+   continue
+  q.box('Masonry sill',0,0,0,width,.346,.277,brick,'Brick',solid=True)
+  q.box('Window stool',0,.03,.262,width,.384,.05,'a9977f')
+  q.box('Garden light',0,-.093,.299,width,.046,head-.293,'b2c6c4','Glass',
+        Transparency=.915,Reflectance=.016,CastShadow=False,solid=True)
+  cols=round(width/1.063)
+  for j in range(1,cols):
+   q.box('Bronze jamb',width*(j/cols-.5),-.077,.287,.056,.144,head-.276,frame,'Metal')
+  for z in (.293,.977,1.712,2.421):
+   q.box('Bronze sash',0,-.068,z,width,.135,.057,frame,'Metal')
+  q.box('Head flashing',0,-.157,head,width+.133,.18,.054,'897e70','Metal')
+ return True
+
 def interior_windows(put,parts,a,b,height,brick):
  # BHC tour 0:54–1:10. The old applied panes had a full brick wall
  # behind them. Use the same wall path and garden bay spacing. Only
  # replace the wall spans seen from the arcade and the round lounge.
  p=(a+b)/2
- hall=29.2<p.imag<29.4 and abs(a-b)>48 and p.real>-210
- if not hall and not (-232.5<p.real<-217.9 and p.imag>41.7):return False
+ if 29.2<p.imag<29.4 and abs(a-b)>48 and p.real>-210:
+  return garden_wall(put,parts,a,b,height,brick)
+ if -165.3<p.real<-165.2 and 35<p.imag<36:
+  return corridor_end(put,parts,a,b,height,brick)
+ if not (-232.5<p.real<-217.9 and p.imag>41.7):return False
  length=abs(a-b)
- count=12 if hall else 1
- w=length/count
- # Work from west to east on the walk. The bay runs clockwise.
- u=(b-a)/length
- if hall and u.real<0:u=-u
- t=Site(put,parts,p,u)
- sill=.325 if hall else .573
+ t=Site(put,parts,p,(b-a)/length)
+ sill=.573
  head=3.43
  t.box('Masonry sill',0,0,0,length+.08,.28,sill,brick,'Brick',solid=True)
  t.box('Window head',0,0,head,length+.08,.28,height-head,brick,'Brick',solid=True)
- if hall:t.box('Coping',0,0,height,length+.1,.53,.42,'eee5ce')
  frame='262528'
- for j in range(count):
-  q=t.child((j+.5)*w-length/2,0)
-  opening=w*.79 if hall else w-.372
-  for k in (-1,1):
-   q.box('Brick reveal',k*(w+opening)/4,0,sill,(w-opening)/2+.064,.316,head-sill,brick,'Brick',solid=True)
-   if not hall:q.box('Lounge pier',k*(w+opening)/4,-.18,.15,(w-opening)/2+.073,.107,3.699,'e3ded5')
-  q.box('Garden light' if hall else 'Reading light',0,0,sill,opening,.083,head-sill,'92a9a6','Glass',
-        Transparency=.73,Reflectance=.052,CastShadow=False,solid=True)
-  cols=3 if hall else 2
-  for i in range(cols+1):
-   q.box('Bronze jamb',opening*(i/cols-.5),0,sill,.075,.262,head-sill,frame,'Metal')
-  for z in (sill,1.31,2.427,head-.035):
-   q.box('Bronze sash',0,0,z,opening+.078,.228,.066,frame,'Metal')
-  q.box('Sill',0,0,sill-.081,opening+.105,.431,.091,'cdbfae')
-  if hall:q.box('Head flashing',0,-.147,head,opening+.137,.18,.053,'887b68','Metal')
+ opening=length-.372
+ for k in (-1,1):
+  t.box('Brick reveal',k*(length+opening)/4,0,sill,(length-opening)/2+.064,.316,head-sill,brick,'Brick',solid=True)
+  t.box('Lounge pier',k*(length+opening)/4,-.18,.15,(length-opening)/2+.073,.107,3.699,'e3ded5')
+ t.box('Reading light',0,0,sill,opening,.083,head-sill,'92a9a6','Glass',
+       Transparency=.73,Reflectance=.052,CastShadow=False,solid=True)
+ cols=2
+ for i in range(cols+1):
+  t.box('Bronze jamb',opening*(i/cols-.5),0,sill,.075,.262,head-sill,frame,'Metal')
+ for z in (sill,1.31,2.427,head-.035):
+  t.box('Bronze sash',0,0,z,opening+.078,.228,.066,frame,'Metal')
+ t.box('Sill',0,0,sill-.081,opening+.105,.431,.091,'cdbfae')
  return True

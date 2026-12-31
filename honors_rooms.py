@@ -129,8 +129,29 @@ def multimedia(t,n):
  t.box('Projector bracket',0,5.751,3.336,.087,.082,.441,metal,'Metal')
  t.box('Projector',0,5.751,3.187,.454,.332,.171,'dfdfdc','SmoothPlastic')
  t.rod('Lens',(.095,5.589,3.263),(.095,5.537,3.263),.086,dark)
- t.box('Open leaf',d*1.697,.151,.024,1.129,.061,2.326,wood,'Wood')
- t.box('Vision panel',d*1.348,.19,1.018,.244,.027,1.09,'425153','Glass')
+
+def classroom_entry(t,a,d,n):
+ # At 1:06 the tiled return extends into the reveal, with the leaf
+ # swung back inside the room. The dispenser sits clear of the opening.
+ v=t.child(a,0,1j*d)
+ v.box('Classroom return',d*.155,0,.021,.381,.174,2.471,'dcd6ca',solid=True)
+ v.box('Frame stop',d*.359,0,.023,.055,.216,2.305,'5c4939','Wood')
+ v.box('Frame stop',d*.967,0,2.282,1.242,.212,.116,'5c4939','Wood')
+ v.box('Door infill',d*.968,0,2.383,1.244,.162,.091,'dcd6ca')
+ plaque(v,d*.161,-.109,str(n),.281,1.413,.19)
+ leaf=t.child(a-.088*d,1.564,polar(.204*d))
+ leaf.box('Open leaf',-d*.559,0,.029,1.113,.057,2.201,'af7137','Wood')
+ leaf.box('Vision frame',-d*.811,-.038,1.002,.233,.03,.999,'724224','Wood')
+ leaf.box('Vision panel',-d*.811,-.059,1.031,.18,.021,.938,'48433e','Glass')
+ leaf.box('Lever',-d*.972,-.087,.968,.151,.095,.039,'85807b','Metal')
+ if n==126:plaque(v,1.032,-.131,'SILENT STUDY',.942,2.043,.215)
+ if n==127:
+  q=t.child(a+.072,-.237,1j*d)
+  q.box('Dispenser foot',0,0,.032,.281,.279,.031,'908d88','Metal')
+  q.cylinder('Dispenser post',0,0,.053,.038,1.165,'a3a399')
+  q.box('Dispenser',0,-.037,1.011,.159,.135,.302,'c3c1b9','SmoothPlastic')
+  q.box('Dispenser window',0,-.111,1.122,.064,.018,.087,'5c7279','Glass')
+  q.box('Drip tray',0,-.092,.922,.176,.202,.028,'9d9996','Metal')
 
 def silent(t):
  # Strategic plan p.21. Two adjoining wooden desks share a full-height
@@ -186,22 +207,152 @@ def side_table(t,x,y,lamp=False):
    dict(ClassName='PointLight',Name='Reading lamp',Properties=dict(Range=7,Brightness=.52,Color=[1,.811,.567]))]
   u.cylinder('Finial',0,0,1.251,.043,.053,'a48a58')
 
-def hall_finish(t,d):
- # Each link stops short of the paired classroom entrance. 2021 tour
- # 1:06 and 1:12 show a square tile grid and blue seats along this wall.
+def display_case(t,x,i):
+ # Freestanding slate-blue pedestals with clear hoods and small bronzes.
+ # Silhouettes are approximate. No specific artwork has been identified.
+ u=t.child(x,-.331)
+ u.box('Plinth shadow',0,0,.022,.677,.504,.072,'505359')
+ u.box('Blue display base',0,0,.082,.741,.582,1.055,'75859a','SmoothPlastic',solid=True)
+ u.box('Display hood',0,0,1.14,.733,.567,.758,'b3c5c8','Glass',
+       Transparency=.873,Reflectance=.053,CastShadow=False,solid=True)
+ for a in (-1,1):
+  u.box('Acrylic edge',a*.36,-.272,1.141,.015,.016,.751,'e5edeb','Glass',Transparency=.52)
+ u.box('Acrylic cap',0,0,1.891,.731,.565,.016,'d3e8e8','Glass',Transparency=.68)
+ u.box('Bronze foot',0,0,1.135,.309,.181,.023,'504538','Metal')
+ for k in (-1,1):
+  x=.077*k
+  col='495451' if k==1 else '675440'
+  z=1.488 if i==1 else 1.546
+  u.ball('Cast head',x,0,z,.069,.071,.083,col,'Metal')
+  u.rod('Figure',(x,0,z),(x*1.27,.02,1.319),.068,col)
+  for j in (-1,1):
+   u.rod('Stance',(x,.012,1.349),(x*1.18+j*.055,.018*j,1.161),.029,col)
+   u.rod('Gesture',(x,0,z-.042),(x+j*.108,.013,z-.133 if i==1 else z+.041*j),.024,col)
+
+def waiting_group(t,i,d):
+ # 1:08–14. A blue linked bank sits between darker barrel seats with
+ # low square wood inserts. Feet, toe recess and cushion seams are visible.
+ blue=['708092','798b9f','718298'][i%3]
+ coal=['584e49','555058','4e4b4c'][i%3]
+ def module(x,c,arms):
+  u=t.child(x,-.427,-1)
+  for k in (-1,1):
+   for a in (-1,1):
+    u.cylinder('Chrome glide',k*.253,a*.254,.026,.036,.083,'aeaead','Metal')
+  u.box('Seat undercut',0,0,.088,.584,.589,.066,'38373b')
+  u.box('Seat body',0,-.053,.109,.635,.555,.252,c,'SmoothPlastic')
+  u.box('Seat shadow',0,.013,.024,.626,.676,.016,'352e29','SmoothPlastic',Transparency=.75,CastShadow=False)
+  u.box('Cushion welt',0,.022,.354,.623,.516,.027,'565355','SmoothPlastic')
+  u.box('Honors hall seat',0,.015,.373,.623,.421,.103,c,'SmoothPlastic',
+        cls='Seat',solid=True,CanTouch=False)
+  # The continuous bow is shallow. Adjacent tangents meet inside the
+  # upholstery and the darker inset between body and pad stays narrow.
+  for j in (-1,0,1):
+   q=u.child(.208*j,.347-.018*abs(j),polar(-j*.172))
+   q.box('Curved apron',0,-.091,.109,.22,.181,.25,c,'SmoothPlastic')
+   q.box('Piped seam',0,-.071,.353,.215,.135,.025,'544f50','SmoothPlastic')
+   q.box('Seat bow',0,-.079,.37,.222,.152,.062,c,'SmoothPlastic')
+   q.rod('Front radius',(-.108,-.052,.429),(.108,-.052,.429),.098,c,'SmoothPlastic')
+   q.box('Seat pad',0,-.139,.405,.217,.172,.072,c,'SmoothPlastic')
+  u.rod('Padded back',(0,-.183,.371),(0,-.284,.81),.157,c,'SmoothPlastic',False,.621)
+  u.rod('Rounded crest',(-.307,-.284,.808),(.307,-.284,.808),.156,c,'SmoothPlastic')
+  for k in (-1,1):
+   u.rod('Back piping',(k*.305,-.193,.441),(k*.305,-.278,.806),.041,c,'SmoothPlastic')
+  for side in arms:
+   q=u.child(.305*side,-.01)
+   q.box('Box arm',0,0,.157,.119,.606,.462,c,'SmoothPlastic')
+   q.rod('Arm top',(0,-.297,.617),(0,.281,.617),.115,c,'SmoothPlastic')
+   q.cylinder('Arm front',0,.291,.157,.118,.462,c,'SmoothPlastic')
+ def insert(x):
+  u=t.child(x,-.438)
+  u.box('Table kick',0,0,.077,.382,.481,.083,'493930')
+  for k in (-1,1):u.cylinder('Glide',k*.165,-.211,.024,.034,.088,'aba9a3','Metal')
+  u.box('Walnut insert',0,0,.098,.453,.598,.331,'815940','Wood',solid=True)
+  u.box('Insert shadow',0,0,.421,.463,.592,.019,'413026')
+  u.box('Inset top',0,0,.441,.471,.606,.031,'9a795d','Wood')
+ # Vary the end units rather than repeating detached loveseat islands.
+ shift=-.342*d if i in (1,2,4) else 0
+ for k in (-1,0,1):module(shift+k*.661,blue,[-k] if k else [])
+ for k in (-1,1):
+  insert(shift+k*1.329)
+  if i!=5 or k==-1:module(shift+k*1.945,blue if i==0 and k==1 else coal,[-1,1])
+
+def hall_finish(t,d,i):
+ # The blue panels in the preview are the sculpture plinths. Cream
+ # coursing continues to the floor behind the chairs at 1:09–1:12.
  width=bay-1.623
  u=t.child(-d*.8115,-.099)
- u.box('Porcelain field',0,0,.02,width,.046,3.551,'eee6d5','SmoothPlastic')
- u.box('Tile dado',0,-.023,.024,width,.04,.866,'8796a3','SmoothPlastic')
- u.box('Dado listel',0,-.031,.888,width,.037,.052,'4f677b','SmoothPlastic')
- u.box('Blue cove',0,-.049,.018,width,.036,.111,'39485a')
- for i in range(1,12):
-  u.box('Tile bed joint',0,-.047,.025+i*.299,width,.016,.015,'d6cfbf')
- for i in range(21):
-  u.box('Tile vertical',(i-10)*width/20,-.048,.023,.015,.016,3.565,'d1cabe')
+ u.box('Ivory coursing',0,0,.021,width,.046,3.571,'dfd0b3','SmoothPlastic')
+ u.box('Stone skirting',0,-.022,.021,width,.059,.113,'b9a88d','SmoothPlastic')
+ for j in range(1,17):
+  u.box('Bed joint',0,-.017,.032+j*.208,width,.016,.015,'c6b99f','SmoothPlastic')
+ for j in range(1,16):
+  u.box('Head joint',(j-8)*width/16,-.017,.139,.015,.016,3.45,'cec0a7','SmoothPlastic')
+ # A shallow tiled pilaster breaks the wall between classroom pairs.
+ edge=-d*(width/2-.088)
+ u.box('Tile pier',edge,-.08,.031,.176,.159,3.589,'d8c7ac','SmoothPlastic')
+ for j in range(1,17):
+  u.box('Pier joint',edge,-.157,.032+j*.208,.169,.015,.015,'bcae95','SmoothPlastic')
+ v=u.child(d*1.679,-.037)
+ v.box('Grille margin',0,0,2.774,.464,.046,.387,'f0e7d8','Metal')
+ v.box('Air return',0,-.028,2.8,.415,.017,.342,'8c8982','Metal')
+ for j in range(8):
+  v.box('Louvre',0,-.045,2.813+j*.041,.4,.02,.019,'c3c0ba','Metal')
+ # Plinths sit at the shoulders of selected openings, not at every door.
+ if i in (1,2,4):display_case(u,2.537*d,i)
+ waiting_group(u,i,d)
+
+def corridor(s):
+ # UCF tour 1:06–1:10. Long pale floor fields alternate with turned
+ # square insets. Cut the joints at their intersection with the border.
+ c=s.child(-190,30.602)
+ c.box('Hall tile',0,0,.001,49.32,2.452,.021,'c3b59b','SmoothPlastic',Reflectance=.008)
  for k in (-1,1):
-  lounge(u,k*1.257,-.457,-1,2 if k*d==1 else 1,'7795b0' if k*d==1 else '6f859d')
- side_table(u,.095*d,-.471)
+  c.box('Edge course',0,k*1.07,.012,49.32,.283,.016,'c2b397','SmoothPlastic')
+  c.box('Edge joint',0,k*.932,.016,49.32,.015,.015,'a99a82','SmoothPlastic')
+ for i in range(12):
+  x=-23.488+i*3.993
+  u=c.child(x,0)
+  u.box('Diagonal field',0,0,.012,1.812,1.853,.016,'d6c8b0','SmoothPlastic',Reflectance=.009)
+  for k in (-1,1):
+   for j in range(-3,4):
+    v=j*.244
+    span=.906-abs(v)
+    u.rod('Bias joint',(v-span,k*(v+span),.023),(v+span,k*(v-span),.023),
+          .015,'c9bda9','SmoothPlastic',False,.015,0)
+  for dx in (-.906,.906):u.box('Tile break',dx,0,.016,.015,1.844,.015,'af9f87','SmoothPlastic')
+  for j in range(1,6):
+   u.box('Long joint',1.996, (j-3)*.309,.012,2.181,.015,.015,'b3a58f','SmoothPlastic')
+  for j in range(1,4):
+   u.box('Short joint',.906+j*.54525,0,.012,.015,1.858,.015,'b6a992','SmoothPlastic')
+ # Bright patches close to the glass fade towards the aisle. Fixed
+ # mid-morning lighting, with the upper transoms shading the far wall.
+ for x in (-211.112,-203.432,-198.6,-192.522,-186.113,-179.365,-173.09,-167.4):
+  for j in (-1,0,1):
+   if x==-203.432 and j!=0:continue
+   u=s.child(x+.849*j-.136,29.786,polar(.103))
+   for z,w,d,a in [(.019,.744,.456,.864),(.026,.661,.363,.65)]:
+    u.box('Filtered daylight',0,0,z,w,d,.016,'fff4da','Neon',Transparency=a,CastShadow=False)
+ # High continuous clerestory with a narrow suspended linear fitting.
+ # The glow and bounce are local. The roof and campus lighting stay put.
+ c.box('Daylight diffuser',0,0,4.064,49.23,1.946,.074,'fff8e8','Neon')
+ for k in (-1,1):
+  c.box('Plaster return',0,k*.97,3.458,49.24,.095,.685,'f0e8db','SmoothPlastic')
+  c.box('High ledge',0,k*1.054,3.523,49.23,.344,.115,'f5ead9','SmoothPlastic')
+  c.box('Strip flange',0,k*.061,3.586,49.23,.016,.084,'857f75','Metal')
+ c.box('Strip lens',0,0,3.592,49.18,.106,.025,'fff8df','Neon')
+ for j in range(13):
+  x=(j-6)*3.995
+  o=c.box('Well bridge',x,0,3.942,.062,1.893,.132,'e5e2da','SmoothPlastic')
+  c.cylinder('Pendant stem',x,0,3.649,.022,.311,'6c655f')
+  c.box('Strip joint',x,0,3.574,.061,.154,.103,'77746e','Metal')
+  o['Children']=[dict(ClassName='PointLight',Name='Clerestory bounce',Properties=dict(
+   Range=13.8,Brightness=.39,Color=[1,.956,.832]))]
+ # Side light is concentrated at openings rather than all along the walk.
+ for x in (-211.112,-203.432,-198.6,-192.522,-186.113,-179.365,-173.09,-167.4):
+  o=s.box('Window bounce',x,29.699,.963,.053,.053,.051,'ffffff',Transparency=1,CastShadow=False)
+  o['Children']=[dict(ClassName='PointLight',Name='Garden bounce',Properties=dict(
+   Range=9.72,Brightness=1.48,Color=[.922,.963,1]))]
 
 def classrooms(s):
  # 6 equal bays grouped in pairs. Each pair opens off a common recessed
@@ -217,7 +368,7 @@ def classrooms(s):
   a=direction*(bay/2-1.623)
   wall(t,complex(-direction*bay/2,0),complex(a,0))
   portal(t,a,.862,1.673,1j)
-  plaque(t,a-.537*direction,-.188,str(n),.759,1.498,.443)
+  classroom_entry(t,a,direction,n)
   t.box('Classroom carpet',0,4.758,.001,bay-.136,9.446,.018,'736756' if i else '746753','Carpet')
   # Keep the teaching wall clear of the exterior glass and mullions.
   t.box('Teaching wall',0,9.441,.022,bay-.14,.093,3.788,'e6e3d8')
@@ -231,32 +382,18 @@ def classrooms(s):
    t.box('T bar',j*.61,4.76,3.568,.017,9.395,.023,'aba99e','Metal')
   for j in range(1,8):
    t.box('T bar',0,j*1.213,3.568,7.614,.017,.023,'aba99e','Metal')
+  # Shallow tiled head over each pair of teaching room doors.
   if i%2==0:
    wall(t,complex(a,1.723),complex(a+3.246,1.723))
-   t.box('Entry recess',bay/2,.835,.019,3.17,1.712,.018,'d0bda2','Marble')
-   t.box('Recess light',bay/2,.832,3.489,1.375,.33,.099,'fff6e7','Neon')
-   # Classroom numbers read from the corridor on both sides of the recess.
-   for side in (-1,1):
-    plaque(t,bay/2+side*.911,1.603,('‹   '+str(n)) if side<0 else str(n+1)+'   ›',1.088,1.72,.372)
-  hall_finish(t,direction)
-  if i==0:plaque(t,-1.05,-.185,'SILENT STUDY',1.992)
+   h=t.child(bay/2,.805)
+   h.box('Entry recess',0,0,.019,3.17,1.712,.018,'caba9f','SmoothPlastic')
+   h.box('Vestibule head',0,-.819,2.543,3.244,.219,1.09,'dfd0b3','SmoothPlastic')
+   h.box('Vestibule ceiling',0,.043,2.552,3.207,1.553,.061,'e4e1dd','SmoothPlastic')
+   h.box('Recess light',0,.071,2.528,.612,.247,.027,'fff9ee','Neon')
+  hall_finish(t,direction,i)
  wall(s,complex(end,front),complex(-165.422,front))
  wall(s,complex(end,36.21),complex(-165.422,36.21))
- # Long backlit slot between plaster soffits, with cross rails and
- # a continuous tiled walking strip between the benches and the glass.
- c=s.child(-189.99,30.603)
- c.box('Hall tile',0,0,.001,49.35,2.332,.021,'ede6d8','SmoothPlastic')
- for i in range(1,81):
-  c.box('Tile joint',(i-40.5)*.6096,0,.011,.015,2.331,.015,'a99b8c')
- for i in (-1,0,1):
-  c.box('Tile joint',0,i*.6096,.011,49.35,.015,.015,'a99b8c')
- c.box('Ribbon light',0,0,3.467,49.32,1.28,.049,'fff9ea','Neon')
- for k in (-1,1):
-  c.box('Light well',0,k*.862,3.214,49.32,.485,.421,'ece7dd')
- for i in range(20):
-  x=(i-9.5)*2.4384
-  o=c.box('Skylight rib',x,0,3.422,.064,1.269,.081,'c4bcad')
-  if i%2==0:o['Children']=[dict(ClassName='PointLight',Name='Hall wash',Properties=dict(Range=18,Brightness=.85,Color=[1,.968,.892]))]
+ corridor(s)
 
 def task_seat(s,x,y,axis=1,name='Learning Lab seat'):
  # IMG_1918 and the 2025 classroom photo. Tapered slotted shell,
@@ -678,7 +815,7 @@ def lining(s,g):
 
 def build(put,parts,fill,g):
  from shapely.geometry import box
- fill(g,4,.21,'f6f1eb','SmoothPlastic',.32)
+ fill(g.difference(box(-214.51,29.644,-165.49,31.56)),4,.21,'f6f1eb','SmoothPlastic',.32)
  for region,tone in [(box(-232.44,41.39,-217.923,50.4),'726d6a'),(box(-230.1,18.36,-219.42,27.063),'786d62')]:
   fill(g.buffer(-.101).intersection(region),.176,.026,tone,'Carpet',.021)
  s=Site(put,parts,0j,1,.15)
